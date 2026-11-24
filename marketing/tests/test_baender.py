@@ -7,7 +7,14 @@ from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 from django.utils.safestring import mark_safe
 
-from marketing.templatetags.baender import abschnitt, band_folge, kernsatz_html, produkt_aus, produkt_ordnung
+from marketing.templatetags.baender import (
+    abschnitt,
+    band_folge,
+    bild_da,
+    kernsatz_html,
+    produkt_aus,
+    produkt_ordnung,
+)
 
 BAND = re.compile(r'<(?:section|div|nav|article)[^>]*class="[^"]*\bband-([a-z]+)\b')
 
@@ -145,14 +152,18 @@ class SeitenTests(TestCase):
         self.assertNotIn(" links scroll-mt-24", html)
         self.assertLess(html.find("bleed produkt-session"), html.find("bleed produkt-work"))
         self.assertLess(html.find("bleed produkt-work"), html.find("bleed produkt-insight"))
-        # mandari Voice: Solange sein Bildschirm fehlt, stehen die Eckdaten in der Kennfläche, ohne kaputtes Bild
+        # mandari Voice: Solange sein Bildschirm fehlt, stehen die Eckdaten in der Kennfläche, ohne kaputtes Bild;
+        # liegen die Dateien vor (scripts/hero_avif.py), steht dort der Bildschirm wie bei den übrigen Produkten
         voice = html[html.find('class="wrap bleed produkt-voice scroll-mt-24"'):]
         voice = voice[:voice.find("</article>")]
         self.assertGreater(html.find("bleed produkt-voice"), html.find("bleed produkt-insight"))
-        self.assertIn('class="bildfeld bildfeld-fakten"', voice)
         self.assertIn("Pilotphase", voice)
-        self.assertNotIn("<img", voice)
-        self.assertNotIn("hero-voice", html)
+        if bild_da("voice"):
+            self.assertIn("hero-voice-1600", voice)
+        else:
+            self.assertIn('class="bildfeld bildfeld-fakten"', voice)
+            self.assertNotIn("<img", voice)
+            self.assertNotIn("hero-voice", html)
 
     def test_trust_center_als_dokumentseite(self):
         # Muster 4: Inhaltsleiste links, Text in Lesebreite, Randspalte mit Eckdaten; danach die Einladung

@@ -154,8 +154,13 @@ class SeitenTests(TestCase):
                      'href="/preise/#voice"', "Pilotphase", "Pilotkommunen gesucht."):
             self.assertIn(wort, html)
         hero = html[html.find('role="main"'):]
-        self.assertNotIn("<figure", hero[:hero.find("</section>")])
-        self.assertNotIn("hero-voice", html)
+        hero = hero[:hero.find("</section>")]
+        if baender.bild_da("voice"):
+            # Bild geliefert: im Kopf wie bei Session und Work
+            self.assertIn("hero-voice-800.webp", hero)
+        else:
+            self.assertNotIn("<figure", hero)
+            self.assertNotIn("hero-voice", html)
         graph = json.loads(LD.search(html).group(1))["@graph"]
         produkte = [k["name"] for k in graph if k["@type"] == "SoftwareApplication"]
         self.assertIn("mandari Voice", produkte)
