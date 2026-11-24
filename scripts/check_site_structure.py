@@ -47,6 +47,7 @@ PRODUKTE_MENUE = [
     ("Für Verwaltungen", "/kommunen/"),
     ("Für Fraktionen", "/fraktionen/"),
     ("Für Bürger:innen", "/produkte/#insight"),
+    ("mandari Voice", "/voice/"),
     ("Roadmap", "/roadmap/"),
 ]
 HAUPTMENUE = PRODUKTE_MENUE + [("Preise", "/preise/"), ("Unternehmen", "/unternehmen/"), ("Kontakt", "/kontakt/")]
@@ -66,6 +67,7 @@ FUSSZEILE = {
         ("Sitzungsmanagement", "/sitzungsmanagement/"),
         ("Bürgerinformationssystem", "/buergerinformationssystem/"),
         ("OParl-Schnittstelle", "/oparl-schnittstelle/"),
+        ("mandari Voice", "/voice/"),
     ],
     "Lösungen": [
         ("Für Verwaltungen", "/kommunen/"),

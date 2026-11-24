@@ -12,7 +12,7 @@
                 <ul class="qa-eintraege">
                     {% for e in punkt.eintraege %}
                     <li{% if e.produkt %} class="produkt-{{ e.produkt }}"{% endif %}>
-                        <p class="text-sm"><span class="font-semibold {% if e.produkt %}kenn{% else %}m-tinte{% endif %}">{% if e.produkt == "session" %}Session{% elif e.produkt == "work" %}Work{% elif e.produkt == "insight" %}Insight{% else %}Plattform{% endif %}</span>{% if e.status %}<span class="m-leise ml-2">{{ e.status }}</span>{% endif %}</p>
+                        <p class="text-sm"><span class="font-semibold {% if e.produkt %}kenn{% else %}m-tinte{% endif %}">{% if e.produkt == "session" %}Session{% elif e.produkt == "work" %}Work{% elif e.produkt == "insight" %}Insight{% elif e.produkt == "voice" %}Voice{% else %}Plattform{% endif %}</span>{% if e.status %}<span class="m-leise ml-2">{{ e.status }}</span>{% endif %}</p>
                         <h3 class="mt-1 text-lg leading-snug font-semibold m-tinte">{{ e.titel }}</h3>
                         {% if e.text %}<p class="mt-1.5 text-base m-text">{{ e.text }}</p>{% endif %}
                         {% if e.link_label and e.link_url %}<p class="mt-2 text-base"><a class="textlink" href="{{ e.link_url }}">{{ e.link_label }}</a></p>{% endif %}

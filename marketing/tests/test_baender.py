@@ -87,6 +87,8 @@ class ProduktTests(SimpleTestCase):
         self.assertEqual(produkt_aus("Bürgerportal mandari Insight"), "insight")
         self.assertEqual(produkt_aus("Verwaltungs-RIS mandari Session"), "session")
         self.assertEqual(produkt_aus("Work (Fraktionen)"), "work")
+        self.assertEqual(produkt_aus("mandari Voice"), "voice")
+        self.assertEqual(produkt_aus("Voice Minutes"), "voice")
 
     def test_mehrere_oder_keins(self):
         self.assertEqual(produkt_aus("Session · Work · Insight"), "")
@@ -115,7 +117,7 @@ class SeitenTests(TestCase):
 
     def test_benachbarte_baender_unterscheiden_sich(self):
         for url in ["/", "/produkte/", "/fraktionen/", "/kommunen/", "/preise/", "/unternehmen/", "/presse/",
-                    "/roadmap/", "/vergabe/", "/open-source/", "/karriere/"]:
+                    "/roadmap/", "/vergabe/", "/open-source/", "/karriere/", "/voice/"]:
             baender = baender_der_seite(self.seite(url))
             self.assertGreater(len(baender), 2, url)
             for links, rechts in zip(baender, baender[1:]):
@@ -143,6 +145,14 @@ class SeitenTests(TestCase):
         self.assertNotIn(" links scroll-mt-24", html)
         self.assertLess(html.find("bleed produkt-session"), html.find("bleed produkt-work"))
         self.assertLess(html.find("bleed produkt-work"), html.find("bleed produkt-insight"))
+        # mandari Voice: Solange sein Bildschirm fehlt, stehen die Eckdaten in der Kennfläche, ohne kaputtes Bild
+        voice = html[html.find('class="wrap bleed produkt-voice scroll-mt-24"'):]
+        voice = voice[:voice.find("</article>")]
+        self.assertGreater(html.find("bleed produkt-voice"), html.find("bleed produkt-insight"))
+        self.assertIn('class="bildfeld bildfeld-fakten"', voice)
+        self.assertIn("Pilotphase", voice)
+        self.assertNotIn("<img", voice)
+        self.assertNotIn("hero-voice", html)
 
     def test_trust_center_als_dokumentseite(self):
         # Muster 4: Inhaltsleiste links, Text in Lesebreite, Randspalte mit Eckdaten; danach die Einladung
@@ -164,7 +174,7 @@ class SeitenTests(TestCase):
         bilder = {"/produkte/": ["hero-session-800", "hero-work-800", "hero-insight-muenster-800"],
                   "/kommunen/": ["hero-session-800"], "/fraktionen/": ["hero-work-800"]}
         for url in ["/produkte/", "/kommunen/", "/fraktionen/", "/preise/", "/unternehmen/", "/presse/",
-                    "/trust/", "/vergleich/", "/kontakt/", "/quellen/", "/impressum/", "/releases/"]:
+                    "/trust/", "/vergleich/", "/kontakt/", "/quellen/", "/impressum/", "/releases/", "/voice/"]:
             html = self.seite(url)
             self.assertEqual(baender_der_seite(html)[0], "hell", url)
             kopf = html[html.find('role="main"'):]
@@ -213,9 +223,10 @@ class SeitenTests(TestCase):
         preise = self.seite("/preise/")
         self.assertLess(preise.find(">mandari Session</h3>"), preise.find(">mandari Work</h3>"))
         self.assertLess(preise.find(">mandari Work</h3>"), preise.find(">mandari Insight</h3>"))
+        self.assertLess(preise.find(">mandari Insight</h3>"), preise.find(">mandari Voice</h3>"))
 
     def test_einladung_am_ende_dunkel(self):
-        for url in ["/produkte/", "/preise/", "/unternehmen/"]:
+        for url in ["/produkte/", "/preise/", "/unternehmen/", "/voice/"]:
             self.assertEqual(baender_der_seite(self.seite(url))[-1], "tinte", url)
 
     def test_kontakt_hat_ueberschrift(self):

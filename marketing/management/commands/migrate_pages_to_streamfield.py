@@ -123,6 +123,7 @@ def get_marketing_definitions() -> dict:
     from marketing import seeds_muster as m  # Abschnittsmuster (Musterkatalog)
     from marketing import seeds_ris  # Sachseite /ratsinformationssystem/
     from marketing import seeds_buergerinformationssystem, seeds_oparl, seeds_sitzungsmanagement  # Sachseiten (#939)
+    from marketing import seeds_voice  # Produktseite /voice/ und die Preise von mandari Voice
     from marketing.seeds_unternehmen import get_company_page_definitions
 
     return {
@@ -189,20 +190,21 @@ def get_marketing_definitions() -> dict:
         ],
 
         # ════════════════════════════════════════════════════════════
-        # /preise/ — Insight + Work + Session
+        # /preise/ — Insight + Work + Session + Voice (Preise von Voice in marketing/seeds_voice.py)
         # ════════════════════════════════════════════════════════════
         "preise": [
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Faire Preise für", "title_highlight": "faire Demokratie.",
                 "subline": "Das Bürgerportal ist kostenlos, mandari Work hat einen festen Preis je Fraktion, "
-                            "mandari Session kalkulieren wir je Kommune. Ohne versteckte Kosten, ohne Anbieterbindung.",
+                            "mandari Session kalkulieren wir je Kommune, mandari Voice hat feste Pakete nach "
+                            "Einwohnerzahl. Ohne versteckte Kosten, ohne Anbieterbindung.",
                 "subline_secondary": "",
                 "ctas": [cta(WORK_AUFRUF, WORK_AUFRUF_URL, "zap", "primary"),
                          cta("Erstgespräch vereinbaren", "/kontakt/#termin", "calendar", "secondary")],
                 "background_color": "primary",
             }),
-            # Die eine erlaubte Rasterstelle der Seite: drei gleichrangige Preisstufen
+            # Die eine erlaubte Rasterstelle der Seite: vier gleichrangige Preisstufen, je Produkt eine
             ("pricing_table", {
                 "header": hdr(title="Was mandari kostet", align="center",
                               subline="Alle Preise inkl. 19 % MwSt."),
@@ -239,6 +241,7 @@ def get_marketing_definitions() -> dict:
                                   bullet("Veröffentlichung nach OParl", "file-json"),
                                   bullet("Übernahme aus dem bisherigen System", "users")],
                      "is_highlighted": False, "cta_label": "Angebot anfragen", "cta_url": "/kontakt/?subject=Session-Angebot"},
+                    seeds_voice.preisstufe(),
                 ],
             }),
             # Muster 3 als Preisliste
@@ -261,6 +264,8 @@ def get_marketing_definitions() -> dict:
                 subline="Erweitern Sie mandari Work bei Bedarf. Alle Preise brutto inklusive Mehrwertsteuer.",
                 anchor="addons",
             ),
+            # mandari Voice: Tabelle nach Einwohnerzahl (#voice), Probephase, Gerät und Optionen
+            *seeds_voice.preise(),
             ("feature_matrix", {
                 "header": hdr(title="Wer macht was?", align="center",
                               subline="Drei Wege, mandari zu betreiben. Die Software ist in allen Fällen dieselbe und steht unter AGPL-3.0, der Unterschied liegt in Verantwortung und Aufwand.",
@@ -378,8 +383,17 @@ def get_marketing_definitions() -> dict:
                                   "und kostenlos.",
                                   fakten=[("Für", "Bürger:innen"), ("Stand", "Im Einsatz")],
                                   link_label="Bürgerportal öffnen", link_url="/insight/", anchor="insight"),
+                    # Bildschirm folgt (baender.PRODUKTE["voice"]); bis dahin stehen die Eckdaten in der Kennfläche
+                    m.produktbild("voice", "mandari Voice",
+                                  "Demokratie hörbar machen. mandari Voice überträgt die Sitzung, untertitelt sie live "
+                                  "und macht daraus eine prüffertige Niederschrift mit Sprechernamen.",
+                                  fakten=[("Für", "Verwaltungen und ihre Gremien"), ("Stand", "Pilotphase"),
+                                          ("Bausteine", "Minutes, Stream, Live, Connect, Bridge"),
+                                          ("Läuft", "neben jedem Ratsinformationssystem oder ganz ohne")],
+                                  link_label="mandari Voice ansehen", link_url="/voice/", anchor="voice"),
                 ],
-                subline="Drei Produkte für die drei Seiten der Ratsarbeit. Einzeln stark, zusammen ein System.",
+                subline="Session für die Verwaltung, Work für die Fraktionen, Insight für die Öffentlichkeit und Voice "
+                        "für die Sitzung selbst. Einzeln stark, zusammen ein System.",
                 anchor="heute",
                 # Weitere Werkzeuge kündigen wir nicht auf den Produktseiten an; was geplant ist, steht in der Roadmap.
                 # Textlinks zu den Sachseiten (#939)
@@ -393,8 +407,9 @@ def get_marketing_definitions() -> dict:
                 "Ein Fundament für alles",
                 [
                     m.begriff("Ein Datenbestand",
-                              "Sitzungen, Vorlagen, Beschlüsse und Dokumente liegen einmal vor. Jedes Produkt arbeitet auf "
-                              "demselben Stand – ohne Export, ohne Abgleich."),
+                              "Sitzungen, Vorlagen, Beschlüsse und Dokumente liegen einmal vor. Session, Work und "
+                              "Insight arbeiten auf demselben Stand – ohne Export, ohne Abgleich. mandari Voice läuft "
+                              "eigenständig und holt sich, was es braucht, über OParl."),
                     m.begriff("Offene Standards",
                               "Öffentliche Ratsdaten stehen über OParl 1.1 bereit; Beschlüsse, Berichte und Sitzungsgeld "
                               "exportieren Sie als CSV und JSON.",
@@ -413,7 +428,7 @@ def get_marketing_definitions() -> dict:
             ),
             ("feature_matrix", {
                 "header": hdr(title="Welches Modul kann was?", anchor_id="funktionen",
-                              subline="Alle Funktionen der drei Produkte, Stand November 2026. Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
+                              subline="Alle Funktionen von Session, Work und Insight, Stand November 2026. Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
                 "columns": ["Insight (Bürgerportal)", "Work (Fraktionen)", "Session (Verwaltung)"],
                 "show_legend": True,
                 "groups": [
@@ -487,7 +502,7 @@ def get_marketing_definitions() -> dict:
                         frow("Externer Penetrationstest", cell("planned", "2027"), cell("planned", "2027"), cell("planned", "2027")),
                     ),
                 ],
-                "footnote": "<p>Geplante Funktionen mit Zeitraum finden Sie in der <a href=\"/roadmap/\">Roadmap</a> und als Issues auf <a href=\"https://github.com/mandariOSS/mandari/issues\">GitHub</a>. Wie sich das zu etablierten Ratsinformationssystemen verhält, zeigt der <a href=\"/vergleich/\">RIS-Vergleich</a>. Details zu jeder Funktion in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>",
+                "footnote": "<p>Übertragung, Live-Untertitel und den Entwurf der Niederschrift aus der Aufnahme leistet <a href=\"/voice/\">mandari Voice</a>, verbunden mit Session oder neben jedem anderen Ratsinformationssystem.</p><p>Geplante Funktionen mit Zeitraum finden Sie in der <a href=\"/roadmap/\">Roadmap</a> und als Issues auf <a href=\"https://github.com/mandariOSS/mandari/issues\">GitHub</a>. Wie sich das zu etablierten Ratsinformationssystemen verhält, zeigt der <a href=\"/vergleich/\">RIS-Vergleich</a>. Details zu jeder Funktion in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>",
             }),
             # Muster 3: Schnittstellen mit Stand statt sechs Kärtchen
             m.register(
@@ -1113,6 +1128,12 @@ def get_marketing_definitions() -> dict:
         "oparl-schnittstelle": seeds_oparl.seite(),
 
         # ════════════════════════════════════════════════════════════
+        # /voice/ — mandari Voice, eigenständiges Produkt (Übertragung,
+        # Untertitel, Niederschrift); Inhalt in marketing/seeds_voice.py
+        # ════════════════════════════════════════════════════════════
+        "voice": seeds_voice.seite(),
+
+        # ════════════════════════════════════════════════════════════
         # /kommunen/ — Für Kommunen & Verwaltungen (Zielgruppen-Seite)
         # ════════════════════════════════════════════════════════════
         "kommunen": [
@@ -1163,7 +1184,10 @@ def get_marketing_definitions() -> dict:
                      "Gremienarbeit ab: das <a href=\"/sitzungsmanagement/\">Sitzungsmanagement</a> der Verwaltung, "
                      "das Gremieninformationssystem für Ratsmitglieder und das "
                      "<a href=\"/buergerinformationssystem/\">Bürgerinformationssystem</a> für die Öffentlichkeit. "
-                     "mandari bringt diese Seiten auf einer Plattform zusammen.</p>",
+                     "mandari bringt diese Seiten auf einer Plattform zusammen.</p>"
+                     "<p>Ihre Sitzungen übertragen, live untertiteln und den Entwurf der Niederschrift aus der Aufnahme "
+                     "schreiben lassen: Das leistet <a href=\"/voice/\">mandari Voice</a>, verbunden mit Session oder "
+                     "neben Ihrem bisherigen Ratsinformationssystem.</p>",
             ),
             # Muster 5a: zwei Grundsatzentscheidungen, rechts die Eckdaten für die Prüfung
             m.randspalte(
@@ -1464,9 +1488,9 @@ def get_marketing_definitions() -> dict:
                                    text="Anmeldung über den Verzeichnisdienst der Verwaltung mit Rollenzuordnung aus Gruppen.",
                                    link_label="Issue #95", link_url="https://github.com/mandariOSS/mandari/issues/95"),
                         m.vorhaben("KI-Entwurf der Niederschrift", produkt="session", status="Geplant",
-                                   text="Entwurf je Tagesordnungspunkt aus der Audioaufzeichnung, Transkription ohne "
-                                        "Übermittlung in Drittländer, Nichtöffentliches nur mit selbst betriebenem "
-                                        "Sprachmodell. Der Sitzungsdienst prüft und übernimmt.",
+                                   text="Entwurf je Tagesordnungspunkt aus der Audioaufzeichnung über mandari Voice, "
+                                        "Transkription ohne Übermittlung in Drittländer, Nichtöffentliches nur über "
+                                        "geschützte Infrastruktur. Der Sitzungsdienst prüft und übernimmt.",
                                    link_label="Issue #180", link_url="https://github.com/mandariOSS/mandari/issues/180"),
                         m.vorhaben("Hybride und digitale Gremiensitzungen", produkt="session", status="Geplant",
                                    text="Sitzungsformat mit Landesprofil, Teilnahmeart und Live-Cockpit sind geliefert. Es "
@@ -1480,6 +1504,11 @@ def get_marketing_definitions() -> dict:
                                         "Anfragen und Eingaben, Sitzungsgeld mit Fahrtkosten und Verdienstausfall, "
                                         "elektronische Signatur, E-Akte-Übergabe.",
                                    link_label="Vorhaben #496 ansehen", link_url="https://github.com/mandariOSS/mandari/issues/496"),
+                        m.vorhaben("Pilotbetrieb mandari Voice", produkt="voice", status="Geplant, 2027",
+                                   text="Übertragung, Live-Untertitel und Niederschrift in den Gremien erster "
+                                        "Kommunen, neben ihrem Ratsinformationssystem oder mit mandari Session. "
+                                        "Pilotkommunen gesucht.",
+                                   link_label="mandari Voice ansehen", link_url="/voice/"),
                         m.vorhaben("Native App für Android und iOS", produkt="insight", status="Geplant",
                                    text="Termine, Vorlagen, Suche und Benachrichtigungen aufs Smartphone; später "
                                         "Mandatsträger-Modus mit Offline-Sitzungsmappen.",
@@ -1510,6 +1539,7 @@ def get_marketing_definitions() -> dict:
                 (
                     "<h3>November 2026</h3>"
                     "<ul>"
+                    "<li><strong>mandari Voice:</strong> neu aufgenommen. Übertragung, Live-Untertitel und Niederschrift als eigenes Produkt, in der Pilotphase. Der KI-Entwurf der Niederschrift in Session kommt über die Anbindung an Voice.</li>"
                     "<li><strong>Kosten von Vorlagen und Kalender:</strong> neu geliefert mit mandari 0.13.1, außerhalb des Zwei-Wochen-Takts.</li>"
                     "<li><strong>Vorlagen in einfacher Sprache:</strong> geliefert statt „In Prüfung, nach 1.0“. Seit mandari 0.13 zeigt das Bürgerportal oben auf dem Vorgang eine KI-Kurzfassung und auf Wunsch eine Fassung in Einfacher Sprache.</li>"
                     "<li><strong>Release-Takt:</strong> Ab mandari 0.13 erscheint alle zwei Wochen eine neue Version; die erste Version jedes Quartals ist eine Pflegeversion mit sechs Monaten Sicherheitskorrekturen.</li>"

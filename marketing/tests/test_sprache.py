@@ -21,7 +21,7 @@ VERBOTEN = [
 ALTE_AUFRUFE = {"Termin vereinbaren", "Vorführung anfragen", "Kontakt aufnehmen", "Beta-Zugang anfragen",
                 "Jetzt buchen", "Frage stellen", "Compliance-Call buchen", "Konkrete Frage stellen"}
 _ADRESSE = re.compile(r"""(?:href|src)=\\?["'][^"']*["']|https?://\S+""")
-_KLEIN = re.compile(r"mandari (work|session|insight)\b")
+_KLEIN = re.compile(r"mandari (work|session|insight|voice)\b")
 #: Feste Schreibweisen, die ein „&“ enthalten dürfen (Firmennamen, Zitat aus einer Anbieterquelle)
 _AUSNAHMEN = re.compile(r"GmbH & Co\. KG|Drag & Drop")
 #: Felder mit Adressen und Ankern: keine Texte, die jemand liest

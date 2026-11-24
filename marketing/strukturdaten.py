@@ -10,8 +10,8 @@ Jede Seite trägt genau ein ``<script type="application/ld+json">`` mit einem ``
   ihm nie widersprechen.
 * **SoftwareApplication** auf den Seiten in ``SOFTWARE_SEITEN`` – bewusst ohne ``offers``: Preise stehen nur
   auf /preise/ und in der Preisliste, nicht in Daten, die Suchmaschinen als Angebot auswerten.
-* Je Produkt (mandari Session, Work, Insight) eine eigene **SoftwareApplication** auf seiner Seite und auf den
-  Übersichten (``PRODUKTE``), mit Zielgruppe und Stand aus ``SPRACHE.md`` („Stand der Produkte“). So ordnen
+* Je Produkt (mandari Session, Work, Insight, Voice) eine eigene **SoftwareApplication** auf seiner Seite und auf
+  den Übersichten (``PRODUKTE``; mandari Voice nur auf /produkte/, die RIS-Seite zeigt es nicht), mit Zielgruppe und Stand aus ``SPRACHE.md`` („Stand der Produkte“). So ordnen
   Suchmaschinen und KI-Suchen jedes Produkt mit eigenem Namen ein, statt Angaben zu raten (mandari#1309).
 * **SoftwareSourceCode** mit dem Repository auf /open-source/ und /produkte/.
 * **FAQPage** aus jedem Baustein ``accordion_faq`` der Seite (Frage und Antwort als Klartext).
@@ -40,7 +40,9 @@ LOGO = "brand/mandari-logo.png"
 # Seiten, auf denen die Software selbst beschrieben ist (Slugs)
 SOFTWARE_SEITEN = {"ratsinformationssystem", "kommunen", "produkte",
                    # Sachseiten zu weiteren Suchbegriffen (Issue mandariOSS/mandari#939)
-                   "sitzungsmanagement", "buergerinformationssystem", "oparl-schnittstelle"}
+                   "sitzungsmanagement", "buergerinformationssystem", "oparl-schnittstelle",
+                   # Produktseite von mandari Voice
+                   "voice"}
 SOFTWARE_URL = "/produkte/"
 LIZENZ = "https://spdx.org/licenses/AGPL-3.0-or-later.html"
 REPOSITORY = "https://github.com/mandariOSS/mandari"
@@ -56,8 +58,9 @@ ORGANISATION_SEITEN = {"unternehmen"}
 UEBERSICHTEN = {"produkte", "ratsinformationssystem"}
 #: Seiten mit dem Quellcode (Slugs)
 QUELLCODE_SEITEN = {"produkte", "open-source"}
-#: Die drei Produkte: Kennung (Teil der ``@id``), Name, eigene Seite, Seiten (Slugs), Beschreibung, Zielgruppe und
-#: Stand. Beschreibungen nach den Texten der Produktseiten, Stand wie in SPRACHE.md; keine Preise.
+#: Die Produkte: Kennung (Teil der ``@id``), Name, eigene Seite, Seiten (Slugs), Beschreibung, Zielgruppe und Stand,
+#: optional die Übersichten, auf denen das Produkt steht (sonst ``UEBERSICHTEN``). Beschreibungen nach den Texten der
+#: Produktseiten, Stand wie in SPRACHE.md; keine Preise.
 PRODUKTE = (
     {
         "kennung": "session",
@@ -90,6 +93,19 @@ PRODUKTE = (
         "stand": "Im Einsatz",
         # Das Bürgerportal ist kostenlos (/preise/); das ist eine Eigenschaft, kein Angebot mit Preis
         "kostenlos": True,
+    },
+    {
+        "kennung": "voice",
+        "name": "mandari Voice",
+        "url": "/voice/",
+        "seiten": {"voice"},
+        # Eigenständiges Produkt: steht auf /produkte/, aber nicht auf der Sachseite zum Ratsinformationssystem
+        "uebersichten": {"produkte"},
+        "description": "Übertragung, Live-Untertitel und Niederschrift für Gremiensitzungen: Livestream, Untertitel "
+                       "in Echtzeit und ein Entwurf der Niederschrift mit Sprechernamen, ohne Stimmbiometrie, neben "
+                       "jedem Ratsinformationssystem.",
+        "zielgruppe": "Kommunalverwaltungen, Sitzungsdienst und Schriftführung",
+        "stand": "Pilotphase",
     },
 )
 
@@ -220,7 +236,7 @@ def graph(page=None) -> list[dict]:
             "hasPart": [{"@id": f"{basis}#{produkt['kennung']}"} for produkt in PRODUKTE],
         })
     for produkt in PRODUKTE:
-        if slug in UEBERSICHTEN or slug in produkt["seiten"]:
+        if slug in produkt.get("uebersichten", UEBERSICHTEN) or slug in produkt["seiten"]:
             knoten.append(_produkt(produkt, basis, organisation))
     if slug in QUELLCODE_SEITEN:
         knoten.append({

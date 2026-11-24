@@ -117,6 +117,17 @@ MARKETING_PAGE_META = [
             "Daten nachnutzen und aus dem bisherigen RIS einlesen."
         ),
     },
+    # mandari Voice: eigenständiges Produkt für Übertragung, Live-Untertitel und Niederschrift (Inhalt in
+    # marketing/seeds_voice.py); im Produkte-Menü und in der Fußzeile verlinkt, keine Preise in Titel und Description.
+    {
+        "title": "mandari Voice",
+        "slug": "voice",
+        "seo_title": "mandari Voice: Livestream und Niederschrift",
+        "search_description": (
+            "mandari Voice überträgt Ratssitzungen, untertitelt sie live und entwirft die Niederschrift mit "
+            "Sprechernamen. Neben jedem RIS, ohne Stimmbiometrie."
+        ),
+    },
     # Suchbegriff „Fraktionssoftware“ (#939); keine Preise in Titel und Description
     {
         "title": "Für Fraktionen",

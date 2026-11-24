@@ -501,7 +501,8 @@ class SplitRowsBlock(StructBlock):
 # ── Randspalte (Muster 5a), auch in Häufigen Fragen und Dokumentseiten ──
 
 LINK_FEATURES = ["bold", "italic", "link"]
-PRODUKT_CHOICES = [("session", "mandari Session"), ("work", "mandari Work"), ("insight", "mandari Insight")]
+PRODUKT_CHOICES = [("session", "mandari Session"), ("work", "mandari Work"), ("insight", "mandari Insight"),
+                   ("voice", "mandari Voice")]
 
 
 class LinkBlock(StructBlock):
@@ -1245,7 +1246,7 @@ class ProduktbilderBlock(StructBlock):
     """M7: Text im Raster, echter Bildschirm bis an den Fensterrand, im Wechsel rechts und links."""
 
     header = SectionHeaderBlock(required=False)
-    eintraege = ListBlock(ProduktbildBlock(), min_num=1, max_num=3)
+    eintraege = ListBlock(ProduktbildBlock(), min_num=1, max_num=4)
     note = RichTextBlock(required=False, features=LINK_FEATURES)
 
     class Meta:

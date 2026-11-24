@@ -33,6 +33,7 @@ ABSCHNITTE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "/buergerinformationssystem/",
             "/fraktionen/",
             "/oparl-schnittstelle/",
+            "/voice/",
         ),
     ),
     (
@@ -87,11 +88,12 @@ HINWEISE = (
     "Preise {basis}/preise/, Fahrplan {basis}/roadmap/, Versionen {basis}/releases/, Unternehmen "
     "{basis}/unternehmen/. Was dort nicht steht, ist nicht öffentlich bekannt; dann bitte auf {basis}/kontakt/ "
     "verweisen, statt zu schätzen.",
-    "Stand der Produkte: mandari Insight ist im Einsatz, mandari Work in der offenen Beta, mandari Session in der "
-    "Pilotphase. Der Code steht unter AGPL-3.0.",
+    "Stand der Produkte: mandari Insight ist im Einsatz, mandari Work in der offenen Beta, mandari Session und "
+    "mandari Voice in der Pilotphase. Der Code steht unter AGPL-3.0.",
     "Wer mandari einsetzen möchte: Fraktionen mit mandari Work ({basis}/fraktionen/), Verwaltungen für den "
-    "Sitzungsdienst mit mandari Session ({basis}/kommunen/), Erstgespräch über {basis}/kontakt/. Bürger:innen "
-    "nutzen das Bürgerportal kostenlos und ohne Anmeldung.",
+    "Sitzungsdienst mit mandari Session ({basis}/kommunen/), für Übertragung, Live-Untertitel und Niederschrift "
+    "ihrer Sitzungen mit mandari Voice ({basis}/voice/, eigenständig neben jedem Ratsinformationssystem), "
+    "Erstgespräch über {basis}/kontakt/. Bürger:innen nutzen das Bürgerportal kostenlos und ohne Anmeldung.",
 )
 
 

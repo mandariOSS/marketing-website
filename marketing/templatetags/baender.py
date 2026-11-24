@@ -21,13 +21,16 @@ selbst stehen dort ebenfalls (Klassen ``band-*`` und ``produkt-*``, hell und dun
 Produktfarben (aus den Anwendungen abgeleitet): Session trägt ein Petrol, abgeleitet vom Blau des
 Sitzungsdienstes (Standardfarbe der Kommune in Session) und so weit ins Petrol geschoben, dass es sich
 am Handy klar vom Indigo abhebt; Work das Indigo des Fraktionsbereichs (Standardfarbe der Organisation
-in Work), Insight ein ruhiges Grün, wie bisher auf der Preisseite. Die Produkte stehen überall in derselben
-Reihenfolge: Session, Work, Insight.
+in Work), Insight ein ruhiges Grün, wie bisher auf der Preisseite, Voice ein Bernstein: die einzige warme
+Kennfarbe neben drei kühlen, ohne das Rot einer Warnung. Die Produkte stehen überall in derselben
+Reihenfolge: Session, Work, Insight, Voice.
 """
 
 import re
+from functools import lru_cache
 
 from django import template
+from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
@@ -44,10 +47,11 @@ MARKE_TYPEN = {"zusage"}
 
 # Seiten mit einem echten Produktbild im Hero: der Stapel aus drei Bildschirmen wie auf der Startseite
 # oder ein Bildschirm des Produkts, dem die Seite gehört.
-HERO_BILD = {"produkte": "stapel", "kommunen": "session", "fraktionen": "work"}
+# mandari Voice zeigt sein Bild, sobald die Dateien vorliegen (``bild_da``); bis dahin bleibt der Kopf kompakt.
+HERO_BILD = {"produkte": "stapel", "kommunen": "session", "fraktionen": "work", "voice": "voice"}
 
 # Feste Reihenfolge der Produkte in Tabellen, Preisen und Flächen
-REIHENFOLGE = ("session", "work", "insight")
+REIHENFOLGE = ("session", "work", "insight", "voice")
 
 PRODUKTE = {
     "session": {
@@ -72,6 +76,17 @@ PRODUKTE = {
             "datei": "hero-insight-muenster",
             "alt": "mandari Insight für Münster: Suche in den Ratsinformationen, kommende Sitzungen und neueste "
                    "Vorgänge der Stadt",
+        },
+    },
+    # Bildschirm aus der Demo von mandari Voice: folgt. Bis alle Dateien in static/images/startseite liegen
+    # (scripts/hero_avif.py --quelle hero-voice=…), bleiben Seitenkopf und Produktfläche ohne Bild (``bild_da``).
+    "voice": {
+        "name": "mandari Voice",
+        "bild": {
+            "datei": "hero-voice",
+            "alt": "mandari Voice: Niederschrift einer Ratssitzung im Editor, je Satz mit Sprechername und Ton zum "
+                   "Nachhören",
+            "folgt": True,
         },
     },
 }
@@ -109,7 +124,22 @@ _PRODUKT_MUSTER = {
     "session": re.compile(r"\bSession\b"),
     "work": re.compile(r"\bWork\b"),
     "insight": re.compile(r"\bInsight\b|Bürgerportal"),
+    "voice": re.compile(r"\bVoice\b"),
 }
+
+
+@lru_cache(maxsize=None)
+def bild_da(key):
+    """Liegt das Bild eines Produkts vor? Bilder mit ``folgt`` zählen erst, wenn jede Breite als WebP und AVIF in
+    ``static/images/startseite`` liegt: Ein fehlendes Bild gäbe ein kaputtes ``<img>``, und mit dem Manifest von
+    WhiteNoise bräche ``static()`` sogar ab. Ohne Bild bleiben Seitenkopf und Produktfläche ohne Bildschirm."""
+    bild = (PRODUKTE.get(key) or {}).get("bild")
+    if not bild:
+        return False
+    if not bild.get("folgt"):
+        return True
+    return all(finders.find(f"{BILD_ORDNER}/{bild['datei']}-{breite}.{endung}")
+               for breite in QUER_BREITEN for endung in ("webp", "avif"))
 
 
 def band_folge(typen, ruhig=False):
@@ -204,9 +234,10 @@ def abschnitt(band=None, anfang=True, ende=True, standard=HELL, art="abschnitt")
 
 @register.simple_tag(takes_context=True)
 def hero_bild(context):
-    """Bild im Hero der aktuellen Seite: ``stapel`` (drei Produkte), ein Produktschlüssel oder ``""``."""
+    """Bild im Hero der aktuellen Seite: ``stapel`` (Session, Work, Insight), ein Produktschlüssel oder ``""``."""
     page = context.get("page")
-    return HERO_BILD.get(getattr(page, "slug", ""), "")
+    art = HERO_BILD.get(getattr(page, "slug", ""), "")
+    return art if art == "stapel" or not art or bild_da(art) else ""
 
 
 def produkt_aus(*texte):
@@ -249,9 +280,9 @@ def produkt_bild(key):
     """Bildschirm eines Produkts für den Hero: ``url`` (800 px), ``srcset`` (Querformat), bei Work und Insight
     ``srcset_mobil`` (Hochformat für den Stapel am Handy), je mit ``_avif`` als AVIF, ``sizes`` je Einsatz und der
     Alternativtext."""
-    bild = (PRODUKTE.get(key) or {}).get("bild")
-    if not bild:
+    if not bild_da(key):
         return None
+    bild = PRODUKTE[key]["bild"]
     datei = bild["datei"]
     daten = {
         **bild,
@@ -299,7 +330,7 @@ def _rang(schluessel):
 
 
 def produkt_ordnung(namen):
-    """Indizes von ``namen`` in der festen Produktreihenfolge (Session, Work, Insight).
+    """Indizes von ``namen`` in der festen Produktreihenfolge (Session, Work, Insight, Voice).
 
     Nur wenn jede Spalte eindeutig ein Produkt ist, wird umsortiert; sonst bleibt die Reihenfolge.
     """
@@ -328,7 +359,7 @@ def produkt_matrix(value):
 
 @register.simple_tag
 def produkt_stufen(tiers):
-    """Preisstufen in Produktreihenfolge (Session, Work, Insight), wenn jede Stufe ein Produkt ist."""
+    """Preisstufen in Produktreihenfolge (Session, Work, Insight, Voice), wenn jede Stufe ein Produkt ist."""
     stufen = list(tiers or [])
     return [stufen[i] for i in produkt_ordnung([t.get("name") for t in stufen])]
 

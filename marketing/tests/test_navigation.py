@@ -43,6 +43,14 @@ class KopfzeileTests(SimpleTestCase):
         self.assertEqual(linktexte(html, "/produkte/#insight"), ["Für Bürger:innen", "Für Bürger:innen"])
         self.assertEqual(linktexte(html, "/accounts/login/?next=/work/"), ["Anmelden", "Anmelden"])
 
+    def test_produkte_menue_nennt_mandari_voice(self):
+        # Eigenständiges Produkt: mit seinem Namen im Produkte-Menü (Desktop und Slide-Menü), als Bereich markiert
+        html = kopfzeile("/preise/")
+        self.assertEqual(linktexte(html, "/voice/"), ["mandari Voice", "mandari Voice"])
+        knopf = re.compile(r'<button[^>]*aria-controls="produkte-menue"[^>]*>', re.S)
+        self.assertIn('data-aktiv="true"', knopf.search(kopfzeile("/voice/")).group(0))
+        self.assertEqual(kopfzeile("/voice/").count('href="/voice/" aria-current="page"'), 2)
+
     def test_produkte_knopf_zeigt_aktuellen_bereich(self):
         knopf = re.compile(r'<button[^>]*aria-controls="produkte-menue"[^>]*>', re.S)
         self.assertIn('data-aktiv="true"', knopf.search(kopfzeile("/kommunen/")).group(0))
