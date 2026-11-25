@@ -7,6 +7,7 @@
 <section class="{% abschnitt band band_anfang band_ende standard='grau' %}">
     <div class="wrap">
         {% if self.header %}{% include_block self.header %}{% endif %}
+        {% if self.aufklappbar %}<details class="aufklapp"><summary>Alle Funktionen im Vergleich anzeigen</summary>{% endif %}
 
         <div class="relative sm:overflow-x-auto max-w-5xl rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800" tabindex="0" role="region" aria-label="Funktionsvergleich mandari und {{ self.competitor_label }}">
             <table class="block sm:table w-full sm:min-w-[640px] text-sm border-collapse">
@@ -42,5 +43,6 @@
             {{ self.footnote|richtext }}
         </div>
         {% endif %}
+        {% if self.aufklappbar %}</details>{% endif %}
     </div>
 </section>
