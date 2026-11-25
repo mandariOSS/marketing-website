@@ -115,8 +115,8 @@ Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Tabelle der Voice-Pr
                 </div>
             </aside>
 
-            {# Am Handy: der Preis bleibt am unteren Rand stehen, solange der Rechner im Bild ist und das Ergebnis nicht.
-               Ein Tipp auf den Preis springt zum Ergebnis mit allen Posten. #}
+            {% comment %}Am Handy: der Preis bleibt am unteren Rand stehen, solange der Rechner im Bild ist und das Ergebnis
+            nicht. Ein Tipp auf den Preis springt zum Ergebnis mit allen Posten.{% endcomment %}
             <div class="rechner-leiste lg:hidden" x-show="leisteZeigen"
                  x-transition:enter="transition-opacity duration-150 motion-reduce:transition-none" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                  x-transition:leave="transition-opacity duration-100 motion-reduce:transition-none" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
