@@ -86,6 +86,11 @@ class SeedTests(SimpleTestCase):
         self.assertEqual([k["bis"] for k in daten["klassen"]], sorted(k["bis"] for k in daten["klassen"]))
         self.assertTrue(all(k["komplett"] > k["minutes"] for k in daten["klassen"]))
         self.assertEqual((daten["bridge"], daten["nachlass_session"], daten["probephase"]), (1990, 20, 357))
+        # Session und Work für alle Fraktionen je Klasse; mit Session ist die Fraktions-Flat nie teurer
+        for klasse in daten["klassen"]:
+            self.assertEqual((klasse["session"], klasse["session_einrichtung"]), preisrechner.SESSION[klasse["kuerzel"]])
+            self.assertLessEqual(klasse["flat_mit_session"], klasse["flat_ohne_session"])
+        self.assertEqual([k["session"] for k in daten["klassen"]], sorted(k["session"] for k in daten["klassen"]))
         self.assertIn("Interne Besprechungen", text(seeds_voice.zusatz_gruppe()))
         self.assertIn("Keine Stundenkontingente, keine Nutzerlizenzen", text(self.seite))
         # Der Teaser nennt den Einstieg aus der Tabelle und führt in den Rechner

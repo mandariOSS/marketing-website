@@ -874,6 +874,12 @@
 .rechner-leiste-betrag { font-size: 1.375rem; line-height: 1.2; font-weight: 700; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
 .rechner-leiste-zusatz { display: block; margin-top: 0.1rem; font-size: 0.8125rem; color: var(--m-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rechner-leiste-knopf { flex: none; white-space: nowrap; }
+/* Die Leiste gibt es nur am Handy; am Desktop läuft das Ergebnis rechts mit (die Regel steht nach den Utilities,
+   deshalb hier und nicht als lg:hidden) */
+@media (min-width: 1024px) { .rechner-leiste { display: none !important; } }
+/* Paket und Säle unter „mandari Voice“, eingerückt auf Höhe des Textes */
+.rechner-unter { padding: 0.25rem 0.5rem 1rem 2.625rem; border-bottom: 1px solid var(--m-linie); }
+.rechner-unter fieldset { border: 0; margin: 0; padding: 0; }
 @media (max-width: 1023px) {
   .rechner-mit-leiste { padding-bottom: 5rem; }
   .rechner input, .rechner select { scroll-margin-bottom: 6rem; }

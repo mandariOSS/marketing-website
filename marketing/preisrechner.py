@@ -2,13 +2,16 @@
 Daten für den Preisrechner auf /preise/ (Baustein ``preisrechner``, templates/marketing/blocks/preisrechner.html,
 static/js/preisrechner.js).
 
-Der Rechner fragt, wer mandari nutzt (Verwaltung, Fraktion, Bürger:in), bei Verwaltungen die Einwohnerzahl und die
-Produkte, und zeigt den Preis im Monat, im Jahr und einmalig. Die Zahlen kommen aus einer Quelle: mandari Voice aus
-``marketing/seeds_voice.py``, mandari Work von hier (dieselben Werte stehen in der Übersicht „Alle Produkte“).
-mandari Session hat noch keine öffentliche Preisliste; der Rechner nennt sie mit „Angebot nach Einwohnerzahl“ und
-zieht den Nachlass für mandari Voice ab.
+Der Rechner fragt, wer mandari nutzt (Verwaltung, Fraktion, Bürger:in). Verwaltungen geben die Einwohnerzahl an und
+wählen mit Ja/Nein: mandari Session (Ratsinformationssystem), mandari Voice (Paket Minutes oder Komplett, Säle mit
+Voice Bridge) und als Zusatz Work für alle Fraktionen (Fraktions-Flat). Angezeigt wird der Preis im Monat, im Jahr,
+einmalig und im ersten Jahr zusammen. Die Zahlen kommen aus einer Quelle: mandari Voice aus
+``marketing/seeds_voice.py``, mandari Session, Fraktions-Flat und mandari Work von hier.
 
-Alle Preise brutto inklusive 19 % MwSt. Ohne JavaScript bleibt die Tabelle der Voice-Preise sichtbar.
+Session und Fraktions-Flat: Vorschlag vom 25.11.2026 nach dem Wettbewerbsranking (intern
+geschaeft/preisuebersicht/WETTBEWERB_RANKING_2026-10.md); vor der Veröffentlichung von Sven freizugeben.
+
+Alle Preise brutto inklusive 19 % MwSt. Ohne JavaScript bleibt die Preistabelle unter dem Rechner sichtbar.
 """
 
 from __future__ import annotations
@@ -19,6 +22,28 @@ from marketing import seeds_voice as voice
 WORK_MONAT = 39.90
 WORK_JAHR = 399
 WORK_DOMAIN = 5
+
+#: mandari Session je Klasse (gleiche Klassen wie Voice): Monatspreis bei Jahresvertrag, Einrichtung; in XL und XXL
+#: ist die Einrichtung ein Ab-Preis (Übernahme aus dem bisherigen System nach Umfang).
+SESSION = {
+    "XS": (249, 1_990),
+    "S": (490, 4_900),
+    "M": (790, 9_900),
+    "L": (1_490, 19_900),
+    "XL": (2_990, 34_900),
+    "XXL": (3_990, 49_000),
+}
+SESSION_EINRICHTUNG_AB = {"XL", "XXL"}
+
+#: Work für alle Fraktionen und Gruppen der Kommune (Fraktions-Flat) je Klasse: mit mandari Session, ohne
+FLAT = {
+    "XS": (149, 179),
+    "S": (190, 229),
+    "M": (290, 349),
+    "L": (490, 590),
+    "XL": (590, 690),
+    "XXL": (590, 690),
+}
 
 ANKER = "rechner"
 URL = f"/preise/#{ANKER}"
@@ -39,7 +64,10 @@ def daten() -> dict:
         "klassen": [
             {"kuerzel": kuerzel, "bis": bis, "einwohner": text, "minutes": minutes, "minutes_einrichtung": e_minutes,
              "komplett": komplett, "komplett_einrichtung": e_komplett,
-             "einrichtung_ab": kuerzel in voice.EINRICHTUNG_AB}
+             "einrichtung_ab": kuerzel in voice.EINRICHTUNG_AB,
+             "session": SESSION[kuerzel][0], "session_einrichtung": SESSION[kuerzel][1],
+             "session_einrichtung_ab": kuerzel in SESSION_EINRICHTUNG_AB,
+             "flat_mit_session": FLAT[kuerzel][0], "flat_ohne_session": FLAT[kuerzel][1]}
             for kuerzel, bis, text, minutes, e_minutes, komplett, e_komplett in voice.VOICE_KLASSEN
         ],
         "bridge": voice.BRIDGE,
@@ -57,9 +85,16 @@ def daten() -> dict:
 
 
 def tabelle() -> list[dict]:
-    """Voice-Preise je Klasse für die Tabelle unter dem Rechner (auch ohne JavaScript lesbar)."""
-    return [
-        {"klasse": kuerzel, "einwohner": einwohner, "minutes": minutes, "minutes_einrichtung": e_minutes,
-         "komplett": komplett, "komplett_einrichtung": e_komplett}
-        for kuerzel, einwohner, minutes, e_minutes, komplett, e_komplett in voice.KLASSEN
-    ]
+    """Preise je Klasse für die Tabelle unter dem Rechner (auch ohne JavaScript lesbar)."""
+    zeilen = []
+    for kuerzel, einwohner, minutes, e_minutes, komplett, e_komplett in voice.KLASSEN:
+        session, e_session = SESSION[kuerzel]
+        zeilen.append({
+            "klasse": kuerzel, "einwohner": einwohner,
+            "session": voice.euro(session), "session_einrichtung": voice.euro(
+                e_session, ab=kuerzel in SESSION_EINRICHTUNG_AB),
+            "minutes": minutes, "minutes_einrichtung": e_minutes,
+            "komplett": komplett, "komplett_einrichtung": e_komplett,
+            "flat": voice.euro(FLAT[kuerzel][0]), "flat_ohne": voice.euro(FLAT[kuerzel][1]),
+        })
+    return zeilen

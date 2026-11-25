@@ -197,8 +197,8 @@ def get_marketing_definitions() -> dict:
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Faire Preise für", "title_highlight": "faire Demokratie.",
                 "subline": "Das Bürgerportal ist kostenlos, mandari Work hat einen festen Preis je Fraktion, "
-                            "mandari Session kalkulieren wir je Kommune, mandari Voice hat feste Pakete nach "
-                            "Einwohnerzahl. Ohne versteckte Kosten, ohne Anbieterbindung.",
+                            "mandari Session und mandari Voice haben feste Preise nach Einwohnerzahl. Ohne "
+                            "versteckte Kosten, ohne Anbieterbindung.",
                 "subline_secondary": "",
                 "ctas": [cta("Preis berechnen", f"#{preisrechner.ANKER}", "", "primary"),
                          cta("Erstgespräch vereinbaren", "/kontakt/#termin", "calendar", "secondary")],
@@ -213,7 +213,7 @@ def get_marketing_definitions() -> dict:
                     m.zeile("mandari Session", "Der Sitzungsdienst Ihrer Verwaltung in einem System, von der "
                             "Tagesordnung bis zur Niederschrift. Bürgerportal und Übernahme aus dem bisherigen "
                             "System inklusive.", url="/kommunen/", ort="für Verwaltungen",
-                            stand="nach Angebot", status="zahl"),
+                            stand=f"ab {seeds_voice.euro(preisrechner.SESSION['XS'][0])} im Monat", status="zahl"),
                     m.zeile("mandari Work", "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand "
                             "recherchieren. Unbegrenzt viele Mitglieder, 25 Gäste inklusive.", url="/fraktionen/",
                             ort="für Fraktionen und Gruppen",
@@ -234,10 +234,10 @@ def get_marketing_definitions() -> dict:
                 "header": m.kopf("Was kostet mandari für Sie?",
                                  "Drei Angaben, dann steht Ihr Preis da. Alle Preise inklusive 19 % MwSt.",
                                  preisrechner.ANKER),
-                "note": f"<p>Monatspreise von mandari Voice bei Jahresvertrag, der Jahrespreis entspricht zehn "
-                        "Monatspreisen. Landkreise zählen eine Klasse unter ihrer Einwohnerzahl, ab 500.000 "
-                        "Einwohner:innen erstellen wir ein Angebot. In beiden Paketen: alle Gremiensitzungen "
-                        f"({seeds_voice.GREMIEN}), unbegrenzt viele Nutzer:innen, Sicherung, Updates und Support.</p>",
+                "note": "<p>Monatspreise bei Jahresvertrag, der Jahrespreis entspricht zehn Monatspreisen. "
+                        "Landkreise zählen eine Klasse unter ihrer Einwohnerzahl, ab 500.000 Einwohner:innen erstellen "
+                        "wir ein Angebot. Immer dabei: unbegrenzt viele Nutzer:innen, Betrieb in Deutschland, "
+                        f"Sicherung, Updates und Support; bei mandari Voice alle Gremiensitzungen ({seeds_voice.GREMIEN}).</p>",
             }),
             # Muster 3 als Preisliste
             m.register(
