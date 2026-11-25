@@ -3,6 +3,7 @@
 // Preisrechner auf /preise/ (templates/marketing/blocks/preisrechner.html, Daten aus marketing/preisrechner.py als
 // JSON im Element #preisrechner-daten). Fragt, wer mandari nutzt. Verwaltungen geben die Einwohnerzahl an und
 // wählen mit Ja/Nein: mandari Session, mandari Voice (Paket, Säle mit Voice Bridge) und Work für alle Fraktionen.
+// Fraktionen wählen ihre Größe (Stufe von mandari Work) und die Zahlweise.
 // Ergebnis: Preis im Monat, im Jahr, einmalig und im ersten Jahr zusammen. Die Auswahl steht in der Adresse
 // (?fuer=…&ew=…), damit sich ein Ergebnis teilen und von anderen Seiten aus vorbelegen lässt.
 //
@@ -25,8 +26,9 @@ document.addEventListener("alpine:init", () => {
   };
 
   window.Alpine.data("preisrechner", () => ({
-    d: { klassen: [], work: {}, links: {}, mwst: 0.19, bridge: 0, nachlass_session: 0, probephase: 0 },
+    d: { klassen: [], work: { stufen: [] }, links: {}, mwst: 0.19, bridge: 0, nachlass_session: 0, probephase: 0 },
     fuer: "",
+    stufe: "klein",
     ew: "",
     kreis: false,
     session: true,
@@ -58,6 +60,7 @@ document.addEventListener("alpine:init", () => {
       const saele = parseInt(q.get("saele"), 10);
       if (saele >= 0 && saele <= 20) this.saele = saele;
       if (WAHL.zahlung.includes(q.get("zahlung"))) this.zahlung = q.get("zahlung");
+      if (this.d.work.stufen.some((s) => s.kuerzel === q.get("stufe"))) this.stufe = q.get("stufe");
       this.domain = q.get("domain") === "1";
 
       HANDY.addEventListener("change", (e) => (this.handy = e.matches));
@@ -82,6 +85,7 @@ document.addEventListener("alpine:init", () => {
         if (this.flat) q.set("flat", "1");
       }
       if (this.fuer === "fraktion") {
+        q.set("stufe", this.stufe);
         q.set("zahlung", this.zahlung);
         if (this.domain) q.set("domain", "1");
       }
@@ -196,10 +200,17 @@ document.addEventListener("alpine:init", () => {
       return this.d.links.voice;
     },
 
-    // mandari Work
+    // mandari Work: Preis der gewählten Stufe (Größe der Fraktion)
+    get workStufe() {
+      const stufen = this.d.work.stufen;
+      return stufen.find((s) => s.kuerzel === this.stufe) || stufen[0] || { name: "", monat: 0, jahr: 0 };
+    },
+    get workPreis() {
+      return this.zahlung === "jahr" ? this.workStufe.jahr : this.workStufe.monat;
+    },
     get workBetrag() {
-      if (this.zahlung === "jahr") return this.d.work.jahr + (this.domain ? this.d.work.domain * 12 : 0);
-      return RUNDEN(this.d.work.monat + (this.domain ? this.d.work.domain : 0));
+      if (this.zahlung === "jahr") return this.workStufe.jahr + (this.domain ? this.d.work.domain * 12 : 0);
+      return RUNDEN(this.workStufe.monat + (this.domain ? this.d.work.domain : 0));
     },
     get workEinheit() {
       return this.zahlung === "jahr" ? "im Jahr" : "im Monat";
@@ -223,7 +234,7 @@ document.addEventListener("alpine:init", () => {
     },
     get leisteZusatz() {
       if (this.fuer === "verwaltung") return `${this.ab(ZAHL(this.erstesJahr))} im ersten Jahr`;
-      if (this.fuer === "fraktion") return "mandari Work";
+      if (this.fuer === "fraktion") return `mandari Work, ${this.workStufe.name}`;
       return "mandari Insight, das Bürgerportal";
     },
     get leisteZiel() {

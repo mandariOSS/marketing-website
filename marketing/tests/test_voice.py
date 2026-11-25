@@ -223,3 +223,27 @@ class SeitenTests(TestCase):
         start = self.seite("/")
         fuss = start[start.rfind("<footer"):]
         self.assertIn('<a href="/voice/">mandari Voice</a>', fuss)
+
+
+class WorkStufenTests(SimpleTestCase):
+    """mandari Work nach Größe der Fraktion ab Version 1.0 (Sven 30.10.2026), bis dahin der Beta-Preis."""
+
+    def test_stufen_und_beta_preis(self):
+        work = preisrechner.daten()["work"]
+        self.assertEqual([s["kuerzel"] for s in work["stufen"]], ["klein", "mittel", "gross"])
+        self.assertEqual([s["monat"] for s in work["stufen"]], [49.90, 89.90, 129.90])
+        # Jahrespreis: zehn Monatspreise (zwei Monate gespart)
+        for stufe in work["stufen"]:
+            self.assertEqual(stufe["jahr"], round(stufe["monat"] * 10))
+        self.assertEqual(work["beta"], {"monat": 39.90, "jahr": 399})
+        self.assertEqual(preisrechner.work_ab(), "ab 49,90 € im Monat")
+
+    def test_preisseite_und_fraktionen_nennen_die_stufen(self):
+        definitionen = get_marketing_definitions()
+        preise, fraktionen = str(definitionen["preise"]), str(definitionen["fraktionen"])
+        # Übersicht mit dem Einstieg, kein Pauschalpreis mehr
+        self.assertIn(preisrechner.work_ab(), preise)
+        for alt in ("39,90 € im Monat", "Preis je Fraktion", "Der Preis bleibt gleich"):
+            self.assertNotIn(alt, preise, alt)
+        self.assertNotIn("pauschal für die ganze Fraktion", fraktionen)
+        self.assertIn("nach Größe der Fraktion, bis dahin 39,90 € für jede Fraktion", fraktionen)

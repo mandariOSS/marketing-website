@@ -2,7 +2,8 @@
 {% comment %}
 Preisrechner (marketing/preisrechner.py, static/js/preisrechner.js): links die Fragen, rechts das Ergebnis im Monat,
 im Jahr, einmalig und im ersten Jahr zusammen. Verwaltungen wählen mit Ja/Nein: mandari Session, mandari Voice und
-Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Eine Ebene: die Fragen stehen direkt auf dem
+Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Fraktionen wählen ihre Größe (Stufe von
+mandari Work, ab Version 1.0) und die Zahlweise; bis 1.0 steht der Beta-Preis dabei. Eine Ebene: die Fragen stehen direkt auf dem
 Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
 darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am unteren Rand.
 {% endcomment %}
@@ -19,7 +20,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                     <legend class="rechner-frage">Wer nutzt mandari?</legend>
                     <div class="rechner-wahl">
                         <label class="rechner-option"><input type="radio" name="fuer" value="verwaltung" x-model="fuer"><span><span class="rechner-titel">Verwaltung</span> <span class="rechner-hilfe">Kommune, Kreis oder Zweckverband</span></span></label>
-                        <label class="rechner-option"><input type="radio" name="fuer" value="fraktion" x-model="fuer"><span><span class="rechner-titel">Fraktion oder Gruppe</span> <span class="rechner-hilfe">mandari Work, ein Preis je Fraktion</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="fraktion" x-model="fuer"><span><span class="rechner-titel">Fraktion oder Gruppe</span> <span class="rechner-hilfe">mandari Work, Preis nach Größe der Fraktion</span></span></label>
                         <label class="rechner-option"><input type="radio" name="fuer" value="buerger" x-model="fuer"><span><span class="rechner-titel">Bürgerin oder Bürger</span> <span class="rechner-hilfe">mandari Insight, das Bürgerportal</span></span></label>
                     </div>
                 </fieldset>
@@ -57,10 +58,19 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
 
                 <div x-show="fuer === 'fraktion'" class="rechner-schritte">
                     <fieldset>
+                        <legend class="rechner-frage">Wie groß ist Ihre Fraktion?</legend>
+                        <div class="rechner-wahl">
+                            <template x-for="s in d.work.stufen" :key="s.kuerzel">
+                                <label class="rechner-option"><input type="radio" name="stufe" :value="s.kuerzel" x-model="stufe"><span><span class="rechner-titel"><span x-text="s.name"></span> <span class="rechner-preis" x-text="eur(s.monat) + ' im Monat'"></span></span> <span class="rechner-hilfe" x-text="s.groesse"></span></span></label>
+                            </template>
+                        </div>
+                        <p class="rechner-hilfe mt-3">Gezählt werden die gewählten Mandatsträger:innen. Mitglieder ohne Mandat sind unbegrenzt dabei.</p>
+                    </fieldset>
+                    <fieldset>
                         <legend class="rechner-frage">Zahlweise</legend>
                         <div class="rechner-wahl">
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(d.work.monat) + ' im Monat'"></span></span></span></label>
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(d.work.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workStufe.monat) + ' im Monat'"></span></span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workStufe.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
                         </div>
                     </fieldset>
                     <label class="rechner-haken"><input type="checkbox" name="domain" x-model="domain"><span>Eigene Domain für Ihr Arbeitsportal, <span x-text="eur(d.work.domain)"></span> im Monat</span></label>
@@ -103,13 +113,14 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
 
                 <div x-show="fuer === 'fraktion'" aria-live="polite">
                     <dl class="rechner-zeilen">
-                        <div><dt>mandari Work</dt><dd x-text="eur(zahlung === 'jahr' ? d.work.jahr : d.work.monat)"></dd></div>
+                        <div><dt x-text="'mandari Work, ' + workStufe.name"></dt><dd x-text="eur(workPreis)"></dd></div>
                         <div x-show="domain"><dt>Eigene Domain</dt><dd x-text="eur(zahlung === 'jahr' ? d.work.domain * 12 : d.work.domain)"></dd></div>
                     </dl>
                     <div class="rechner-summe">
                         <p><span class="rechner-betrag" x-text="eur(workBetrag)"></span> <span class="m-text" x-text="workEinheit"></span></p>
                         <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(workBetrag))"></span> netto zzgl. 19 % USt</p>
                         <p class="mt-3 text-base m-text">Unbegrenzt viele Mitglieder, 25 Gäste inklusive.</p>
+                        <p x-show="d.work.beta" class="mt-3 text-base m-text">Bis Version 1.0 zahlt jede Fraktion den Beta-Preis von <span x-text="d.work.beta ? eur(d.work.beta.monat) : ''"></span> im Monat oder <span x-text="d.work.beta ? eur(d.work.beta.jahr) : ''"></span> im Jahr. Wer jetzt bucht, behält ihn, solange das Abo ohne Unterbrechung läuft.</p>
                     </div>
                     <div class="mt-6"><a class="btn-primary" :href="d.links.work" x-text="d.work.aufruf">{{ rechner_daten.work.aufruf }}</a></div>
                 </div>

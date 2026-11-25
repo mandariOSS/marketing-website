@@ -196,7 +196,7 @@ def get_marketing_definitions() -> dict:
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Faire Preise für", "title_highlight": "faire Demokratie.",
-                "subline": "Das Bürgerportal ist kostenlos, mandari Work hat einen festen Preis je Fraktion, "
+                "subline": "Das Bürgerportal ist kostenlos, mandari Work hat feste Preise nach Größe der Fraktion, "
                             "mandari Session und mandari Voice haben feste Preise nach Einwohnerzahl. Ohne "
                             "versteckte Kosten, ohne Anbieterbindung.",
                 "subline_secondary": "",
@@ -217,7 +217,7 @@ def get_marketing_definitions() -> dict:
                     m.zeile("mandari Work", "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand "
                             "recherchieren. Unbegrenzt viele Mitglieder, 25 Gäste inklusive.", url="/fraktionen/",
                             ort="für Fraktionen und Gruppen",
-                            stand=f"{seeds_voice.euro(preisrechner.WORK_MONAT)} im Monat", status="zahl"),
+                            stand=preisrechner.work_ab(), status="zahl"),
                     m.zeile("mandari Insight", "Ratsinformationen durchsuchen und verstehen: ohne Anmeldung, ohne "
                             "Tracking, ohne Limit.", url="/produkte/#insight", ort="für Bürger:innen",
                             stand="kostenlos", status="zahl"),
@@ -314,11 +314,11 @@ def get_marketing_definitions() -> dict:
                     {"question": "Warum ist das Bürgerportal kostenlos?",
                      "answer": "<p>Der Zugang zu kommunalpolitischen Informationen gehört allen. Das Bürgerportal finanziert sich über mandari Work und mandari Session, so bleibt es für Bürger:innen dauerhaft kostenlos.</p>"},
                     {"question": "Wie viele Personen können mit mandari Work arbeiten?",
-                     "answer": "<p><strong>Alle Mitglieder Ihrer Organisation, ohne Obergrenze.</strong> Ob Ihre Fraktion 3 oder 30 Mandatsträger:innen hat, dazu Mitarbeitende und sachkundige Bürger:innen: Der Preis bleibt gleich.</p><p>Dazu kommen <strong>25 Gäste inklusive</strong>. Gäste sind Personen außerhalb Ihrer Organisation, etwa aus einer Koalitionsfraktion oder Fachleute für ein Thema. Sie sehen nur, was Sie für sie freigeben. Brauchen Sie mehr, sprechen Sie uns an.</p>"},
+                     "answer": "<p><strong>Alle Mitglieder Ihrer Organisation, ohne Obergrenze.</strong> Mitarbeitende und sachkundige Bürger:innen sind ohne Aufpreis dabei. Ab Version 1.0 richtet sich der Preis nach der Zahl der gewählten Mandatsträger:innen Ihrer Fraktion: bis 9, 10 bis 24 oder ab 25. Bis dahin zahlt jede Fraktion den Beta-Preis.</p><p>Dazu kommen <strong>25 Gäste inklusive</strong>. Gäste sind Personen außerhalb Ihrer Organisation, etwa aus einer Koalitionsfraktion oder Fachleute für ein Thema. Sie sehen nur, was Sie für sie freigeben. Brauchen Sie mehr, sprechen Sie uns an.</p>"},
                     {"question": "Können wir mandari Work vorab ausprobieren?",
                      "answer": "<p>Ja. In der <a href=\"https://demo.mandari.de/\">Demo</a> arbeiten Sie sofort mit den Daten einer erfundenen Stadt, mit einem Klick und ohne Registrierung. Möchten Sie mandari Work mit Ihrer eigenen Fraktion kennenlernen, vereinbaren wir auf Wunsch eine Testphase von bis zu 14 Tagen.</p>"},
                     {"question": "Sind die Preise inkl. MwSt.?",
-                     "answer": "<p>Ja, alle hier genannten Preise verstehen sich inkl. 19 % deutscher Mehrwertsteuer. Für Angebotsvergleiche in Vergabeverfahren weisen wir den Nettopreis zusätzlich aus, zum Beispiel 39,90 € brutto entsprechen 33,53 € netto.</p>"},
+                     "answer": "<p>Ja, alle hier genannten Preise verstehen sich inkl. 19 % deutscher Mehrwertsteuer. Für Angebotsvergleiche in Vergabeverfahren weisen wir den Nettopreis zusätzlich aus, zum Beispiel 49,90 € brutto entsprechen 41,93 € netto.</p>"},
                     {"question": "Wie verdient mandari Geld?",
                      "answer": "<p>Mit dem Betrieb in unseren Rechenzentren, mit Betreuungsverträgen für Kommunen, die mandari selbst betreiben, und mit Einführung und Schulung. Der Code bleibt in jedem Fall frei.</p>"},
                     {"question": "Was kostet mandari, wenn wir es selbst betreiben?",
@@ -628,8 +628,10 @@ def get_marketing_definitions() -> dict:
             ),
             m.einladung(
                 "Starten Sie mit Ihrer Fraktion.",
-                "39,90 € im Monat inklusive Mehrwertsteuer, pauschal für die ganze Fraktion. Alle Mitglieder, "
-                "Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
+                f"Ab Version 1.0 {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
+                + (f", bis dahin {seeds_voice.euro(preisrechner.WORK_BETA[0])} für jede Fraktion"
+                   if preisrechner.WORK_BETA else "")
+                + ". Alle Mitglieder, Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
                 WORK_AUFRUF, WORK_AUFRUF_URL,
                 link_label="Preise und Zusatzleistungen ansehen", link_url="/preise/",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Gespräch", "per Video, am Telefon oder in Münster", ""),
