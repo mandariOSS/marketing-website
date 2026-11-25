@@ -241,8 +241,7 @@ MARKETING_PAGE_META = [
         "slug": "trust",
         "seo_title": "Trust Center: Datenschutz, Betrieb und Sicherheit",
         "search_description": "Trust Center von mandari: Auftragsverarbeitung nach Art. 28 DSGVO, Unterauftragsverarbeiter, Betrieb in Deutschland, Sicherung und Fahrplan der Nachweise.",
-        # Dokumentseite (Musterkatalog M4): Inhaltsleiste, Text, Randspalte mit Eckdaten
-        "custom_template": "marketing/dokument.html",
+        # Seit 25.11.2026 aus den Mustern (Zusagen, Register, Randspalte) statt Dokumentseite
     },
     {
         "title": "Transparenzbericht",

@@ -165,20 +165,24 @@ class SeitenTests(TestCase):
             self.assertNotIn("<img", voice)
             self.assertNotIn("hero-voice", html)
 
-    def test_trust_center_als_dokumentseite(self):
-        # Muster 4: Inhaltsleiste links, Text in Lesebreite, Randspalte mit Eckdaten; danach die Einladung
+    def test_trust_center_aus_mustern(self):
+        # Seit 25.11.2026 keine Dokumentseite mehr: Zusagen, Unterauftragsverarbeiter, Betrieb mit Randspalte,
+        # Unterlagen und Nachweise, Einladung; Bänder im Wechsel
         html = self.seite("/trust/")
-        self.assertEqual(baender_der_seite(html), ["hell", "tinte"])
-        self.assertIn('aria-label="Inhalt"', html)
-        for anker in ["dpa", "subprocessors", "hosting", "backup", "availability", "audits"]:
-            self.assertIn(f'href="#{anker}"', html)
+        self.assertEqual(baender_der_seite(html), ["hell", "grau", "hell", "grau", "hell", "tinte"])
+        self.assertNotIn('aria-label="Zum Dokument"', html)
+        # Sprungmarken, auf die andere Seiten verweisen, bleiben
+        for anker in ["ueberblick", "subprocessors", "backup", "audits"]:
             self.assertIn(f'id="{anker}"', html)
-        rand = html[html.find('aria-label="Zum Dokument"'):]
-        rand = rand[:rand.find("</aside>")]
-        self.assertIn("Betrieb in Deutschland", rand)
-        self.assertIn("in Deutschland und Finnland (EU)", rand)
-        self.assertIn('class="reg"', html)
-        self.assertIn('class="mt-4 zahlensatz"', html)
+        dienstleister = html[html.find('id="subprocessors"'):html.find('id="backup"')]
+        for name in ("Hetzner Online GmbH", "Seeweb S.r.l. (Regolo)", "Anthropic, PBC", "Mollie B.V."):
+            self.assertIn(name, dienstleister)
+        self.assertNotIn("Nebius", html)
+        # Verarbeitung außerhalb der EU steht offen in der Zeile des Anbieters
+        self.assertIn("Verarbeitung weltweit, auch in den USA.", dienstleister)
+        nachweise = html[html.find('id="audits"'):]
+        self.assertIn("status-da", nachweise)
+        self.assertIn("status-offen", nachweise)
 
     def test_ein_seitenkopf_fuer_alle_seiten(self):
         # Weiß, dieselbe Schriftstufe; Produktseiten zeigen rechts ein echtes Bild ihres Produkts
