@@ -775,6 +775,8 @@ class ComparisonTableBlock(StructBlock):
     header = SectionHeaderBlock(required=False)
     competitor_label = CharBlock(required=True, help_text="Spaltentitel des Anbieters, z. B. 'ALLRIS (CC e-gov)'")
     groups = ListBlock(ComparisonGroupBlock(), min_num=1)
+    aufklappbar = BooleanBlock(required=False, default=False,
+                               help_text="Tabelle eingeklappt zeigen (Inhalt bleibt im HTML)")
     footnote = RichTextBlock(
         required=False,
         features=["bold", "italic", "link"],
@@ -840,6 +842,8 @@ class FeatureMatrixBlock(StructBlock):
     groups = ListBlock(FeatureGroupBlock(), min_num=1)
     show_legend = BooleanBlock(required=False, default=True, help_text="Legende der Symbole anzeigen")
     footnote = RichTextBlock(required=False, features=["bold", "italic", "link"])
+    aufklappbar = BooleanBlock(required=False, default=False,
+                               help_text="Tabelle eingeklappt zeigen (Inhalt bleibt im HTML)")
 
     class Meta:
         template = "marketing/blocks/feature_matrix.html"

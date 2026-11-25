@@ -424,6 +424,8 @@ def get_marketing_definitions() -> dict:
                               subline="Alle Funktionen von Session, Work und Insight, Stand November 2026. Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
                 "columns": ["Insight (Bürgerportal)", "Work (Fraktionen)", "Session (Verwaltung)"],
                 "show_legend": True,
+                # eingeklappt: die Seite bleibt kurz, Vergabe- und Themenseiten verweisen weiter auf #funktionen
+                "aufklappbar": True,
                 "groups": [
                     fgroup("Sitzungsdienst",
                         frow("Sitzungsplanung und Tagesordnung", cell("yes", "Anzeige"), cell("partial", "Vorbereitung und Notizen"), cell("yes")),

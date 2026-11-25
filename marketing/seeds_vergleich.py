@@ -680,6 +680,7 @@ def vergleichstabelle(slug):
                        "Wo mandari eine Funktion noch nicht bietet, steht die Stufe aus der Roadmap dabei.",
                        "tabelle"),
         "competitor_label": v["kurzname"],
+        "aufklappbar": True,  # Stärken und Überblick stehen oben; die volle Tabelle auf Wunsch
         "groups": gruppen,
         "footnote": (
             f"<p><sup>1</sup> <strong>„Keine öffentliche Angabe“ (Stand {STAND}):</strong> In den genannten "

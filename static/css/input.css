@@ -907,3 +907,11 @@
 .mm-zweck { @apply block text-[0.875rem] font-normal text-gray-600 dark:text-gray-400; }
 .mm-einfach { @apply flex items-center aria-[current=page]:font-semibold; }
 .mm-trenner { @apply mt-2 pt-2 border-t border-gray-200 dark:border-gray-800; }
+/* Aufklappbare Tabellen (Funktionsübersicht auf /produkte/, Detailvergleich der Einzelvergleiche): eingeklappt
+   bleibt die Seite kurz, der Inhalt steht trotzdem im HTML (Suche, Vergabestellen). */
+.aufklapp > summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer;
+  font-size: 1rem; font-weight: 600; color: var(--m-tinte); text-decoration: underline;
+  text-decoration-color: var(--m-akzent-hell); text-underline-offset: 0.3em; }
+.aufklapp > summary:hover { text-decoration-color: currentColor; }
+.aufklapp > summary:focus-visible { outline: 2px solid var(--m-akzent); outline-offset: 2px; border-radius: 0.25rem; }
+.aufklapp[open] > summary { margin-bottom: 1rem; }
