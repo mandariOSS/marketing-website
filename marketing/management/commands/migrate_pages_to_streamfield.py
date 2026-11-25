@@ -711,180 +711,147 @@ def get_marketing_definitions() -> dict:
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Trust Center", "title_highlight": "",
-                "subline": "Auftragsverarbeitung, Unterauftragsverarbeiter, Betrieb und Sicherung: alles, was Datenschutz und IT vor einer Entscheidung prüfen, an einem Ort.",
-                "subline_secondary": "Für Datenschutzbeauftragte, IT-Leitungen und Vergabestellen.",
+                "subline": "Verträge, Dienstleister, Betrieb und Nachweise: Was Datenschutz, IT und Vergabe vor einer "
+                           "Entscheidung prüfen, steht hier auf einer Seite.",
+                "subline_secondary": "",
                 "ctas": [cta("Muster-AVV ansehen", "/avv/", "file-signature", "primary"),
-                         cta("Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht", "message-square", "outline")],
+                         cta("Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht", "message-square",
+                             "outline")],
                 "background_color": "primary",
             }),
-            # Eckdaten: stehen auf der Dokumentseite (marketing/dokument.html) in der Randspalte
-            ("trust_banner", {"color": "primary", "items": [
-                trust_item("map-pin", "Hosting", "Betrieb in Deutschland"),
-                trust_item("lock", "Verschlüsselung", "TLS 1.3, gespeicherte Arbeitsinhalte mit AES-256"),
-                trust_item("database-backup", "Sicherung", "täglich, 30 Tage, in Deutschland und Finnland (EU)"),
-                trust_item("file-signature", "AVV", "nach Art. 28 DSGVO"),
-            ]}),
-            # ── 01 · AVV ─────────────────────────────────────────────
-            ("numbered_article", {
-                "number": "1", "anchor": "dpa",
-                "title": "Auftragsverarbeitung (AVV)",
-                "body": (
-                    "<p><strong>mandari schließt mit jeder buchenden Organisation und jeder Kommune einen "
-                    "Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO ab.</strong> Der Vertrag regelt "
-                    "Gegenstand und Dauer der Verarbeitung, Datenkategorien, Pflichten des Auftragsverarbeiters, "
-                    "Unterauftragsverhältnisse, Löschung nach Vertragsende und Ihre Kontrollrechte. "
-                    "Den vollständigen Mustertext können Sie vorab prüfen: "
-                    "<a href=\"/avv/\">Muster-AVV online lesen</a>. Die Anlagen liegen in der Dokumentation: "
-                    "<a href=\"https://docs.mandari.de/datenschutz/tom/\">Technische und organisatorische Maßnahmen</a>, "
-                    "<a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept und Aufbewahrungsfristen</a>, "
-                    "<a href=\"https://docs.mandari.de/datenschutz/avv-muster/\">Muster-AVV für mandari Session</a>.</p>"
-                    "<h3>Technische und organisatorische Maßnahmen (Kurzübersicht)</h3>"
-                    "<ul>"
-                    "<li>Verschlüsselung sensibler Inhalte mit AES-256-GCM, organisationsspezifische Schlüssel</li>"
-                    "<li>Transportverschlüsselung (TLS) für alle Verbindungen</li>"
-                    "<li>Tägliche Sicherungen, 30 Tage aufbewahrt</li>"
-                    "<li>Zugriff nur über Rollen und Rechte</li>"
-                    "<li>Betrieb in Rechenzentren in Deutschland, Sicherungen in Deutschland und Finnland (EU)</li>"
-                    "</ul>"
-                ),
-            }),
-            ("disclaimer_box", {
-                "icon": "file-signature", "color": "primary",
-                "body": (
-                    "<p><strong>AVV anfordern:</strong> Schreiben Sie uns eine kurze Mail an "
-                    "<a href=\"mailto:hello@mandari.de?subject=AVV-Anfrage\">hello@mandari.de</a> "
-                    "mit dem Namen Ihrer Organisation. Sie erhalten den unterschriftsreifen AVV "
-                    "als Dokument zurück. Den Mustertext gibt es unter <a href=\"/avv/\">mandari.de/avv</a>.</p>"
-                ),
-            }),
-            # ── 02 · Unterauftragsverarbeiter: Muster 3 innerhalb der Dokumentseite ─
-            ("numbered_article", {
-                "number": "2", "anchor": "subprocessors",
-                "title": "Unterauftragsverarbeiter",
-                "body": (
-                    "<p>Vollständige Liste der Unterauftragsverarbeiter, die wir heute einsetzen. Es gibt keine "
-                    "weiteren, insbesondere keine Tracker und keine Analytics-Dienste. Alle haben ihren Sitz in der EU. "
-                    "Betrieb und Sicherungen bleiben in der EU; den Verarbeitungsort der KI-Funktionen nennen wir in "
-                    "der Zeile zu Nebius.</p>"
-                ),
-            }),
-            m.register(
-                "",
-                [m.gruppe("",
-                    m.zeile("Hetzner Online GmbH", "Betrieb aller Systeme in Rechenzentren in Deutschland, die "
-                            "Dokumentablage zusätzlich im Hetzner-Objektspeicher in Falkenstein. Verschlüsselte "
-                            "Sicherungen auf Hetzner Storage Boxen in Falkenstein (Deutschland) und Helsinki "
-                            "(Finnland, EU). AVV nach Art. 28 DSGVO besteht.",
-                            ort="Industriestr. 25, 91710 Gunzenhausen (DE)"),
-                    m.zeile("Nebius B.V.", "KI-Funktionen über Nebius Token Factory: Zusammenfassungen öffentlicher "
-                            "Ratsdokumente, Ortsangaben aus öffentlichen Vorlagen für die Karte und KI-Recherche im "
-                            "Bürgerportal, KI-Assistent in mandari Work (nur auf Aufruf der Nutzer:innen, auf Wunsch "
-                            "je Organisation abschaltbar). Verarbeitungsort: je nach Modell innerhalb und außerhalb "
-                            "der EU, auch in den USA, laut Liste der Unterauftragsverarbeiter von Nebius.",
-                            ort="Schiphol Boulevard 165, 1118 BG Schiphol (NL/EU)"),
-                    m.zeile("Mollie B.V.", "Zahlungsabwicklung für mandari Work (Name, E-Mail, Zahlungs- und "
-                            "Mandatsdaten).", ort="Keizersgracht 126, 1015 CW Amsterdam (NL/EU)"),
-                    m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung (lexware office).",
-                            ort="Munzinger Str. 9, 79111 Freiburg (DE)"),
-                )],
-                spalten=["Unternehmen und Sitz", "Wofür"],
-                note="<p><strong>Andere KI-Anbieter:</strong> In unserem Betrieb ist heute nur Nebius freigegeben. "
-                     "Ein anderer OpenAI-kompatibler Anbieter lässt sich erst einrichten, wenn wir ihn als Betreiber "
-                     "freigegeben haben; ohne Freigabe bleiben die KI-Funktionen aus. Die Texterkennung (OCR) läuft "
-                     "auf unseren eigenen Systemen, ohne externen Anbieter.</p>"
-                     "<p>Über geplante Änderungen an dieser Liste informieren wir vorab; Sie haben ein "
-                     "Widerspruchsrecht gegen neue Unterauftragsverarbeiter (Details im <a href=\"/avv/\">AVV, Ziff. 7</a>).</p>",
+            # Muster 5b: die Zusagen auf einen Blick (Neufassung 25.11.2026: Muster statt Dokumentseite)
+            m.begriffe(
+                "Auf einen Blick",
+                [
+                    m.begriff("Betrieb in Deutschland",
+                              "Alle Systeme laufen bei der Hetzner Online GmbH in Rechenzentren in Deutschland, ohne "
+                              "CDN mit Drittland-Transfer. Die Sicherungen liegen verschlüsselt in Deutschland und "
+                              "Finnland (EU)."),
+                    m.begriff("Verschlüsselt",
+                              "TLS für jede Verbindung. Gespeicherte Arbeitsinhalte verschlüsseln wir mit AES-256-GCM "
+                              "und einem eigenen Schlüssel je Organisation."),
+                    m.begriff("Vertrag nach Art. 28 DSGVO",
+                              "Mit jeder Kommune und jeder buchenden Organisation schließen wir einen "
+                              "Auftragsverarbeitungsvertrag. Den Mustertext lesen Sie vorab.",
+                              link_label="Muster-AVV lesen", link_url="/avv/"),
+                    m.begriff("KI nur auf Freigabe",
+                              "KI-Funktionen laufen nur über Anbieter, die wir ausdrücklich freigegeben haben; ohne "
+                              "Freigabe bleiben sie aus. Die Texterkennung läuft auf unseren eigenen Systemen."),
+                    m.begriff("Ihre Daten bleiben Ihre",
+                              "Nach Vertragsende exportieren wir Ihre Daten auf Anfrage innerhalb von 30 Tagen, danach "
+                              "löschen wir unwiderruflich und vernichten den Schlüssel Ihrer Organisation."),
+                    m.begriff("Prüfbar",
+                              "Der Code ist öffentlich (AGPL-3.0), jede Version hat eine Stückliste, und für "
+                              "Sicherheitslücken gibt es einen festen Meldeweg.",
+                              link_label="Sicherheitslücke melden", link_url="/sicherheit/disclosure/"),
+                ],
+                subline="Die wichtigsten Zusagen. Einzelheiten stehen weiter unten und im Muster-AVV.",
+                anchor="ueberblick",
             ),
-            # ── 03 · Hosting ─────────────────────────────────────────
-            ("numbered_article", {
-                "number": "3", "anchor": "hosting",
-                "title": "Betrieb und Infrastruktur",
-                "body": (
-                    "<p>Alle Systeme laufen bei der Hetzner Online GmbH in deutschen Rechenzentren "
-                    "(kein US-Cloud-Anbieter, kein CDN mit Drittland-Transfer). Hetzner ist nach ISO/IEC 27001:2022 "
-                    "zertifiziert; Dedicated Server, Storage Box und Object Storage von Hetzner sind nach BSI "
-                    "C5:2020 (Typ 2) testiert. Das sind Eigenschaften der Dienste von Hetzner, keine Prüfung "
-                    "unseres eigenen Betriebs.</p>"
-                    "<ul>"
-                    "<li>TLS-Verschlüsselung für alle Verbindungen (Caddy, automatische Zertifikate)</li>"
-                    "<li>Verschlüsselung gespeicherter Arbeitsinhalte: AES-256-GCM mit organisationsspezifischen Schlüsseln</li>"
-                    "<li>PostgreSQL, Redis und Elasticsearch betreiben wir selbst, auf denselben Systemen</li>"
-                    "<li>Die Anwendung ist Open Source (AGPL-3.0) und damit prüfbar</li>"
-                    "<li>Eingesetzte Komponenten mit Lizenzen: <a href=\"https://docs.mandari.de/entwicklung/sbom/\">Software Bill of Materials</a></li>"
-                    "<li>Betriebsmodelle und Selbstbetrieb: <a href=\"https://docs.mandari.de/betrieb/\">Betriebsdokumentation</a></li>"
-                    "</ul>"
-                ),
-            }),
-            # ── 04 · Sicherung: Muster 9a (Zahl im Satz) vor dem Text ─────
-            ("numbered_article", {
-                "number": "4", "anchor": "backup",
-                "title": "Sicherung und Wiederherstellung",
-                "body": (
-                    "<p>Die Sicherungen liegen verschlüsselt und getrennt vom Produktivsystem auf Hetzner Storage Boxen an "
-                    "zwei Standorten: Falkenstein (Deutschland) und Helsinki (Finnland, EU). Betreiben wir für Ihre "
-                    "Verwaltung eine eigene Instanz, sichern wir auf Wunsch ausschließlich in Deutschland. "
-                    "Wiederherstellungen werden regelmäßig getestet.</p>"
-                    "<p>Nach Vertragsende: Datenexport auf Anfrage innerhalb von 30 Tagen, danach unwiderrufliche "
-                    "Löschung inklusive Vernichtung des mandantenspezifischen Schlüssels. Aufbewahrungsfristen und "
-                    "Löschläufe je Mandant stehen im <a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
-                ),
-            }),
-            m.zahlensatz(
-                "Sicherung",
-                "Wir sichern alle Datenbanken <b>täglich</b> und bewahren jede Sicherung <b>30 Tage</b> auf.",
-            ),
-            # ── 05 · Verfügbarkeit ───────────────────────────────────
-            ("numbered_article", {
-                "number": "5", "anchor": "availability",
-                "title": "Verfügbarkeit und Status",
-                "body": (
-                    "<p>Den Betriebszustand sehen Sie jederzeit selbst. Eine Service-Level-Vereinbarung mit "
-                    "Verfügbarkeitszusage, Störungsklassen und Reaktionszeiten kommt mit Version 1.0 "
-                    "(<a href=\"https://github.com/mandariOSS/mandari/issues/93\">Stand im Issue</a>); bis dahin gelten "
-                    "die <a href=\"/agb/\">AGB</a>.</p>"
-                    "<ul>"
-                    "<li>Öffentliche Statusseite: <a href=\"https://status.mandari.de/\">status.mandari.de</a></li>"
-                    "<li>Wartungsfenster kündigen wir vorab an</li>"
-                    "<li>Vorfälle dokumentieren wir im <a href=\"/transparenz/\">Transparenzbericht</a></li>"
-                    "</ul>"
-                ),
-            }),
-            # ── 06 · Audits ──────────────────────────────────────────
-            ("numbered_article", {
-                "number": "6", "anchor": "audits",
-                "title": "Prüfungen und Nachweise",
-                "body": (
-                    "<p>Unsere Sicherheit können Sie heute schon selbst prüfen, externe Nachweise folgen nach dem "
-                    "Fahrplan unten. Die Rechenzentren sind nach ISO/IEC 27001 zertifiziert; eine eigene "
-                    "Zertifizierung unseres Betriebs gibt es noch nicht.</p>"
-                    "<ul>"
-                    "<li>Der Code der Anwendung ist Open Source (AGPL-3.0) und öffentlich prüfbar</li>"
-                    "<li>Meldeweg für Sicherheitslücken nach RFC 9116: <a href=\"/sicherheit/disclosure/\">Sicherheitslücke melden</a></li>"
-                    "<li>Softwarelieferkette: Alle Abhängigkeiten sind festgeschrieben, jeder Build wird "
-                    "automatisch gegen bekannte Schwachstellen geprüft und bei Befund gestoppt, und zu jedem Release "
-                    "entsteht eine maschinenlesbare Stückliste (SBOM, CycloneDX) als Download bei den "
-                    "<a href=\"https://github.com/mandariOSS/mandari/releases\">GitHub-Releases</a></li>"
-                    "<li>Lizenzinventar nach REUSE-Standard: Jede Datei im Repository trägt eine maschinenlesbare "
-                    "Lizenz- und Urheberangabe, automatisch geprüft</li>"
-                    "<li>Versionen, Supportzeiträume und Fristen für Sicherheitskorrekturen sind öffentlich geregelt: "
-                    "<a href=\"https://docs.mandari.de/entwicklung/release-politik/\">Release- und Support-Politik</a></li>"
-                    "<li>Ein externer Penetrationstest ist für 2027 geplant</li>"
-                    "</ul>"
-                ),
-            }),
+            # Muster 3: Unterauftragsverarbeiter nach Zweck, Sitz rechts
             m.register(
-                "Fahrplan Nachweise",
-                [m.gruppe("",
-                    m.zeile("Barrierefreiheitsprüfung nach BITV 2.0", "Session, Erklärung mit Prüfbericht",
-                            stand="Q4/2026", status="offen"),
-                    m.zeile("Externer Penetrationstest", "mit veröffentlichter Zusammenfassung",
-                            stand="2027", status="offen"),
-                    m.zeile("Selbstbewertung nach BSI IT-Grundschutz", "Basis-Absicherung; ISO 27001 abhängig vom "
-                            "Auftragsvolumen", stand="in Prüfung", status="offen"),
-                )],
-                spalten=["Nachweis", "Umfang", "Geplant"],
+                "Unterauftragsverarbeiter",
+                [
+                    m.gruppe("Betrieb",
+                             m.zeile("Hetzner Online GmbH", "Betrieb aller Systeme in Rechenzentren in Deutschland, "
+                                     "Dokumentablage im Objektspeicher in Falkenstein, verschlüsselte Sicherungen auf "
+                                     "Storage Boxen in Falkenstein und Helsinki (Finnland, EU).",
+                                     ort="Gunzenhausen", stand="Deutschland")),
+                    m.gruppe("KI-Funktionen",
+                             m.zeile("Seeweb S.r.l. (Regolo)", "KI-Assistent in mandari Work und im Bürgerportal, "
+                                     "Ortsangaben aus öffentlichen Vorlagen für die Karte. Nur auf Aufruf der "
+                                     "Nutzer:innen, je Organisation abschaltbar. Verarbeitung in Rechenzentren in "
+                                     "Italien (EU).", ort="Frosinone", stand="Italien (EU)"),
+                             m.zeile("Anthropic, PBC", "Zusammenfassungen und Kostenangaben öffentlicher "
+                                     "Ratsdokumente im Bürgerportal über die Claude API. Übermittelt werden nur Texte "
+                                     "öffentlicher Dokumente der Kommunen, keine Angaben über Besucher:innen und keine "
+                                     "Daten aus mandari Work oder Session. Verarbeitung weltweit, auch in den USA.",
+                                     ort="San Francisco", stand="USA")),
+                    m.gruppe("Zahlung und Rechnung",
+                             m.zeile("Mollie B.V.", "Zahlungsabwicklung für mandari Work: Name, E-Mail, Zahlungs- und "
+                                     "Mandatsdaten.", ort="Amsterdam", stand="Niederlande (EU)"),
+                             m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung.",
+                                     ort="Freiburg", stand="Deutschland")),
+                ],
+                spalten=["Dienstleister", "Wofür", "Sitz"],
+                kopfart="ueber",
+                subline="Die vollständige Liste, ohne Tracker und ohne Analytics-Dienste. Über geplante Änderungen "
+                        "informieren wir vorab; gegen neue Unterauftragsverarbeiter können Sie widersprechen.",
+                anchor="subprocessors",
+                note="<p>Mit allen Unterauftragsverarbeitern bestehen Verträge nach Art. 28 DSGVO. Widerspruchsrecht "
+                     "und Benachrichtigung regelt der <a href=\"/avv/\">AVV in Ziffer 7</a>. Weitere KI-Anbieter "
+                     "lassen sich erst nutzen, wenn wir sie freigegeben haben.</p>",
+            ),
+            # Muster 5a: Betrieb und Sicherung im Text, Eckdaten in der Randspalte
+            m.randspalte(
+                "Betrieb und Sicherung.",
+                "<p><strong>Betrieb.</strong> Hetzner ist nach ISO/IEC 27001:2022 zertifiziert; Dedicated Server, "
+                "Storage Box und Object Storage sind nach BSI C5:2020 (Typ 2) testiert. Das sind Eigenschaften der "
+                "Dienste von Hetzner, keine Prüfung unseres eigenen Betriebs. PostgreSQL, Redis und Elasticsearch "
+                "betreiben wir selbst.</p>"
+                "<p><strong>Sicherung.</strong> Wir sichern alle Datenbanken täglich und bewahren jede Sicherung 30 Tage "
+                "auf, verschlüsselt und getrennt vom Produktivsystem. Betreiben wir für Ihre Verwaltung eine eigene "
+                "Instanz, sichern wir auf Wunsch nur in Deutschland. Wiederherstellungen testen wir regelmäßig.</p>"
+                "<p><strong>Nach Vertragsende.</strong> Datenexport auf Anfrage innerhalb von 30 Tagen, danach "
+                "unwiderrufliche Löschung samt dem Schlüssel Ihrer Organisation. Fristen und Löschläufe stehen im "
+                "<a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
+                "<p><strong>Verfügbarkeit.</strong> Den Betriebszustand sehen Sie auf der Statusseite, Wartungsfenster "
+                "kündigen wir vorab an, Vorfälle stehen im <a href=\"/transparenz/\">Transparenzbericht</a>. Eine "
+                "Service-Level-Vereinbarung mit Verfügbarkeitszusage kommt mit Version 1.0; bis dahin gelten die "
+                "<a href=\"/agb/\">AGB</a>.</p>",
+                [
+                    m.rand_fakten("Eckdaten", ("Rechenzentren", "Deutschland"),
+                                  ("Sicherung", "täglich, 30 Tage aufbewahrt"),
+                                  ("Orte der Sicherung", "Falkenstein und Helsinki (EU)"),
+                                  ("Verschlüsselung", "TLS, AES-256-GCM je Organisation")),
+                    m.rand_links("Mehr dazu", ("Statusseite", "https://status.mandari.de/"),
+                                 ("Betriebsdokumentation", "https://docs.mandari.de/betrieb/")),
+                ],
+                subline="Wo mandari läuft, wie wir sichern und was nach dem Vertragsende mit Ihren Daten geschieht.",
+                anchor="backup",
+            ),
+            # Muster 3 mit Stand: Unterlagen zum Nachlesen und Nachweise, was vorliegt und was kommt
+            m.register(
+                "Unterlagen und Nachweise",
+                [
+                    m.gruppe("Unterlagen für Ihre Prüfung",
+                             m.zeile("Muster-AVV", "Auftragsverarbeitung nach Art. 28 DSGVO mit Anlagen.",
+                                     url="/avv/", status="da"),
+                             m.zeile("Technische und organisatorische Maßnahmen", "Anlage zum AVV.",
+                                     url="https://docs.mandari.de/datenschutz/tom/", status="da"),
+                             m.zeile("Löschkonzept", "Aufbewahrungsfristen und Löschläufe je Mandant.",
+                                     url="https://docs.mandari.de/datenschutz/loeschkonzept/", status="da"),
+                             m.zeile("Vergabeunterlagen", "Leistungsbeschreibung, Eigenerklärungen, Funktionsübersicht.",
+                                     url="/vergabe/", status="da"),
+                             m.zeile("Release- und Support-Politik", "Versionen, Supportzeiträume, Fristen für "
+                                     "Sicherheitskorrekturen.",
+                                     url="https://docs.mandari.de/entwicklung/release-politik/", status="da")),
+                    m.gruppe("Sicherheit, die Sie selbst prüfen",
+                             m.zeile("Offener Quellcode", "Die Anwendung steht unter AGPL-3.0 und ist öffentlich "
+                                     "einsehbar.", url="https://github.com/mandariOSS/mandari", status="da"),
+                             m.zeile("Stückliste je Version (SBOM)", "Maschinenlesbar nach CycloneDX bei jedem Release; "
+                                     "Abhängigkeiten sind festgeschrieben, jeder Build wird gegen bekannte "
+                                     "Schwachstellen geprüft.", url="https://github.com/mandariOSS/mandari/releases",
+                                     status="da"),
+                             m.zeile("Meldeweg für Sicherheitslücken", "Nach RFC 9116, mit festen Fristen.",
+                                     url="/sicherheit/disclosure/", status="da"),
+                             m.zeile("Lizenzinventar nach REUSE", "Jede Datei trägt eine maschinenlesbare Lizenz- und "
+                                     "Urheberangabe, automatisch geprüft.", status="da")),
+                    m.gruppe("Prüfungen, die folgen",
+                             m.zeile("Barrierefreiheit nach BITV 2.0", "mandari Session, Erklärung mit Prüfbericht.",
+                                     stand="Q4/2026", status="offen"),
+                             m.zeile("Externer Penetrationstest", "Mit veröffentlichter Zusammenfassung.",
+                                     stand="2027", status="offen"),
+                             m.zeile("Selbstbewertung nach BSI IT-Grundschutz", "Basis-Absicherung; ISO 27001 je nach "
+                                     "Auftragsvolumen.", stand="in Prüfung", status="offen")),
+                ],
+                spalten=["Unterlage oder Nachweis", "Inhalt", "Stand"],
+                kopfart="ueber",
+                subline="Was heute vorliegt und was als Nächstes kommt. Eine eigene Zertifizierung unseres Betriebs "
+                        "gibt es noch nicht.",
+                anchor="audits",
                 note="<p>Fortschritt öffentlich: <a href=\"https://github.com/mandariOSS/mandari/issues/97\">Fahrplan "
-                     "Sicherheitsnachweise</a></p>",
+                     "Sicherheitsnachweise</a>.</p>",
             ),
             m.einladung(
                 "Noch eine Frage offen?",
@@ -1605,7 +1572,7 @@ def get_legal_definitions() -> dict:
             ("richtext_section", {
                 "header": hdr(title="KI-Komponenten"),
                 "background": "gray",
-                "body": "<p>Die KI-Funktionen nutzen Sprachmodelle mit offenen Gewichten (Open-Weight-LLMs) über <strong>Nebius Token Factory</strong> (Nebius B.V., Niederlande):</p><ul><li>Zusammenfassungen öffentlicher Ratsdokumente und KI-Recherche im Bürgerportal, als KI-erstellt gekennzeichnet</li><li>KI-Assistent in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Der Verarbeitungsort liegt je nach Modell innerhalb und außerhalb der EU, auch in den USA (Liste der Unterauftragsverarbeiter von Nebius). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
+                "body": "<p>Die KI-Funktionen nutzen zwei Anbieter:</p><ul><li><strong>Regolo</strong> (Seeweb S.r.l., Italien): Sprachmodelle mit offenen Gewichten (Open-Weight-LLMs) für den KI-Assistenten in mandari Work und im Bürgerportal und für Ortsangaben aus öffentlichen Vorlagen, Verarbeitung in Rechenzentren in Italien (EU), nur auf Aufruf der Nutzer:innen</li><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente, Verarbeitung weltweit, auch in den USA</li></ul><p>Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
             }),
             ("richtext_section", {
                 "header": hdr(title="Software-Lizenzen"),

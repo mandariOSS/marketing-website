@@ -174,7 +174,7 @@ class SeitenTests(TestCase):
             self.assertIn("lg:col-start-7 xl:col-span-5 xl:col-start-8", einladung, url)
 
     def test_dokumentseiten_mit_inhalt_und_randspalte(self):
-        for url in ["/impressum/", "/datenschutz/", "/agb/", "/avv/", "/kuendigung/", "/quellen/", "/trust/"]:
+        for url in ["/impressum/", "/datenschutz/", "/agb/", "/avv/", "/kuendigung/", "/quellen/"]:
             html = self.seite(url)
             self.assertIn('aria-label="Zum Dokument"', html, url)
             self.assertIn('class="dok-klebt dok-inhalt"', html, url)
