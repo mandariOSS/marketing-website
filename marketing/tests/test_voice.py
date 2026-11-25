@@ -10,7 +10,7 @@ from unittest import mock
 from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 
-from marketing import seeds_voice, seo
+from marketing import preisrechner, seeds_voice, seo
 from marketing.contact import topic_for_subject
 from marketing.management.commands.migrate_pages_to_streamfield import get_marketing_definitions
 from marketing.management.commands.setup_initial_pages import MARKETING_PAGE_META
@@ -40,8 +40,8 @@ class SeedTests(SimpleTestCase):
         self.assertEqual(typen[-1], "gradient_cta")
         hero = self.bloecke["hero"]
         self.assertEqual(hero["title"], "Demokratie hörbar machen.")
-        self.assertEqual([c["label"] for c in hero["ctas"]], ["Erstgespräch vereinbaren", "Preise ansehen"])
-        self.assertEqual(hero["ctas"][1]["url"], "/preise/#voice")
+        self.assertEqual([c["label"] for c in hero["ctas"]], ["Erstgespräch vereinbaren", "Preis berechnen"])
+        self.assertEqual(hero["ctas"][1]["url"], "/preise/?fuer=verwaltung&voice=minutes#rechner")
 
     def test_eigenstaendig_frueh_und_deutlich(self):
         # Ganz wichtig (Sven): Voice läuft unabhängig vom Rest, das steht direkt nach dem Leitsatz
@@ -64,26 +64,39 @@ class SeedTests(SimpleTestCase):
         self.assertTrue(5 <= len(fragen) <= 7)
 
     def test_nichts_erfunden_keine_pilotkonditionen(self):
-        alles = text(self.seite) + text(seeds_voice.preise()) + str(seeds_voice.preisstufe())
+        alles = text(self.seite) + text(seeds_voice.zusatz_gruppe()) + str(preisrechner.tabelle())
         for wort in ("Sonderkonditionen", "Kunden", "Referenz", "Sitzungsstunden", "Stundenkontingent ", "Zitat"):
             self.assertNotIn(wort, alles, wort)
         # Prozente nur für Mehrwertsteuer und den Nachlass mit Session, keine Zeitersparnis
         self.assertEqual(set(re.findall(r"\d+ %", alles)), {"19 %", "20 %"})
 
     def test_preise_aus_einer_quelle(self):
-        preise = text(seeds_voice.preise())
+        # Rechner, Tabelle und Texte lesen dieselben Zahlen (seeds_voice.VOICE_KLASSEN)
+        daten = preisrechner.daten()
+        self.assertEqual([k["kuerzel"] for k in daten["klassen"]], ["XS", "S", "M", "L", "XL", "XXL"])
+        for klasse, (kuerzel, bis, _, minutes, e_minutes, komplett, e_komplett) in zip(
+                daten["klassen"], seeds_voice.VOICE_KLASSEN, strict=True):
+            self.assertEqual((klasse["bis"], klasse["minutes"], klasse["minutes_einrichtung"], klasse["komplett"],
+                              klasse["komplett_einrichtung"]), (bis, minutes, e_minutes, komplett, e_komplett))
+        tabelle = str(preisrechner.tabelle())
         for _, einwohner, minutes, einr_minutes, komplett, einr_komplett in seeds_voice.KLASSEN:
             for wert in (einwohner, minutes, einr_minutes, komplett, einr_komplett):
-                self.assertIn(wert, preise)
-        self.assertEqual([k[0] for k in seeds_voice.KLASSEN], ["XS", "S", "M", "L", "XL", "XXL"])
-        self.assertIn(seeds_voice.GREMIEN, preise)
-        self.assertIn("Interne Besprechungen", preise)
-        self.assertIn("keine Stundenkontingente, keine Nutzerlizenzen", preise)
+                self.assertIn(wert, tabelle)
+        # Klassen steigen, Komplett kostet in jeder Klasse mehr als Minutes
+        self.assertEqual([k["bis"] for k in daten["klassen"]], sorted(k["bis"] for k in daten["klassen"]))
+        self.assertTrue(all(k["komplett"] > k["minutes"] for k in daten["klassen"]))
+        self.assertEqual((daten["bridge"], daten["nachlass_session"], daten["probephase"]), (1990, 20, 357))
+        self.assertIn("Interne Besprechungen", text(seeds_voice.zusatz_gruppe()))
         self.assertIn("Keine Stundenkontingente, keine Nutzerlizenzen", text(self.seite))
-        self.assertIn("Word-Vorlage", preise)
-        # Teaser und Preisstufe nennen den Einstieg aus der Tabelle
+        # Der Teaser nennt den Einstieg aus der Tabelle und führt in den Rechner
         self.assertIn(seeds_voice.KLASSEN[0][2], self.bloecke["zahlensatz"]["satz"])
-        self.assertEqual(seeds_voice.preisstufe()["price_main"], f"ab {seeds_voice.KLASSEN[0][2]}")
+        self.assertIn("/preise/?fuer=verwaltung&voice=minutes#rechner", self.bloecke["zahlensatz"]["rand"])
+
+    def test_euro(self):
+        self.assertEqual(seeds_voice.euro(1990), "1.990 €")
+        self.assertEqual(seeds_voice.euro(39.9), "39,90 €")
+        self.assertEqual(seeds_voice.euro(3990, ab=True), "ab 3.990 €")
+        self.assertEqual(seeds_voice.netto(79), "66,39 €")
 
     def test_netto_und_jahr_stimmen(self):
         self.assertAlmostEqual(euro(seeds_voice.MINUTES_AB) / 1.19, euro(seeds_voice.MINUTES_AB_NETTO), places=2)
@@ -151,7 +164,7 @@ class SeitenTests(TestCase):
         html = self.seite("/voice/")
         for wort in ("Demokratie hörbar machen.", "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.",
                      'id="ablauf"', 'id="bausteine"', 'id="grundsaetze"', 'id="betrieb"', "Probephase anfragen",
-                     'href="/preise/#voice"', "Pilotphase", "Pilotkommunen gesucht."):
+                     'href="/preise/?fuer=verwaltung&amp;voice=minutes#rechner"', "Pilotphase", "Pilotkommunen gesucht."):
             self.assertIn(wort, html)
         # Ablauf als Kette mit echtem Bildschirm aus der Demo; Bausteine nach Paket gegliedert
         ablauf = html[html.find('id="ablauf"'):html.find('id="bausteine"')]
@@ -175,14 +188,24 @@ class SeitenTests(TestCase):
 
     def test_preise(self):
         html = self.seite("/preise/")
-        self.assertIn('id="voice"', html)
-        self.assertIn('href="#voice"', html)
-        abschnitt = html[html.find('id="voice"'):]
+        # Seitenkopf führt in den Rechner; der Rechner bringt seine Daten und die Tabelle für alle ohne JavaScript mit
+        self.assertIn('href="#rechner"', html)
+        rechner = html[html.find('id="rechner"'):html.find('id="addons"')]
+        self.assertIn('id="preisrechner-daten"', rechner)
+        self.assertIn('x-data="preisrechner"', rechner)
         for _, _, minutes, _, komplett, _ in seeds_voice.KLASSEN:
-            self.assertIn(f"<strong>{minutes}</strong> im Monat", abschnitt)
-            self.assertIn(f"<strong>{komplett}</strong> im Monat", abschnitt)
-        self.assertIn("300 € netto", abschnitt)
-        self.assertIn("Probephase Voice Minutes", abschnitt)
+            self.assertIn(f"<strong>{minutes}</strong> im Monat", rechner)
+            self.assertIn(f"<strong>{komplett}</strong> im Monat", rechner)
+        self.assertIn(seeds_voice.GREMIEN, rechner)
+        self.assertIn("js/preisrechner.js", html[:html.find("</head>")])
+        # Übersicht und Zusatzleistungen
+        self.assertIn(f"ab {seeds_voice.MINUTES_AB} im Monat", html[html.find('id="produkte"'):])
+        zusatz = html[html.find('id="addons"'):]
+        self.assertIn("300 € netto", zusatz)
+        self.assertIn("Probephase Voice Minutes", zusatz)
+        self.assertNotIn("pricing_table", html)
+        # Andere Seiten laden das Skript nicht
+        self.assertNotIn("js/preisrechner.js", self.seite("/voice/"))
 
     def test_auf_den_uebrigen_seiten(self):
         produkte = self.seite("/produkte/")

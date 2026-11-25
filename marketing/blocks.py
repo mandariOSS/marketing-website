@@ -1425,6 +1425,31 @@ class KetteBlock(StructBlock):
         label = "Kette: Bildschirm und Schritte mit Ergebnis (M11c)"
 
 
+# ── Preisrechner ─────────────────────────────────────────────────────────
+
+
+class PreisrechnerBlock(StructBlock):
+    """Preisrechner auf /preise/: wer mandari nutzt, Einwohnerzahl und Produkte, dazu der Preis im Monat, im Jahr und
+    einmalig. Die Zahlen kommen aus marketing/preisrechner.py (eine Quelle für Rechner und Tabelle)."""
+
+    header = SectionHeaderBlock(required=False)
+    note = RichTextBlock(required=False, features=LINK_FEATURES)
+
+    def get_context(self, value, parent_context=None):
+        from marketing import preisrechner, seeds_voice
+
+        context = super().get_context(value, parent_context=parent_context)
+        context["rechner_daten"] = preisrechner.daten()
+        context["rechner_tabelle"] = preisrechner.tabelle()
+        context["rechner_bridge"] = seeds_voice.BRIDGE_PREIS
+        return context
+
+    class Meta:
+        template = "marketing/blocks/preisrechner.html"
+        icon = "table"
+        label = "Preisrechner"
+
+
 # ─────────────────────── Composite block container ──────────────────────
 
 
@@ -1474,6 +1499,7 @@ class MarketingStreamBlock(StreamBlock):
     downloads = DownloadsBlock()
     tagesfolge = TagesfolgeBlock()
     kette = KetteBlock()
+    preisrechner = PreisrechnerBlock()
 
     class Meta:
         block_counts = {}  # No max-restrictions

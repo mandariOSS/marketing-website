@@ -38,128 +38,94 @@ from marketing import seeds_muster as m
 
 KONTAKT = "/kontakt/?subject=mandari-Voice#termin"
 PROBEPHASE_URL = "/kontakt/?subject=mandari-Voice-Probephase#termin"
-PREISE_URL = "/preise/#voice"
+PREISE_URL = "/preise/#addons"
 PILOT = "Pilotphase"
 
 #: Gremien, die in jedem Paket enthalten sind (statt Sitzungsstunden)
 GREMIEN = "Rat, Ausschüsse, Beiräte, Bezirksvertretungen, Ortsräte"
 
+MWST = 0.19
+
+
+def euro(betrag, *, ab=False):
+    """Betrag in Euro wie auf der Website: 1990 → „1.990 €“, 39.9 → „39,90 €“."""
+    text = (f"{betrag:,.0f}" if float(betrag).is_integer() else f"{betrag:,.2f}")
+    text = text.replace(",", "#").replace(".", ",").replace("#", ".") + " €"
+    return f"ab {text}" if ab else text
+
+
+def netto(brutto):
+    return euro(round(brutto / (1 + MWST), 2))
+
+
 #: Klassen nach Einwohnerzahl wie bei mandari Session; Landkreise zählen eine Klasse unter ihrer Einwohnerzahl.
-#: Je Klasse: Kürzel, Einwohnerzahl, Voice Minutes im Monat, Einrichtung Minutes, Voice Komplett im Monat,
-#: Einrichtung Komplett (brutto inklusive 19 % MwSt.).
-KLASSEN = (
-    ("XS", "bis 5.000", "99 €", "790 €", "349 €", "1.990 €"),
-    ("S", "5.001 bis 20.000", "149 €", "990 €", "690 €", "2.990 €"),
-    ("M", "20.001 bis 50.000", "249 €", "1.490 €", "1.190 €", "4.990 €"),
-    ("L", "50.001 bis 100.000", "349 €", "1.990 €", "1.990 €", "7.990 €"),
-    ("XL", "100.001 bis 250.000", "599 €", "2.990 €", "2.990 €", "11.900 €"),
-    ("XXL", "250.001 bis 500.000", "990 €", "ab 4.900 €", "4.900 €", "ab 16.900 €"),
+#: Je Klasse: Kürzel, höchste Einwohnerzahl, Einwohnerzahl als Text, Voice Minutes im Monat, Einrichtung Minutes,
+#: Voice Komplett im Monat, Einrichtung Komplett (brutto inklusive 19 % MwSt.). Vorschlag 3 vom 25.11.2026
+#: (intern markt/voice_2026-11/PREISE_VOICE.md); in XXL ist die Einrichtung ein Ab-Preis.
+VOICE_KLASSEN = (
+    ("XS", 5_000, "bis 5.000", 79, 490, 199, 990),
+    ("S", 20_000, "5.001 bis 20.000", 119, 490, 290, 990),
+    ("M", 50_000, "20.001 bis 50.000", 199, 490, 490, 990),
+    ("L", 100_000, "50.001 bis 100.000", 290, 990, 790, 1_990),
+    ("XL", 250_000, "100.001 bis 250.000", 449, 990, 1_190, 1_990),
+    ("XXL", 500_000, "250.001 bis 500.000", 690, 1_990, 1_790, 3_990),
+)
+EINRICHTUNG_AB = {"XXL"}
+
+#: Dieselben Klassen als Text: Kürzel, Einwohnerzahl, Minutes, Einrichtung Minutes, Komplett, Einrichtung Komplett
+KLASSEN = tuple(
+    (kuerzel, text, euro(minutes), euro(e_minutes, ab=kuerzel in EINRICHTUNG_AB), euro(komplett),
+     euro(e_komplett, ab=kuerzel in EINRICHTUNG_AB))
+    for kuerzel, _bis, text, minutes, e_minutes, komplett, e_komplett in VOICE_KLASSEN
 )
 MINUTES_AB = KLASSEN[0][2]
 KOMPLETT_AB = KLASSEN[0][4]
-#: Netto zum Einstiegspreis (99 € / 1,19), wie bei mandari Work auf der Preiskarte
-MINUTES_AB_NETTO = "83,19 €"
-JAHR_AB = "990 €"
+MINUTES_AB_NETTO = netto(VOICE_KLASSEN[0][3])
+JAHR_AB = euro(VOICE_KLASSEN[0][3] * 10)
 
 #: Probephase Voice Minutes (Entscheidung Sven, 24.11.2026)
-PROBEPHASE_PREIS = "357 €"
+PROBEPHASE = 357
+PROBEPHASE_PREIS = euro(PROBEPHASE)
 PROBEPHASE_NETTO = "300 €"
 
-BRIDGE_PREIS = "1.990 €"
-NACHLASS_SESSION = "20 %"
-
-
-def _preis(monat, einrichtung):
-    return f"<p><strong>{monat}</strong> im Monat, Einrichtung {einrichtung}</p>"
+BRIDGE = 1_990
+BRIDGE_PREIS = euro(BRIDGE)
+#: Nachlass auf die Monats- und Jahrespreise von mandari Voice, wenn die Kommune mandari Session nutzt
+NACHLASS_SESSION_PROZENT = 20
+NACHLASS_SESSION = f"{NACHLASS_SESSION_PROZENT} %"
 
 
 # ── /preise/ ─────────────────────────────────────────────────────────────────
 
 
-def preisstufe():
-    """Vierte Preisstufe auf /preise/ (Baustein pricing_table): Einstiegspreis und der Weg zum Abschnitt #voice."""
-    from marketing.management.commands.migrate_pages_to_streamfield import bullet
-
-    return {
-        "color": "amber", "name": "mandari Voice", "subtitle": "Übertragung, Untertitel und Niederschrift",
-        "badge": PILOT, "price_main": f"ab {MINUTES_AB}", "price_unit": "/Monat inkl. MwSt.",
-        "price_net": f"ab {MINUTES_AB_NETTO} netto zzgl. 19 % USt",
-        "price_alt": f"oder ab {JAHR_AB} pro Jahr",
-        "price_note": "Nach Einwohnerzahl, bei Jahresvertrag. Einrichtung einmalig.",
-        "description": "Eigenständig neben jedem Ratsinformationssystem oder ganz ohne: Sitzungen übertragen, live "
-                       "untertiteln und als prüffertige Niederschrift abschließen.",
-        "features": [bullet("Niederschrift mit Sprechernamen"), bullet("Livestream, Live-Untertitel und Übersetzung"),
-                     bullet("Unbegrenzt für alle Gremiensitzungen"), bullet("Unbegrenzt viele Nutzer:innen"),
-                     bullet("Anmeldung über das Verzeichnis der Kommune"),
-                     bullet("KI-Verarbeitung in der EU, Betrieb in Deutschland")],
-        "is_highlighted": False, "cta_label": "Preise für mandari Voice", "cta_url": "#voice",
-    }
+def uebersicht_zeile():
+    """Zeile von mandari Voice in der Übersicht „Alle Produkte“ auf /preise/."""
+    return m.zeile("mandari Voice", "Sitzungen übertragen, live untertiteln und als Niederschrift mit "
+                   "Sprechernamen abschließen. Mit oder ohne mandari Session, neben jedem Ratsinformationssystem.",
+                   url="/voice/", ort="für Verwaltungen", stand=f"ab {MINUTES_AB} im Monat", status="zahl")
 
 
-def preise():
-    """Abschnitte für mandari Voice auf /preise/: Tabelle nach Einwohnerzahl (#voice), danach Probephase, Gerät,
-    Nachlass und Optionen."""
-    return [
-        # Muster 8: Klassen × Pakete, am Handy je Klasse ein Block mit dem Paket als Beschriftung
-        m.vergleich(
-            "mandari Voice: keine Stundenkontingente, keine Nutzerlizenzen.",
-            [("Voice Minutes", "Niederschrift aus der Aufnahme"),
-             ("Voice Komplett", "Minutes mit Stream, Live und Connect")],
-            [(f"{kuerzel}: {einwohner} Einwohner:innen", [_preis(minutes, einr_minutes), _preis(komplett, einr_komplett)])
-             for kuerzel, einwohner, minutes, einr_minutes, komplett, einr_komplett in KLASSEN],
-            subline="Ein fester Monatspreis nach Einwohnerzahl, unbegrenzt für alle Gremiensitzungen und alle "
-                    "Nutzer:innen. mandari Voice buchen Sie einzeln, ohne mandari Session und neben jedem "
-                    "Ratsinformationssystem. Alle Preise inkl. 19 % MwSt.",
-            anchor="voice",
-            note="<p>Monatspreise bei Jahresvertrag, der Jahrespreis entspricht zehn Monatspreisen. Landkreise zählen "
-                 "eine Klasse unter ihrer Einwohnerzahl, über 500.000 Einwohner:innen kalkulieren wir individuell.</p>"
-                 f"<p>In beiden Paketen: alle Gremiensitzungen ({GREMIEN}), unbegrenzt viele Nutzer:innen, "
-                 "KI-Verarbeitung in der EU, Betrieb in Deutschland, Sicherung, Updates und Support. Die Einrichtung "
-                 "umfasst die Word-Vorlage Ihrer Kommune für die Niederschrift und die Anmeldung über Ihr "
-                 "Verzeichnis. Voice Komplett enthält die Fernwartung von Voice Bridge.</p>"
-                 f"<p>Zum Kennenlernen: drei Monate Voice Minutes für {PROBEPHASE_PREIS} ({PROBEPHASE_NETTO} netto), "
-                 "bei Vertragsabschluss angerechnet auf die Einrichtung.</p>",
-        ),
-        # Muster 3 als Preisliste: was zu den Paketen dazukommen kann
-        m.register(
-            "Probephase, Gerät und Optionen für mandari Voice",
-            [
-                m.gruppe("Zum Kennenlernen",
-                         m.zeile("Probephase Voice Minutes",
-                                 "Drei Monate alle Funktionen von Voice Minutes, unbegrenzt für Nutzer:innen und "
-                                 "Gremiensitzungen, Einrichtung mit Standardvorlage und eine Online-Einführung. "
-                                 "Schließen Sie danach ab, rechnen wir den Betrag auf die Einrichtung an.",
-                                 url=PROBEPHASE_URL, ort=f"drei Monate, {PROBEPHASE_NETTO} netto",
-                                 stand=PROBEPHASE_PREIS, status="zahl")),
-                m.gruppe("Einmalig",
-                         m.zeile("Voice Bridge", "Vorkonfiguriertes Gerät für einen Sitzungssaal: liest die "
-                                 "Mikrofon-Ereignisse der Konferenzanlage, nimmt Einzelspuren auf und sendet den "
-                                 "Stream. Die Fernwartung ist in Voice Komplett enthalten.",
-                                 stand=f"{BRIDGE_PREIS} je Saal", status="zahl"),
-                         m.zeile("Einbau vor Ort", "Anschluss an Konferenzanlage, Audionetz und Kamera im Saal.",
-                                 stand="nach Aufwand", status="zahl")),
-                m.gruppe("Nachlass",
-                         m.zeile("Mit mandari Session", "Arbeitet Ihre Kommune mit mandari Session, gilt der "
-                                 "Nachlass auf alle Preise von mandari Voice.",
-                                 stand=f"{NACHLASS_SESSION} auf Voice", status="zahl")),
-                m.gruppe("Auf Anfrage",
-                         m.zeile("Eigene GPU", "Rechenleistung für die KI nur für Ihre Kommune.",
-                                 stand="auf Anfrage", status="zahl"),
-                         m.zeile("Selbstbetrieb", "mandari Voice im eigenen Rechenzentrum. Die Software ist "
-                                 "kostenlos (AGPL-3.0), Betrieb und Updates begleiten wir mit einem "
-                                 "Betreuungsvertrag.", stand="auf Anfrage", status="zahl"),
-                         m.zeile("Interne Besprechungen", "Dienstbesprechungen und andere Termine der Verwaltung "
-                                 "außerhalb der Gremien, etwa über Teams oder Zoom, gehören nicht zu den Paketen.",
-                                 stand="auf Anfrage", status="zahl")),
-            ],
-            spalten=["Leistung", "Was enthalten ist", "Preis inkl. MwSt."],
-            subline="Was zu Voice Minutes und Voice Komplett dazukommen kann. Support nach Größe: Standard für XS und "
-                    "S, Premium für M und L, Enterprise für XL und XXL.",
-            anchor="voice-optionen",
-            note="<p>Pilotkommunen gesucht: Wer mandari Voice als Erste einsetzt, gestaltet mit. "
-                 f"<a href=\"{KONTAKT}\">Sprechen Sie uns an</a>.</p>",
-        ),
-    ]
+def zusatz_gruppe():
+    """Gruppe „mandari Voice“ in der Liste „Zusatzleistungen“ auf /preise/ (#addons): Probephase, Gerät und was es
+    auf Anfrage gibt. Preise je Einwohnerzahl und der Nachlass mit mandari Session stehen im Preisrechner."""
+    return m.gruppe(
+        "mandari Voice",
+        m.zeile("Probephase Voice Minutes",
+                "Drei Monate alle Funktionen von Voice Minutes, Einrichtung mit Standardvorlage und eine "
+                "Online-Einführung. Schließen Sie danach ab, rechnen wir den Betrag auf die Einrichtung an.",
+                url=PROBEPHASE_URL, ort=f"drei Monate, {PROBEPHASE_NETTO} netto",
+                stand=PROBEPHASE_PREIS, status="zahl"),
+        m.zeile("Voice Bridge", "Vorkonfiguriertes Gerät für einen Sitzungssaal: liest die Mikrofon-Ereignisse der "
+                "Konferenzanlage, nimmt Einzelspuren auf und sendet den Stream. Die Fernwartung ist in Voice "
+                "Komplett enthalten.", ort="einmalig", stand=f"{BRIDGE_PREIS} je Saal", status="zahl"),
+        m.zeile("Einbau vor Ort", "Anschluss an Konferenzanlage, Audionetz und Kamera im Saal.",
+                stand="nach Aufwand", status="zahl"),
+        m.zeile("Eigene GPU", "Rechenleistung für die KI nur für Ihre Kommune.", stand="auf Anfrage", status="zahl"),
+        m.zeile("Selbstbetrieb", "mandari Voice im eigenen Rechenzentrum, Betrieb und Updates mit einem "
+                "Betreuungsvertrag.", stand="auf Anfrage", status="zahl"),
+        m.zeile("Interne Besprechungen", "Dienstbesprechungen der Verwaltung außerhalb der Gremien, etwa über Teams "
+                "oder Zoom, gehören nicht zu den Paketen.", stand="auf Anfrage", status="zahl"),
+    )
 
 
 # ── /voice/ ──────────────────────────────────────────────────────────────────
@@ -167,7 +133,10 @@ def preise():
 
 def seite():
     """Blockliste von /voice/."""
+    from marketing import preisrechner
     from marketing.management.commands.migrate_pages_to_streamfield import cta
+
+    rechner = preisrechner.adresse(fuer="verwaltung", voice="minutes")
 
     return [
         ("hero", {
@@ -179,7 +148,7 @@ def seite():
                 "Sprechernamen."
             ),
             "subline_secondary": "",
-            "ctas": [cta("Erstgespräch vereinbaren", KONTAKT), cta("Preise ansehen", PREISE_URL, style="outline")],
+            "ctas": [cta("Erstgespräch vereinbaren", KONTAKT), cta("Preis berechnen", rechner, style="outline")],
             "background_color": "primary",
         }),
         # Muster 5a: eigenständig, mit Stichworten; rechts Stand und Anbindung
@@ -339,7 +308,7 @@ def seite():
             rand="<p>Monatspreise nach Einwohnerzahl bei Jahresvertrag, inklusive 19 % MwSt. Die Einrichtung umfasst "
                  "Ihre Word-Vorlage und die Anmeldung über Ihr Verzeichnis. Zum Kennenlernen: drei Monate Voice "
                  f"Minutes für {PROBEPHASE_PREIS}.</p>"
-                 f"<p><a href=\"{PREISE_URL}\">Alle Preise für mandari Voice</a></p>",
+                 f"<p><a href=\"{rechner}\">Preis für Ihre Kommune berechnen</a></p>",
             anchor="preise",
         ),
         ("accordion_faq", {
@@ -348,7 +317,7 @@ def seite():
             "rand": [
                 m.rand_fakten("Direkt fragen", ("E-Mail", "hello@mandari.de"),
                               ("Antwort", "in der Regel innerhalb eines Werktags")),
-                m.rand_links("Zum Nachlesen", ("Preise für mandari Voice", PREISE_URL),
+                m.rand_links("Zum Nachlesen", ("Preis für Ihre Kommune berechnen", rechner),
                              ("OParl-Schnittstelle", "/oparl-schnittstelle/"),
                              ("mandari Session", "/kommunen/")),
             ],
@@ -402,7 +371,7 @@ def seite():
             "Erstgespräch vereinbaren", KONTAKT,
             link_label="Probephase anfragen", link_url=PROBEPHASE_URL,
             wege=[("E-Mail", "hello@mandari.de", ""), ("Gespräch", "per Video, am Telefon oder in Münster", ""),
-                  ("Preise", "Pakete und Probephase", PREISE_URL),
+                  ("Preise", "Preis berechnen", rechner),
                   ("Mit mandari Session", "Sitzungsdienst", "/kommunen/")],
         ),
     ]

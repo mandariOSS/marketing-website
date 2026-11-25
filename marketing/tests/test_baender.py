@@ -233,9 +233,10 @@ class SeitenTests(TestCase):
         self.assertLess(tabelle.find("Session (Verwaltung)"), tabelle.find("Work (Fraktionen)"))
         self.assertLess(tabelle.find("Work (Fraktionen)"), tabelle.find("Insight (Bürgerportal)"))
         preise = self.seite("/preise/")
-        self.assertLess(preise.find(">mandari Session</h3>"), preise.find(">mandari Work</h3>"))
-        self.assertLess(preise.find(">mandari Work</h3>"), preise.find(">mandari Insight</h3>"))
-        self.assertLess(preise.find(">mandari Insight</h3>"), preise.find(">mandari Voice</h3>"))
+        uebersicht = preise[preise.find('id="produkte"'):]
+        stellen = [uebersicht.find(f">mandari {name}</a>") for name in ("Session", "Work", "Insight", "Voice")]
+        self.assertNotIn(-1, stellen)
+        self.assertEqual(stellen, sorted(stellen))
 
     def test_einladung_am_ende_dunkel(self):
         for url in ["/produkte/", "/preise/", "/unternehmen/", "/voice/"]:

@@ -11,8 +11,9 @@ Wortmarke daneben. Raster, Überschriften, Listen und die Linkfarbe beim Überfa
 HTML jeder Seite soll in die ersten TCP-Pakete passen (scripts/check_kritisches_css.py). Die rechtlichen Seiten stehen als umbrechende Zeile; ihre Überschrift ist nur für Vorleseprogramme da.
 Lange Wörter tragen weiche Trennstellen (&shy;) an den Wortfugen, etwa Ratsinformationssystem, damit sie in schmalen
 Spalten dort trennen und nicht mitten in einer Silbe. Unter dem Ratsinformationssystem stehen seine Teilbegriffe als
-Sachseiten (Sitzungsmanagement, Bürgerinformationssystem, OParl-Schnittstelle, Issue mandari#939), danach das
-eigenständige Produkt mandari Voice.
+Sachseiten (Sitzungsmanagement, Bürgerinformationssystem, OParl-Schnittstelle, Issue mandari#939). Seit 25.11.2026
+stehen unter „Produkte“ die vier Produkte mit Namen (wie im Produkte-Menü); „Lösungen“ beginnt mit dem
+Ratsinformationssystem und seinen Sachseiten, danach Umstieg und Vergleich.
 scripts/check_site_structure.py prüft die Einträge.
 {% endcomment %}
 <div class="band-fuss text-gray-400">
@@ -26,11 +27,10 @@ scripts/check_site_structure.py prüft die Einträge.
             <nav aria-labelledby="fuss-produkte">
                 <h2 id="fuss-produkte">Produkte</h2>
                 <ul>
-                    <li><a href="/produkte/">Übersicht</a></li>
-                    <li><a href="/ratsinformationssystem/" class="break-words">Rats&shy;informations&shy;system</a></li>
-                    <li><a href="/sitzungsmanagement/" class="break-words">Sitzungs&shy;management</a></li>
-                    <li><a href="/buergerinformationssystem/" class="break-words">Bürger&shy;informations&shy;system</a></li>
-                    <li><a href="/oparl-schnittstelle/" class="break-words">OParl-Schnitt&shy;stelle</a></li>
+                    <li><a href="/produkte/">Alle Produkte</a></li>
+                    <li><a href="/kommunen/">mandari Session</a></li>
+                    <li><a href="/fraktionen/">mandari Work</a></li>
+                    <li><a href="/produkte/#insight">mandari Insight</a></li>
                     <li><a href="/voice/">mandari Voice</a></li>
                 </ul>
             </nav>
@@ -38,9 +38,10 @@ scripts/check_site_structure.py prüft die Einträge.
             <nav aria-labelledby="fuss-loesungen">
                 <h2 id="fuss-loesungen">Lösungen</h2>
                 <ul>
-                    <li><a href="/kommunen/">Für Verwaltungen</a></li>
-                    <li><a href="/fraktionen/">Für Fraktionen</a></li>
-                    <li><a href="/produkte/#insight">Für Bürger:innen</a></li>
+                    <li><a href="/ratsinformationssystem/" class="break-words">Rats&shy;informations&shy;system</a></li>
+                    <li><a href="/sitzungsmanagement/" class="break-words">Sitzungs&shy;management</a></li>
+                    <li><a href="/buergerinformationssystem/" class="break-words">Bürger&shy;informations&shy;system</a></li>
+                    <li><a href="/oparl-schnittstelle/" class="break-words">OParl-Schnitt&shy;stelle</a></li>
                     <li><a href="/migration/">Umstieg</a></li>
                     <li><a href="/vergleich/">Vergleich</a></li>
                 </ul>

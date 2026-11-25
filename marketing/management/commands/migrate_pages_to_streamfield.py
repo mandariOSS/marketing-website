@@ -123,7 +123,7 @@ def get_marketing_definitions() -> dict:
     from marketing import seeds_muster as m  # Abschnittsmuster (Musterkatalog)
     from marketing import seeds_ris  # Sachseite /ratsinformationssystem/
     from marketing import seeds_buergerinformationssystem, seeds_oparl, seeds_sitzungsmanagement  # Sachseiten (#939)
-    from marketing import seeds_voice  # Produktseite /voice/ und die Preise von mandari Voice
+    from marketing import preisrechner, seeds_voice  # Preisrechner, Produktseite /voice/ und Preise von Voice
     from marketing.seeds_unternehmen import get_company_page_definitions
 
     return {
@@ -200,72 +200,65 @@ def get_marketing_definitions() -> dict:
                             "mandari Session kalkulieren wir je Kommune, mandari Voice hat feste Pakete nach "
                             "Einwohnerzahl. Ohne versteckte Kosten, ohne Anbieterbindung.",
                 "subline_secondary": "",
-                "ctas": [cta(WORK_AUFRUF, WORK_AUFRUF_URL, "zap", "primary"),
+                "ctas": [cta("Preis berechnen", f"#{preisrechner.ANKER}", "", "primary"),
                          cta("Erstgespräch vereinbaren", "/kontakt/#termin", "calendar", "secondary")],
                 "background_color": "primary",
             }),
-            # Die eine erlaubte Rasterstelle der Seite: vier gleichrangige Preisstufen, je Produkt eine
-            ("pricing_table", {
-                "header": hdr(title="Was mandari kostet", align="center",
-                              subline="Alle Preise inkl. 19 % MwSt."),
-                "tiers": [
-                    {"color": "green", "name": "mandari Insight", "subtitle": "Bürgerportal",
-                     "badge": "Immer kostenlos", "price_main": "0 €", "price_unit": "für immer",
-                     "price_note": "Finanziert über mandari Work und mandari Session",
-                     "description": "Öffentlicher Zugang zu Ratsinformationen: ohne Anmeldung, ohne Tracking, ohne Limit.",
-                     "features": [bullet("Volltextsuche und Karte"), bullet("KI-Zusammenfassungen für ausgewählte Kommunen"),
-                                  bullet("Abstimmungsverhalten einsehen"), bullet("Keine Anmeldung nötig"),
-                                  bullet("Selbstbetrieb möglich")],
-                     "is_highlighted": False, "cta_label": "Bürgerportal öffnen", "cta_url": "/insight/"},
-                    {"color": "primary", "name": "mandari Work", "subtitle": "Für Fraktionen und Gruppen, ein Preis je Organisation",
-                     "badge": "Offene Beta", "price_main": "39,90 €", "price_unit": "/Monat inkl. MwSt.",
-                     "price_net": "33,53 € netto zzgl. 19 % USt",
-                     "price_alt": "oder 399 € pro Jahr (335,29 € netto) – zwei Monate gespart",
-                     "price_note": "",
-                     "description": "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand recherchieren.",
-                     "features": [bullet("Alle Ratsdaten aus dem Bürgerportal"), bullet("Arbeitsbereiche und Notizen im Team"),
-                                  bullet("Anträge mit Vorlagen, Fristen und Freigaben"),
-                                  bullet("Fraktionssitzungen, interne Abstimmungen und Termine"),
-                                  bullet("KI-gestützte Recherche"), bullet("Unbegrenzt viele Mitglieder"),
-                                  bullet("25 Gäste inklusive, etwa für Koalitionspartner"),
-                                  bullet("Support per E-Mail mit Vorrang")],
-                     "is_highlighted": True, "cta_label": WORK_AUFRUF, "cta_url": WORK_AUFRUF_URL},
-                    {"color": "blue", "name": "mandari Session", "subtitle": "Für Verwaltungen",
-                     "badge": "Pilotphase", "price_main": "Individuell",
-                     "price_note": "Staffel nach Einwohnerzahl, Einrichtung einmalig, alle Module und das Bürgerportal inklusive. Öffentliche Preisliste in Vorbereitung.",
-                     "description": "Der Sitzungsdienst Ihrer Verwaltung in einem System, von der Tagesordnung bis zur Niederschrift.",
-                     "features": [bullet("Sitzungsplanung und Tagesordnung", "calendar-clock"),
-                                  bullet("Einladungen digital und auf Papier", "mail"),
-                                  bullet("Vorlagen und Niederschrift", "file-text"),
-                                  bullet("Sitzungsgeld und Aufwandsentschädigung", "banknote"),
-                                  bullet("Veröffentlichung nach OParl", "file-json"),
-                                  bullet("Übernahme aus dem bisherigen System", "users")],
-                     "is_highlighted": False, "cta_label": "Angebot anfragen", "cta_url": "/kontakt/?subject=Session-Angebot"},
-                    seeds_voice.preisstufe(),
-                ],
+            # Muster 3: alle Produkte in einer Liste (Reihenfolge wie überall), je Zeile Zielgruppe und Preis;
+            # kurz vor dem Rechner, damit die Seite nie zweimal dasselbe Muster hintereinander zeigt
+            m.register(
+                "Alle Produkte auf einen Blick",
+                [m.gruppe(
+                    "",
+                    m.zeile("mandari Session", "Der Sitzungsdienst Ihrer Verwaltung in einem System, von der "
+                            "Tagesordnung bis zur Niederschrift. Bürgerportal und Übernahme aus dem bisherigen "
+                            "System inklusive.", url="/kommunen/", ort="für Verwaltungen",
+                            stand="nach Angebot", status="zahl"),
+                    m.zeile("mandari Work", "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand "
+                            "recherchieren. Unbegrenzt viele Mitglieder, 25 Gäste inklusive.", url="/fraktionen/",
+                            ort="für Fraktionen und Gruppen",
+                            stand=f"{seeds_voice.euro(preisrechner.WORK_MONAT)} im Monat", status="zahl"),
+                    m.zeile("mandari Insight", "Ratsinformationen durchsuchen und verstehen: ohne Anmeldung, ohne "
+                            "Tracking, ohne Limit.", url="/produkte/#insight", ort="für Bürger:innen",
+                            stand="kostenlos", status="zahl"),
+                    seeds_voice.uebersicht_zeile(),
+                )],
+                spalten=["Produkt", "Was es leistet", "Preis inkl. MwSt."],
+                subline="Jedes Produkt einzeln buchbar. Wer mandari Session und mandari Voice zusammen nutzt, "
+                        f"zahlt für Voice {seeds_voice.NACHLASS_SESSION} weniger.",
+                anchor="produkte",
+            ),
+            # Preisrechner: wer nutzt mandari, Einwohnerzahl, Produkte → Preis im Monat, im Jahr und einmalig
+            # (marketing/preisrechner.py). Ersetzt die vier Preiskarten (Sven 25.11.2026: „alles andere als einfach“).
+            ("preisrechner", {
+                "header": m.kopf("Was kostet mandari für Sie?",
+                                 "Drei Angaben, dann steht Ihr Preis da. Alle Preise inklusive 19 % MwSt.",
+                                 preisrechner.ANKER),
+                "note": f"<p>Monatspreise von mandari Voice bei Jahresvertrag, der Jahrespreis entspricht zehn "
+                        "Monatspreisen. Landkreise zählen eine Klasse unter ihrer Einwohnerzahl, ab 500.000 "
+                        "Einwohner:innen erstellen wir ein Angebot. In beiden Paketen: alle Gremiensitzungen "
+                        f"({seeds_voice.GREMIEN}), unbegrenzt viele Nutzer:innen, Sicherung, Updates und Support.</p>",
             }),
             # Muster 3 als Preisliste
             m.register(
                 "Zusatzleistungen",
                 [
-                    m.gruppe("Monatlich kündbar",
-                             m.zeile("Eigene Domain", "Ihr Arbeitsportal unter eigener Adresse, z. B. mandari.fraktion.de – "
-                                     "die Einrichtung übernehmen wir. Monatlich kündbar zum Monatsende.",
-                                     stand="5,00 € im Monat", status="zahl")),
-                    m.gruppe("Zusatzleistungen auf Anfrage, Abrechnung nach Angebot",
+                    m.gruppe("mandari Work",
+                             m.zeile("Eigene Domain", "Ihr Arbeitsportal unter eigener Adresse, z. B. mandari.fraktion.de, "
+                                     "die Einrichtung übernehmen wir.", ort="monatlich kündbar",
+                                     stand=f"{seeds_voice.euro(preisrechner.WORK_DOMAIN)} im Monat", status="zahl"),
                              m.zeile("Schulung digital", "Online-Schulung für Ihre Fraktion, Termin nach Absprache.",
                                      stand="ab 250 €", status="zahl"),
                              m.zeile("Schulung vor Ort", "Präsenz-Schulung bei Ihnen, inklusive Vor- und Nachbereitung.",
                                      stand="ab 500 €", status="zahl"),
                              m.zeile("Einrichtungsassistent", "Wir richten mandari Work komplett für Sie ein: Struktur, "
                                      "Mitglieder, Vorlagen.", stand="ab 99 €", status="zahl")),
+                    seeds_voice.zusatz_gruppe(),
                 ],
                 spalten=["Leistung", "Was enthalten ist", "Preis inkl. MwSt."],
-                subline="Erweitern Sie mandari Work bei Bedarf. Alle Preise brutto inklusive Mehrwertsteuer.",
+                subline="Was zu mandari Work und mandari Voice dazukommen kann. Alle Preise inklusive 19 % MwSt.",
                 anchor="addons",
             ),
-            # mandari Voice: Tabelle nach Einwohnerzahl (#voice), Probephase, Gerät und Optionen
-            *seeds_voice.preise(),
             ("feature_matrix", {
                 "header": hdr(title="Wer macht was?", align="center",
                               subline="Drei Wege, mandari zu betreiben. Die Software ist in allen Fällen dieselbe und steht unter AGPL-3.0, der Unterschied liegt in Verantwortung und Aufwand.",

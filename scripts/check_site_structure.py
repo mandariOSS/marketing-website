@@ -42,12 +42,12 @@ os.environ.setdefault("ALLOWED_HOSTS", "testserver")
 # ── Zielstruktur der Website ────────────────────────────────────────────────
 
 PRODUKTE_MENUE = [
-    ("Übersicht", "/produkte/"),
+    ("mandari Session Sitzungsdienst für Verwaltungen", "/kommunen/"),
+    ("mandari Work Ratsarbeit für Fraktionen", "/fraktionen/"),
+    ("mandari Insight Ratsinformationen für Bürger:innen", "/produkte/#insight"),
+    ("mandari Voice Übertragung und Niederschrift", "/voice/"),
+    ("Alle Produkte", "/produkte/"),
     ("Ratsinformationssystem", "/ratsinformationssystem/"),
-    ("Für Verwaltungen", "/kommunen/"),
-    ("Für Fraktionen", "/fraktionen/"),
-    ("Für Bürger:innen", "/produkte/#insight"),
-    ("mandari Voice", "/voice/"),
     ("Roadmap", "/roadmap/"),
 ]
 HAUPTMENUE = PRODUKTE_MENUE + [("Preise", "/preise/"), ("Unternehmen", "/unternehmen/"), ("Kontakt", "/kontakt/")]
@@ -62,17 +62,17 @@ KOPFZEILE = [WORTMARKE] + HAUPTMENUE + PORTALE + HAUPTMENUE + [ANMELDEN]
 
 FUSSZEILE = {
     "Produkte": [
-        ("Übersicht", "/produkte/"),
+        ("Alle Produkte", "/produkte/"),
+        ("mandari Session", "/kommunen/"),
+        ("mandari Work", "/fraktionen/"),
+        ("mandari Insight", "/produkte/#insight"),
+        ("mandari Voice", "/voice/"),
+    ],
+    "Lösungen": [
         ("Ratsinformationssystem", "/ratsinformationssystem/"),
         ("Sitzungsmanagement", "/sitzungsmanagement/"),
         ("Bürgerinformationssystem", "/buergerinformationssystem/"),
         ("OParl-Schnittstelle", "/oparl-schnittstelle/"),
-        ("mandari Voice", "/voice/"),
-    ],
-    "Lösungen": [
-        ("Für Verwaltungen", "/kommunen/"),
-        ("Für Fraktionen", "/fraktionen/"),
-        ("Für Bürger:innen", "/produkte/#insight"),
         ("Umstieg", "/migration/"),
         ("Vergleich", "/vergleich/"),
     ],

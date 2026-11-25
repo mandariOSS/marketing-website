@@ -91,7 +91,12 @@ class SprachregelTests(SimpleTestCase):
 
     def test_ein_weg_zu_work(self):
         """Wer zu mandari Work führt, nutzt Beschriftung und Ziel aus den Konstanten."""
-        for slug in ("fraktionen", "preise"):
+        # Auf /preise/ führt der Preisrechner zu Work (Beschriftung und Ziel aus denselben Konstanten)
+        from marketing import preisrechner
+
+        daten = preisrechner.daten()
+        self.assertEqual((daten["links"]["work"], daten["work"]["aufruf"]), (seeds.WORK_AUFRUF_URL, seeds.WORK_AUFRUF))
+        for slug in ("fraktionen",):
             alle = [text for _, text in texte(seeds.get_marketing_definitions()[slug], alles=True)]
             self.assertGreaterEqual(alle.count(seeds.WORK_AUFRUF_URL), 2, slug)
             self.assertIn(seeds.WORK_AUFRUF, alle, slug)

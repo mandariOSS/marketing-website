@@ -106,8 +106,9 @@ class KopfUndFussTests(SimpleTestCase):
     def test_produkte_menue_nennt_die_neue_seite_nach_der_uebersicht(self):
         html = self.kopfzeile("/preise/")
         self.assertEqual(links(html, "/ratsinformationssystem/"), ["Ratsinformationssystem", "Ratsinformationssystem"])
+        # Erst die vier Produkte (Session zuerst), dann Alle Produkte und das Ratsinformationssystem
         reihenfolge = re.findall(r'href="(/produkte/|/ratsinformationssystem/|/kommunen/)"', html)
-        self.assertEqual(reihenfolge, ["/produkte/", "/ratsinformationssystem/", "/kommunen/"] * 2)
+        self.assertEqual(reihenfolge, ["/kommunen/", "/produkte/", "/ratsinformationssystem/"] * 2)
 
     def test_aufklappknopf_markiert_die_neue_seite(self):
         html = self.kopfzeile("/ratsinformationssystem/")
@@ -117,13 +118,16 @@ class KopfUndFussTests(SimpleTestCase):
     def test_fusszeile_spalte_produkte(self):
         html = render_to_string("components/footer.html", {})
         produkte = html[html.find('id="fuss-produkte"'):html.find('id="fuss-loesungen"')]
-        self.assertEqual(links(produkte, "/ratsinformationssystem/"), ["Ratsinformationssystem"])
+        loesungen = html[html.find('id="fuss-loesungen"'):html.find('id="fuss-ressourcen"')]
+        # Die Produkte stehen mit Namen in der Spalte, wie im Produkte-Menü (Sven 25.11.2026)
+        self.assertLess(produkte.find('"/produkte/"'), produkte.find('"/kommunen/"'))
+        for name in ("mandari Session", "mandari Work", "mandari Insight", "mandari Voice"):
+            self.assertIn(f">{name}</a>", produkte)
+        # Das Ratsinformationssystem führt die Spalte „Lösungen“ an
+        self.assertEqual(links(loesungen, "/ratsinformationssystem/"), ["Ratsinformationssystem"])
         # In der schmalen Spalte trennt das Wort an der Wortfuge, nicht mitten in einer Silbe
-        self.assertIn(">Rats&shy;informations&shy;system</a>", produkte)
-        self.assertLess(produkte.find('"/produkte/"'), produkte.find('"/ratsinformationssystem/"'))
-        # Die Zielgruppen stehen in der eigenen Spalte „Lösungen“ direkt danach
-        self.assertNotIn('"/kommunen/"', produkte)
-        self.assertLess(html.find('id="fuss-loesungen"'), html.find('"/kommunen/"'))
+        self.assertIn(">Rats&shy;informations&shy;system</a>", loesungen)
+        self.assertLess(loesungen.find('"/ratsinformationssystem/"'), loesungen.find('"/migration/"'))
 
     def test_fusszeile_spalten_gleich_lang(self):
         """Fünf Spalten mit fünf bis sechs Einträgen, Rechtliches als Zeile darunter."""
@@ -134,8 +138,9 @@ class KopfUndFussTests(SimpleTestCase):
         self.assertNotIn(-1, stellen)
         self.assertEqual(stellen, sorted(stellen))
         laengen = [html[a:b].count("<li>") for a, b in zip(stellen, stellen[1:])]
-        # Produkte mit mandari Voice am Ende der Spalte
-        self.assertEqual(laengen, [6, 5, 6, 6, 5])
+        # Produkte: Übersicht und vier Produkte; Lösungen: Ratsinformationssystem, drei Sachseiten, Umstieg,
+        # Vergleich
+        self.assertEqual(laengen, [5, 6, 6, 6, 5])
         self.assertEqual(html[stellen[-1]:].count("<li>"), 6)
         self.assertIn('id="fuss-rechtliches" class="sr-only"', html)
 
