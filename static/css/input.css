@@ -893,3 +893,17 @@
   .rechner-tabelle .reg td { display: block; padding: 0.25rem 0; }
   .rechner-tabelle .reg td[data-spalte]::before { content: attr(data-spalte); display: block; margin-top: 0.4rem; font-size: 0.8125rem; color: var(--m-leise); }
 }
+
+/* Produkte-Menü in der Kopfzeile (templates/components/navbar.html): kurze Klassen statt langer Utility-Ketten, damit
+   das HTML jeder Seite klein bleibt (Grenze für /kontakt/ in scripts/check_kritisches_css.py). pm = Aufklappmenü am
+   Desktop, mm = Slide-Menü am Handy. Je Produkt Name und Zweck in zwei Zeilen. */
+.pm-link { @apply block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-primary-50 hover:text-gray-900 focus-visible:bg-primary-50 focus-visible:rounded-lg dark:hover:bg-primary-400/10 dark:hover:text-white dark:focus-visible:bg-primary-400/10 aria-[current=page]:text-primary-700 dark:aria-[current=page]:text-primary-300 transition-colors; }
+.pm-name { @apply block font-semibold text-gray-900 dark:text-white; }
+.pm-zweck { @apply block text-[0.8125rem] font-normal text-gray-600 dark:text-gray-400; }
+.pm-einfach { @apply aria-[current=page]:font-semibold; }
+.pm-trenner { @apply mt-1 pt-1 border-t border-gray-200 dark:border-gray-700; }
+.mm-link { @apply block min-h-12 px-3 py-2.5 rounded-lg text-gray-900 dark:text-gray-100 hover:bg-primary-50 focus-visible:bg-primary-50 focus-visible:rounded-lg dark:hover:bg-primary-400/10 dark:focus-visible:bg-primary-400/10 aria-[current=page]:text-primary-700 dark:aria-[current=page]:text-primary-300; }
+.mm-name { @apply block font-semibold; }
+.mm-zweck { @apply block text-[0.875rem] font-normal text-gray-600 dark:text-gray-400; }
+.mm-einfach { @apply flex items-center aria-[current=page]:font-semibold; }
+.mm-trenner { @apply mt-2 pt-2 border-t border-gray-200 dark:border-gray-800; }
