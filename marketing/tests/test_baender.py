@@ -130,12 +130,12 @@ class SeitenTests(TestCase):
             for links, rechts in zip(baender, baender[1:]):
                 self.assertNotEqual(links, rechts, f"{url}: zweimal {links} nebeneinander ({baender})")
 
-    def test_startseite_zeigt_drei_halte_in_der_kennfarbe(self):
+    def test_startseite_zeigt_vier_halte_in_der_kennfarbe(self):
         # Muster 11a: je Produkt ein Halt auf dem Weg einer Ratssitzung, in fester Reihenfolge und gleich gebaut
         # (Zeitpunkt, Aussage, ein Bildschirm)
         html = self.seite("/")
         halte = re.findall(r'<li class="weg-halt produkt-(\w+)">(.*?)</li>', html, re.S)
-        self.assertEqual([produkt for produkt, _ in halte], ["session", "work", "insight"])
+        self.assertEqual([produkt for produkt, _ in halte], ["session", "work", "voice", "insight"])
         for produkt, halt in halte:
             self.assertEqual(halt.count('<p class="wann">'), 1, produkt)
             self.assertEqual(halt.count("<img"), 1, produkt)

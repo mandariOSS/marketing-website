@@ -51,8 +51,8 @@ HOME_PAGE_META = {
     "subtitle": "Software für die offene Verwaltung",
     "seo_title": "mandari – Ratsinformationssystem und Software für die offene Verwaltung",
     "search_description": (
-        "mandari ist das offene Ratsinformationssystem: Sitzungsdienst, Fraktionsarbeit und "
-        "Bürgerportal auf einer Plattform. Open Source, Betrieb in Deutschland."
+        "mandari, das offene Ratsinformationssystem: Sitzungsdienst, Fraktionsarbeit, Übertragung und "
+        "Bürgerportal auf einer Plattform. Open Source aus Deutschland."
     ),
 }
 

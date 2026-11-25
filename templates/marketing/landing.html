@@ -6,13 +6,13 @@
 {% block bild_vorladen %}{% hero_vorladen "stapel" %}{% endblock %}
 
 {% block content %}
-{# Hero wie auf allen Seiten (marketing/blocks/hero.html): Überschrift, ein Satz, ein Aufruf und der Weg zum Bürgerportal als Textlink; rechts die drei Produkte als echte Bilder #}
+{# Hero wie auf allen Seiten (marketing/blocks/hero.html): Überschrift, ein Satz, ein Aufruf und der Weg zum Bürgerportal als Textlink; rechts die Produkte als echte Bilder #}
 <section class="band-hell hero">
     <div class="wrap grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:items-center">
         <div class="lg:col-span-6">
             <h1 class="t-h1 text-gray-900 dark:text-white max-w-[15ch]">Software für die offene Verwaltung<span class="punkt">.</span></h1>
             <p class="t-lead text-gray-600 dark:text-gray-300 mt-6 max-w-[45rem]">
-                mandari verbindet Sitzungsdienst, Fraktionsarbeit und Bürgerportal auf einer offenen Plattform – vom ersten Antrag bis zum Beschluss, den alle nachlesen können.
+                mandari verbindet Sitzungsdienst, Fraktionsarbeit, Übertragung und Bürgerportal auf einer offenen Plattform – vom ersten Antrag bis zum Beschluss, den alle nachlesen können.
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 lg:-mr-10">
                 <a class="btn-primary" href="/kontakt/#termin">Erstgespräch vereinbaren</a>
@@ -23,11 +23,11 @@
     </div>
 </section>
 
-{# Muster 11a Weg: eine Ratssitzung aus drei Blickwinkeln. Je Halt ein Produkt in seiner Kennfarbe mit Zeitpunkt, Aussage, Stand und einem echten Bildschirm (marketing/muster/_bildschirm.html); beim dritten Halt die Zahlen des Bürgerportals mit ihrem Stand. #}
+{# Muster 11a Weg: eine Ratssitzung aus vier Blickwinkeln (Session, Work, Voice in der Sitzung, Insight). Je Halt ein Produkt in seiner Kennfarbe mit Zeitpunkt, Aussage, Stand und einem echten Bildschirm (marketing/muster/_bildschirm.html); beim letzten Halt die Zahlen des Bürgerportals mit ihrem Stand. #}
 <section class="band-grau abschnitt">
     <div class="wrap">
         <div class="kopf">
-            <h2 class="t-h2 text-gray-900 dark:text-white">Eine Ratssitzung, drei Blickwinkel.</h2>
+            <h2 class="t-h2 text-gray-900 dark:text-white">Eine Ratssitzung, vier Blickwinkel.</h2>
             <p class="t-lead text-gray-600 dark:text-gray-300 mt-5">
                 Verwaltung, Politik und Öffentlichkeit arbeiten mit denselben Ratsdaten. So läuft eine Sitzung durch mandari.
             </p>
@@ -53,6 +53,16 @@
                     <p class="mt-4"><a class="textlink" href="/fraktionen/">mandari Work für Fraktionen</a></p>
                 </div>
                 {% include "marketing/muster/_bildschirm.html" with name="work-start" %}
+            </li>
+            <li class="weg-halt produkt-voice">
+                <div>
+                    <p class="wann">In der Sitzung</p>
+                    <h3 class="t-h2-dok m-tinte mt-1.5">Die Sitzung wird übertragen und mitgeschrieben.</h3>
+                    <p class="t-body m-text mt-3">mandari Voice überträgt die Sitzung mit Live-Untertiteln und macht aus der Aufnahme eine prüffertige Niederschrift mit Sprechernamen. Nichtöffentliche Punkte bleiben dunkel, die Schriftführung prüft und gibt frei.</p>
+                    <p class="mt-4 text-base m-leise">mandari Voice, in der Pilotphase</p>
+                    <p class="mt-4"><a class="textlink" href="/voice/">mandari Voice für Verwaltungen</a></p>
+                </div>
+                {% include "marketing/muster/_bildschirm.html" with name="voice-editor" %}
             </li>
             <li class="weg-halt produkt-insight">
                 <div>
