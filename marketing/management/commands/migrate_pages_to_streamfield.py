@@ -1307,77 +1307,12 @@ def get_marketing_definitions() -> dict:
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "mandari", "title_highlight": "Roadmap",
-                "subline": "Was wir bauen, wann es kommt und wie verbindlich das ist. Stand 20. November 2026, die nächste Aktualisierung folgt im Dezember; Verschiebungen nennen wir offen.",
+                "subline": "Was wir bauen, wann es kommt und wie verbindlich das ist. Was schon geliefert ist, steht in den Release-Notes. Stand 20. November 2026, die nächste Aktualisierung folgt im Dezember; Verschiebungen nennen wir offen.",
                 "subline_secondary": "Drei Verbindlichkeitsstufen: Zugesagt (im Angebot referenzierbar), Geplant (Zeitraum genannt, Änderungen möglich), In Prüfung (Idee ohne Termin).",
                 "ctas": [cta("Meilensteine auf GitHub", "https://github.com/mandariOSS/mandari/milestones", "github", "primary"),
                          cta("Releases", "/releases/", "tag", "secondary")],
                 "background_color": "primary",
             }),
-            # Muster 3: was seit der letzten Roadmap geliefert wurde, mit Modul und Dokumentation
-            m.register(
-                "Neu seit Juli 2026",
-                [m.gruppe("",
-                    m.zeile("Was kostet das? Kosten von Vorlagen", "Das Bürgerportal zeigt bei Vorlagen Kosten, "
-                            "Fördergeld, Anteil der Kommune, Zahlungen je Jahr und was danach jedes Jahr bleibt, "
-                            "aus den Dokumenten gelesen und geprüft. Seit mandari 0.13.1.",
-                            url="/releases/mandari-0-13-1/", ort="Release-Notes", stand="Insight"),
-                    m.zeile("Kalender, Termine und Terminumfragen", "Work zeigt Sitzungen, Fristen und Aufgaben in "
-                            "einem Kalender; eigene Termine mit Einladungen und Terminumfragen. Seit mandari 0.13.1.",
-                            url="/releases/mandari-0-13-1/", ort="Release-Notes", stand="Work"),
-                    m.zeile("Vorlagen in einfacher Sprache", "Das Bürgerportal fasst Vorgänge oben in zwei "
-                            "bis vier Sätzen zusammen und bietet die Zusammenfassung auch in Einfacher Sprache "
-                            "an, klar als KI-erstellt gekennzeichnet. Seit mandari 0.13.",
-                            url="/releases/mandari-0-13/", ort="Release-Notes", stand="Insight"),
-                    m.zeile("Hybride und digitale Sitzungen nach Landesrecht", "Sitzungen finden präsent, hybrid oder "
-                            "digital statt, geprüft gegen das Landesprofil; die Anwesenheit hält fest, wer zugeschaltet "
-                            "ist. Profile für alle 16 Länder.",
-                            url="https://docs.mandari.de/session/landesrecht/", ort="Dokumentation", stand="Session"),
-                    m.zeile("Anträge per E-Mail einreichen", "Fraktionen, deren Kommune nicht mit mandari Session "
-                            "arbeitet, reichen Anträge aus Work per E-Mail ein, mit PDF und Anhängen.",
-                            url="https://docs.mandari.de/work/antraege-einreichen/", ort="Dokumentation",
-                            stand="Work"),
-                    m.zeile("Antragstellende Fraktionen und Bebauungspläne im Bürgerportal", "Anträge und Anfragen "
-                            "nennen die Fraktion, die sie gestellt hat, auch in der OParl-API. Vorlagen zu "
-                            "Bebauungsplänen zeigen den amtlichen Planbereich auf der Karte.",
-                            url="https://docs.mandari.de/insight/oparl-api/", ort="API-Dokumentation",
-                            stand="Insight"),
-                    m.zeile("Geo-Verortung bis zur Hausnummer", "Vorgänge sind bis zur Hausnummer verortet, die "
-                            "Umkreissuche findet sie rund um eine Adresse.", stand="Insight"),
-                    m.zeile("Release- und Support-Politik", "Versionierung, Kadenz, Fristen für Sicherheitsupdates "
-                            "und Stabilität der Schnittstellen sind öffentlich geregelt.",
-                            url="https://docs.mandari.de/entwicklung/release-politik/", ort="Dokumentation",
-                            stand="Betrieb"),
-                    m.zeile("Mehr-Server-Betrieb", "Rollenprofile für getrennte Daten-, Web- und Worker-Server, "
-                            "Grundlage für Wachstum und dedizierte Instanzen.", stand="Betrieb"),
-                    m.zeile("Anträge digital einreichen", "Fraktionen reichen Anträge direkt bei der Verwaltung ein und "
-                            "erhalten Eingangsnummer, Status und Beratungstermine zurück.",
-                            url="https://docs.mandari.de/work/antraege-einreichen/", ort="Dokumentation",
-                            stand="Work und Session"),
-                    m.zeile("Beschlusskontrolle und öffentliche Beschlussverfolgung", "Umsetzungsstand je Beschluss in "
-                            "der Verwaltung, Sicht für Mandatsträger:innen und auf Wunsch öffentlich mit E-Mail-Abo.",
-                            url="https://docs.mandari.de/session/beschlusskontrolle/", ort="Dokumentation",
-                            stand="Session, Work, Insight"),
-                    m.zeile("Abstimmungsergebnisse in der OParl-API", "Summen und namentliche Ergebnisse als "
-                            "Vendor-Attribute, sichtbar im Bürgerportal.",
-                            url="https://docs.mandari.de/session/oparl-api/", ort="API-Dokumentation",
-                            stand="Session und Insight"),
-                    m.zeile("Dokument-Cache und Quellen-Schonung", "Dokumente sind auch bei Ausfall des kommunalen "
-                            "Systems verfügbar; Quellen mit Störungen werden automatisch geschont.",
-                            url="https://docs.mandari.de/betrieb/dokument-cache/", ort="Dokumentation",
-                            stand="Insight und Betrieb"),
-                    m.zeile("Betriebsmonitor", "Zustand aller Quellen und Dienste im Admin, E-Mail-Alarme, "
-                            "Datenstand-Hinweis im Bürgerportal.",
-                            url="https://docs.mandari.de/betrieb/monitoring/", ort="Dokumentation", stand="Betrieb"),
-                    m.zeile("Dokumentation auf docs.mandari.de", "Eigene Doku-Plattform mit Anleitung für den Selbstbetrieb, "
-                            "Konfigurationsreferenz, API-Referenzen, Datenschutzdokumenten. Ersetzt die geplante "
-                            "Einzelanleitung.", url="https://docs.mandari.de/", ort="docs.mandari.de",
-                            stand="Dokumentation"),
-                )],
-                spalten=["Geliefert", "Was sich ändert", "Modul"],
-                subline="Was aus der letzten Roadmap umgesetzt wurde. Details in den Release-Notes und in der Dokumentation.",
-                anchor="neu",
-            ),
-            # Muster 1a als Quartalsachse: Zeitpunkte als Spalten, Vorhaben mit Modul und Verbindlichkeit
             m.quartalsachse(
                 "Was als Nächstes kommt",
                 [
@@ -1473,33 +1408,13 @@ def get_marketing_definitions() -> dict:
             *seeds_vergleich.roadmap_luecken(),
             # Muster 5b: Datum in der Marginalie, Änderungen daneben
             m.begriffe_aus_html(
-                "Was sich an der Roadmap geändert hat",
+                "Was sich zuletzt geändert hat",
                 (
                     "<h3>November 2026</h3>"
                     "<ul>"
                     "<li><strong>Kosten von Vorlagen und Kalender:</strong> neu geliefert mit mandari 0.13.1, außerhalb des Zwei-Wochen-Takts.</li>"
                     "<li><strong>Vorlagen in einfacher Sprache:</strong> geliefert statt „In Prüfung, nach 1.0“. Seit mandari 0.13 zeigt das Bürgerportal oben auf dem Vorgang eine KI-Kurzfassung und auf Wunsch eine Fassung in Einfacher Sprache.</li>"
                     "<li><strong>Release-Takt:</strong> Ab mandari 0.13 erscheint alle zwei Wochen eine neue Version; die erste Version jedes Quartals ist eine Pflegeversion mit sechs Monaten Sicherheitskorrekturen.</li>"
-                    "</ul>"
-                    "<h3>Oktober 2026</h3>"
-                    "<ul>"
-                    "<li><strong>Pilotbetrieb:</strong> präzisiert. mandari Work und das Bürgerportal laufen 2026 mit ersten Kommunen und Fraktionen; die Piloten des Sitzungsdienstes beginnen 2027 statt Q3–Q4/2026.</li>"
-                    "<li><strong>Marktvergleich:</strong> Funktionen, die etablierte Ratsinformationssysteme bieten und mandari noch nicht, sind jetzt der Roadmap zugeordnet: die zugesagten und geplanten in den Karten oben, acht neue in Prüfung im Abschnitt „Aus dem Marktvergleich“: eigener Bereich für Ratsmitglieder, Freigabe unterwegs, Umlaufverfahren mit Stimmabgabe online, Mitteilungen an das Finanzamt, Bekanntmachung und Amtsblatt, Einbindung in die Website der Kommune, Saaltechnik und KI-Schreibhilfe im Sitzungsdienst.</li>"
-                    "<li><strong>Barrierefreiheit Session:</strong> präzisiert. Zugesagt für Q4/2026 ist die Selbstbewertung nach BITV 2.0 mit veröffentlichtem Prüfbericht; eine Prüfung durch eine unabhängige Stelle ist in Prüfung.</li>"
-                    "<li><strong>KI-Entwurf der Niederschrift:</strong> von „In Prüfung, nach 1.0“ auf „Geplant 2027“, weil der Protokollentwurf (#180) zum Vorhaben „Vollständige Ratsarbeit“ (#496) gehört.</li>"
-                    "<li><strong>Livestream mit Sprungmarken:</strong> von „In Prüfung, nach 1.0“ auf „Geplant 2027“, gleichgezogen mit dem Vorhaben „Hybride und digitale Gremiensitzungen“.</li>"
-                    "<li><strong>Hybride Sitzungen:</strong> Sitzungsformat, Teilnahmeart und Live-Cockpit sind geliefert.</li>"
-                    "</ul>"
-                    "<h3>September 2026, gegenüber Juli 2026</h3>"
-                    "<ul>"
-                    "<li><strong>Anleitung für den Selbstbetrieb (Q3/2026):</strong> geliefert, in erweiterter Form als eigene Dokumentationsplattform docs.mandari.de.</li>"
-                    "<li><strong>OParl-Adapter erweitern:</strong> läuft weiter und wird zum Programm „Adapter für Ratsinformationssysteme ohne OParl“ mit eigenem Epic ausgebaut.</li>"
-                    "<li><strong>WCAG-AA-Audit (Q4/2026):</strong> unverändert, jetzt als Zusage für Session; Insight und Work folgen 2026/27.</li>"
-                    "<li><strong>i18n Englisch:</strong> zurückgestellt auf „In Prüfung“. Deutsche Kommunen sind unser Markt, Englisch bringt aktuell keinen Kundennutzen.</li>"
-                    "<li><strong>Neu aufgenommen:</strong> Vergabeunterlagen, SLA, Release-Politik, Single Sign-on, Penetrationstest, Open-Data-Plattform, native App, hybride Gremiensitzungen, vollständige Ratsarbeit, Code-Qualität.</li>"
-                    "<li><strong>Selbst-Abstimmung am eigenen Gerät:</strong> aus „In Prüfung“ in das Epic „Hybride Sitzungen“ überführt und dort mit hoher Priorität geplant.</li>"
-                    "<li><strong>Open-Data-Portal:</strong> präzisiert zur vollwertigen Plattform für alle Verwaltungsdaten, nicht nur Ratsdaten.</li>"
-                    "<li><strong>Version 1.0:</strong> bleibt bei 2027; ein konkretes Quartal nennen wir, sobald der Pilotbetrieb läuft.</li>"
                     "</ul>"
                     "<h3>Was wir bewusst nicht bauen</h3>"
                     "<ul>"
