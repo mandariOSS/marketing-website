@@ -183,7 +183,8 @@ class SeitenTests(TestCase):
     def test_ein_seitenkopf_fuer_alle_seiten(self):
         # Weiß, dieselbe Schriftstufe; Produktseiten zeigen rechts ein echtes Bild ihres Produkts
         bilder = {"/produkte/": ["hero-session-800", "hero-work-800", "hero-insight-muenster-800"],
-                  "/kommunen/": ["hero-session-800"], "/fraktionen/": ["hero-work-800"]}
+                  "/kommunen/": ["hero-session-800"], "/fraktionen/": ["hero-work-800"],
+                  "/voice/": ["hero-voice-800"]}
         for url in ["/produkte/", "/kommunen/", "/fraktionen/", "/preise/", "/unternehmen/", "/presse/",
                     "/trust/", "/vergleich/", "/kontakt/", "/quellen/", "/impressum/", "/releases/", "/voice/"]:
             html = self.seite(url)

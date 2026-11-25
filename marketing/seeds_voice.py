@@ -6,10 +6,16 @@ Niederschrift mit Sprechernamen. Die Seite folgt der Dramaturgie Vision, Verstä
 
 * Seitenkopf mit dem Claim, ein Satz, ein Aufruf (Bild folgt: ``PRODUKTE["voice"]`` in
   ``marketing/templatetags/baender.py``, bis dahin kompakt ohne Bild),
-* Leitsatz (die eine große Aussage der Seite),
 * „Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.“ früh und mit Randspalte: Voice ist ein eigenes Produkt
   mit eigenem Zugang, mandari Session ist keine Voraussetzung,
-* Ablauf einer Sitzung, die fünf Bausteine, Grundsätze als Zusagen, Betrieb, Preis-Teaser, häufige Fragen, Einladung.
+* Ablauf einer Sitzung als Kette wie auf /kommunen/: ein echter Bildschirm aus der Demo (Tagesordnung mit Datenschutz
+  je Punkt) und je Schritt, was daraus entsteht,
+* die fünf Bausteine nach Paket gegliedert (beide Pakete, nur Komplett, Gerät dazu), Grundsätze als Zusagen,
+  Betrieb, Preis-Teaser, häufige Fragen, Einladung.
+
+Überarbeitung 25.11.2026 (Prüfung mit den Skills impeccable und web-design-guidelines): Der Leitsatz „Was im Rat
+öffentlich gesagt wird, gehört allen.“ ist entfallen (Riesenüberschrift mit Leerfläche, Werbesatz); sein Inhalt
+steht jetzt in der Kette. Im Preissatz sind nur noch die Preise fett.
 
 Vorgaben (Abstimmung mit Sven, 24.11.2026):
 
@@ -176,16 +182,6 @@ def seite():
             "ctas": [cta("Erstgespräch vereinbaren", KONTAKT), cta("Preise ansehen", PREISE_URL, style="outline")],
             "background_color": "primary",
         }),
-        # Muster 6b: die eine große Aussage der Seite (Vision und Verständnis)
-        m.leitsatz(
-            "Was im Rat öffentlich gesagt wird,\ngehört allen.",
-            "<p>Übertragung, Untertitel und Niederschrift sind in vielen Kommunen drei getrennte Aufgaben, mit eigener "
-            "Technik und viel Handarbeit. mandari Voice macht daraus einen Ablauf: Was im Saal gesprochen wird, läuft "
-            "live in den Stream, erscheint als Untertitel, auf Wunsch übersetzt, und wird zur Niederschrift, die Ihre "
-            "Schriftführung prüft und freigibt.</p>",
-            links=[("So läuft eine Sitzung", "#ablauf")],
-            anchor="vision",
-        ),
         # Muster 5a: eigenständig, mit Stichworten; rechts Stand und Anbindung
         m.randspalte(
             "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.",
@@ -212,53 +208,70 @@ def seite():
                     "Session noch einen Wechsel Ihres Systems.",
             anchor="ris",
         ),
-        # Muster 2: Ablauf einer Sitzung, das Ergebnis am Ende
-        m.schrittfolge(
+        # Muster 11c wie auf /kommunen/: links die Aussage, rechts ein echter Bildschirm aus der Demo, darunter die
+        # Schritte einer Sitzung mit dem, was aus jedem entsteht
+        m.kette(
             "Eine Sitzung mit mandari Voice.",
-            [("Vorbereiten", "Tagesordnung und Vorlagen kommen über OParl oder als Upload. Je Punkt legen Sie fest, "
-                             "was öffentlich ist.", "Der Sitzplan verbindet Mikrofon und Person."),
-             ("Aufnehmen", "Voice Bridge, Videokonferenz oder Browser liefern den Ton, eine fertige Aufnahme laden "
-                           "Sie hoch. Stream und Untertitel laufen live.", "Nichtöffentliche Teile bleiben dunkel."),
-             ("Entwurf", "Nach der Sitzung entstehen das Transkript mit Namen und je Tagesordnungspunkt ein Entwurf: "
-                         "Ergebnis-, Verlaufs- oder Wortprotokoll.", ""),
-             ("Prüfen und zeichnen", "Die Schriftführung prüft Satz für Satz mit Ton und gibt frei, der Vorsitz "
-                                     "zeichnet.", "")],
-            subline="Vom Aufruf der Tagesordnung bis zur gezeichneten Niederschrift.",
-            ergebnis={"titel": "Die Niederschrift.",
-                      "text": "Als Word und PDF, als Übergabepaket für Ihr RIS und auf Wunsch in Leichter Sprache. "
-                              "Nach der Genehmigung löscht Voice Ton und Transkript, mit Löschnachweis."},
+            [m.kettenschritt("Vorbereiten",
+                             "Tagesordnung und Vorlagen kommen über OParl oder als Upload. Je Punkt legen Sie fest, "
+                             "was öffentlich ist; der Sitzplan verbindet Mikrofon und Person.",
+                             "Tagesordnung mit Datenschutz je Punkt, Sitzplan", ort="vor der Sitzung"),
+             m.kettenschritt("Aufnehmen und übertragen",
+                             "Voice Bridge, Videokonferenz oder Browser liefern den Ton, eine fertige Aufnahme laden "
+                             "Sie hoch. Stream und Untertitel laufen live, nichtöffentliche Teile bleiben dunkel.",
+                             "Aufnahme; mit Voice Komplett Livestream und Untertitel", ort="in der Sitzung"),
+             m.kettenschritt("Entwurf",
+                             "Voice schreibt das Transkript mit Sprechernamen und je Tagesordnungspunkt einen "
+                             "Entwurf: Ergebnis-, Verlaufs- oder Wortprotokoll.",
+                             "Transkript und Entwurf je Tagesordnungspunkt", ort="nach der Sitzung"),
+             m.kettenschritt("Prüfen und zeichnen",
+                             "Die Schriftführung prüft Satz für Satz mit Ton und gibt frei, der Vorsitz zeichnet.",
+                             "Niederschrift als Word und PDF, Übergabepaket für Ihr RIS, auf Wunsch in Leichter "
+                             "Sprache", ort="Schriftführung und Vorsitz"),
+             m.kettenschritt("Genehmigen und löschen",
+                             "Nach der Genehmigung durch das Gremium löscht Voice Ton, Transkript und Entwürfe.",
+                             "Löschnachweis; die genehmigte Niederschrift bleibt", ort="das Gremium")],
+            produkt="voice", bild="voice-tagesordnung",
+            spalten=["Schritt", "In mandari Voice", "Daraus entsteht"],
+            subline="Übertragung, Untertitel und Niederschrift sind in vielen Kommunen drei getrennte Aufgaben mit "
+                    "viel Handarbeit. In mandari Voice ist es ein Ablauf: Was im Saal gesprochen wird, läuft live in "
+                    "den Stream, erscheint als Untertitel und wird zur Niederschrift.",
             anchor="ablauf",
         ),
         # Muster 3: die fünf Bausteine mit dem Paket, in dem sie enthalten sind
         m.register(
             "Fünf Bausteine, ein Ablauf.",
             [m.gruppe(
-                "",
+                "In beiden Paketen",
                 m.zeile("Voice Minutes", "Aufnahme hochladen oder im Browser aufnehmen, Tagesordnung per OParl oder "
                         "Upload. Transkript mit Sprechernamen, Entwurf je Tagesordnungspunkt als Ergebnis-, Verlaufs- "
                         "oder Wortprotokoll, auf Wunsch in Leichter Sprache. Der Abgleich mit früheren "
                         "Niederschriften des Gremiums findet Schreibweisen, offene Aufträge und Wiedervorlagen. Im "
                         "Editor hören Sie jeden Satz nach; die Schriftführung gibt frei, der Vorsitz zeichnet. Export "
                         "als Word, PDF und Untertitel, Übergabe ans RIS, Löschung nach Genehmigung mit Nachweis.",
-                        ort="die Niederschrift", stand="Minutes und Komplett"),
+                        ort="die Niederschrift")),
+             m.gruppe(
+                "Nur in Voice Komplett",
                 m.zeile("Voice Stream", "Livestream über SRT, RTMP oder WHIP, Player ohne Tracking. Regie mit "
                         "Blackout für nichtöffentliche Teile, eigene Bauchbinden mit den Namen aus der Tagesordnung, "
                         "Mediathek mit Kapiteln je Tagesordnungspunkt und Sprungmarken je Redebeitrag.",
-                        ort="die Übertragung", stand="Komplett"),
+                        ort="die Übertragung"),
                 m.zeile("Voice Live", "Untertitel in Echtzeit und Übersetzung in die 24 Amtssprachen der EU, für die "
                         "Saalanzeige, den Live-Ticker und den Stream. Die Schriftführung korrigiert live; die genaue "
                         "Fassung entsteht nach der Sitzung in einem zweiten Lauf.",
-                        ort="die Untertitel", stand="Komplett"),
+                        ort="die Untertitel"),
                 m.zeile("Voice Connect", "Hybride Sitzungen mit Zoom, Microsoft Teams, Webex, OpenTalk, "
                         "BigBlueButton und Jitsi. Die Namen der Online-Teilnehmenden kommen von der Plattform.",
-                        ort="die hybride Sitzung", stand="Komplett"),
+                        ort="die hybride Sitzung")),
+             m.gruppe(
+                "Zu beiden Paketen dazu",
                 m.zeile("Voice Bridge", "Das Gerät im Sitzungssaal liest die Mikrofon-Ereignisse der "
                         "Konferenzanlage (Bosch DICENTIS, Televic, Shure, Sennheiser), nimmt Einzelspuren über AES67 "
                         "auf, sendet per SRT und ruft Kamera-Presets ab. Es baut nur ausgehende Verbindungen auf, "
                         "einen offenen Port braucht es nicht.",
-                        ort="das Gerät im Saal", stand="Gerät je Saal"),
-            )],
-            spalten=["Baustein", "Was er leistet", "Enthalten in"],
+                        ort="das Gerät im Saal, je Saal"),
+             )],
+            spalten=["Baustein", "Was er leistet"],
             subline="Voice Minutes ist der Kern. Voice Komplett nimmt Stream, Live und Connect dazu, Voice Bridge "
                     "bringt den Saal an.",
             anchor="bausteine",
@@ -322,8 +335,7 @@ def seite():
         m.zahlensatz(
             "Was mandari Voice kostet",
             f"Voice Minutes gibt es ab <b>{MINUTES_AB}</b> im Monat, Voice Komplett ab <b>{KOMPLETT_AB}</b>. Keine "
-            "Stundenkontingente, keine Nutzerlizenzen: <b>alle Gremiensitzungen</b> und <b>alle Nutzer:innen</b> sind "
-            "dabei.",
+            "Stundenkontingente, keine Nutzerlizenzen: alle Gremiensitzungen und alle Nutzer:innen sind dabei.",
             rand="<p>Monatspreise nach Einwohnerzahl bei Jahresvertrag, inklusive 19 % MwSt. Die Einrichtung umfasst "
                  "Ihre Word-Vorlage und die Anmeldung über Ihr Verzeichnis. Zum Kennenlernen: drei Monate Voice "
                  f"Minutes für {PROBEPHASE_PREIS}.</p>"

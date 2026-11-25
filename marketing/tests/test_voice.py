@@ -153,6 +153,13 @@ class SeitenTests(TestCase):
                      'id="ablauf"', 'id="bausteine"', 'id="grundsaetze"', 'id="betrieb"', "Probephase anfragen",
                      'href="/preise/#voice"', "Pilotphase", "Pilotkommunen gesucht."):
             self.assertIn(wort, html)
+        # Ablauf als Kette mit echtem Bildschirm aus der Demo; Bausteine nach Paket gegliedert
+        ablauf = html[html.find('id="ablauf"'):html.find('id="bausteine"')]
+        self.assertIn("voice-tagesordnung-960.avif", ablauf)
+        self.assertIn("Daraus entsteht", ablauf)
+        for gruppe in ("In beiden Paketen", "Nur in Voice Komplett", "Zu beiden Paketen dazu"):
+            self.assertIn(gruppe, html)
+        self.assertNotIn("gehört allen", html)
         hero = html[html.find('role="main"'):]
         hero = hero[:hero.find("</section>")]
         if baender.bild_da("voice"):

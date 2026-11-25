@@ -50,6 +50,11 @@ BILDSCHIRME = {
         "alt": "Zusammenfassung der Vorbereitung in mandari Work: Positionen je Tagesordnungspunkt und geplante "
                "Redebeiträge",
     },
+    "voice-tagesordnung": {
+        "groesse": (2048, 1400), "herkunft": "Aus der Demo von mandari Voice: Stadt Musterstadt, erfundene Daten",
+        "alt": "Tagesordnung einer Ratssitzung in mandari Voice: Je Punkt legt die Schriftführung den Datenschutz "
+               "fest; Einwohnerfragestunde, nichtöffentliche Punkte und Personalsachen werden nicht verarbeitet",
+    },
     "insight-beschluesse": {
         "groesse": (1656, 1168), "herkunft": "Echte Daten: Stadt Münster im Bürgerportal",
         "alt": "Beschlüsse der Stadt Münster im Bürgerportal, nach Sitzung geordnet, mit Ergebnis je Vorgang",
