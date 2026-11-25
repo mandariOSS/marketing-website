@@ -90,7 +90,8 @@ PROBEPHASE_NETTO = "300 €"
 
 BRIDGE = 1_990
 BRIDGE_PREIS = euro(BRIDGE)
-#: Nachlass auf die Monats- und Jahrespreise von mandari Voice, wenn die Kommune mandari Session nutzt
+#: Nachlass auf die laufenden Kosten von mandari Voice (Monats- und Jahrespreise), wenn die Kommune mandari Session
+#: nutzt; Einrichtung, Voice Bridge und Einbau sind ausgenommen (Sven 25.11.2026)
 NACHLASS_SESSION_PROZENT = 20
 NACHLASS_SESSION = f"{NACHLASS_SESSION_PROZENT} %"
 

@@ -863,6 +863,21 @@
 .rechner-zeilen dd { color: var(--m-tinte); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rechner-summe { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--m-linie-stark); }
 .rechner-betrag { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
+.rechner-gesamt { font-weight: 600; }
+.rechner-gesamt dt { color: var(--m-tinte); }
+/* Preisleiste am Handy: fest am unteren Rand, eine Zeile Preis und ein Knopf (wie eine App); verdeckt keine Felder */
+.rechner-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center;
+  gap: 0.75rem; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom, 0px)); background: var(--band-hell);
+  border-top: 1px solid var(--m-linie); box-shadow: 0 -4px 16px rgb(17 24 39 / 0.08); }
+.rechner-leiste-preis { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0.25rem 0; cursor: pointer; }
+.rechner-leiste-preis:focus-visible { outline: 2px solid var(--m-akzent); outline-offset: 2px; border-radius: 0.25rem; }
+.rechner-leiste-betrag { font-size: 1.375rem; line-height: 1.2; font-weight: 700; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
+.rechner-leiste-zusatz { display: block; margin-top: 0.1rem; font-size: 0.8125rem; color: var(--m-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rechner-leiste-knopf { flex: none; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .rechner-mit-leiste { padding-bottom: 5rem; }
+  .rechner input, .rechner select { scroll-margin-bottom: 6rem; }
+}
 .rechner-tabelle { margin-top: 3rem; }
 .rechner-tabelle summary { cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--m-tinte); text-decoration: underline; text-decoration-color: var(--m-akzent-hell); text-underline-offset: 0.3em; }
 .rechner-tabelle summary:hover { text-decoration-color: currentColor; }

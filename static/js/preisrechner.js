@@ -32,6 +32,9 @@ document.addEventListener("alpine:init", () => {
     saele: 0,
     zahlung: "monat",
     domain: false,
+    // Preisleiste am Handy: Rechner im Bild, Ergebnis nicht
+    rechnerSichtbar: false,
+    ergebnisSichtbar: false,
 
     init() {
       const quelle = document.getElementById("preisrechner-daten");
@@ -46,6 +49,19 @@ document.addEventListener("alpine:init", () => {
       if (saele >= 0 && saele <= 20) this.saele = saele;
       if (WAHL.zahlung.includes(q.get("zahlung"))) this.zahlung = q.get("zahlung");
       this.domain = q.get("domain") === "1";
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => (this.rechnerSichtbar = e.isIntersecting)).observe(this.$el);
+        new IntersectionObserver(([e]) => (this.ergebnisSichtbar = e.isIntersecting), { threshold: 0.35 }).observe(
+          this.$refs.ergebnis,
+        );
+      }
+    },
+
+    // Ein Tipp auf die Leiste springt zum Ergebnis mit allen Posten
+    zumErgebnis() {
+      const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      this.$refs.ergebnis.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+      this.$refs.ergebnis.focus({ preventScroll: true });
     },
 
     // Auswahl in die Adresse schreiben (ohne neuen Eintrag im Verlauf)
@@ -145,6 +161,46 @@ document.addEventListener("alpine:init", () => {
     get anfrage() {
       if (this.session) return this.d.links.session;
       return this.d.links.voice;
+    },
+    // Laufende Kosten im ersten Jahr plus Einrichtung und Geräte
+    get erstesJahr() {
+      return RUNDEN(this.jahr + this.einmalig);
+    },
+
+    // Preisleiste am Handy
+    get leisteZeigen() {
+      if (!this.rechnerSichtbar || this.ergebnisSichtbar) return false;
+      if (this.fuer === "verwaltung") return this.hatKlasse && (this.mitVoice || this.session);
+      return this.fuer === "fraktion" || this.fuer === "buerger";
+    },
+    get leisteBetrag() {
+      if (this.fuer === "fraktion") return ZAHL(this.workBetrag);
+      if (this.fuer === "buerger") return ZAHL(0);
+      return this.mitVoice ? ZAHL(this.monat) : "nach Angebot";
+    },
+    get leisteEinheit() {
+      if (this.fuer === "fraktion") return this.workEinheit;
+      if (this.fuer === "buerger") return "für immer";
+      return this.mitVoice ? "im Monat" : "";
+    },
+    get leisteZusatz() {
+      if (this.fuer === "verwaltung" && this.mitVoice) {
+        const ab = this.einmaligAb ? "ab " : "";
+        return `${ab}${ZAHL(this.erstesJahr)} im ersten Jahr`;
+      }
+      if (this.fuer === "verwaltung") return "mandari Session";
+      if (this.fuer === "fraktion") return "mandari Work";
+      return "mandari Insight, das Bürgerportal";
+    },
+    get leisteZiel() {
+      if (this.fuer === "fraktion") return this.d.links.work;
+      if (this.fuer === "buerger") return this.d.links.insight;
+      return this.anfrage;
+    },
+    get leisteAufruf() {
+      if (this.fuer === "fraktion") return "Anfragen";
+      if (this.fuer === "buerger") return "Öffnen";
+      return "Angebot anfragen";
     },
 
     // mandari Work

@@ -225,7 +225,7 @@ def get_marketing_definitions() -> dict:
                 )],
                 spalten=["Produkt", "Was es leistet", "Preis inkl. MwSt."],
                 subline="Jedes Produkt einzeln buchbar. Wer mandari Session und mandari Voice zusammen nutzt, "
-                        f"zahlt für Voice {seeds_voice.NACHLASS_SESSION} weniger.",
+                        f"zahlt für die laufenden Kosten von Voice {seeds_voice.NACHLASS_SESSION} weniger.",
                 anchor="produkte",
             ),
             # Preisrechner: wer nutzt mandari, Einwohnerzahl, Produkte → Preis im Monat, im Jahr und einmalig
