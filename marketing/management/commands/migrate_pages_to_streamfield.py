@@ -378,8 +378,8 @@ def get_marketing_definitions() -> dict:
                                   link_label="Bürgerportal öffnen", link_url="/insight/", anchor="insight"),
                     # Bildschirm folgt (baender.PRODUKTE["voice"]); bis dahin stehen die Eckdaten in der Kennfläche
                     m.produktbild("voice", "mandari Voice",
-                                  "Demokratie hörbar machen. mandari Voice überträgt die Sitzung, untertitelt sie live "
-                                  "und macht daraus eine prüffertige Niederschrift mit Sprechernamen.",
+                                  "Nach der Sitzung liegt der Entwurf bereit: mandari Voice macht aus der Aufnahme eine "
+                                  "Niederschrift mit Namen und überträgt die Sitzung auf Wunsch live mit Untertiteln.",
                                   fakten=[("Für", "Verwaltungen und ihre Gremien"), ("Stand", "Pilotphase"),
                                           ("Bausteine", "Minutes, Stream, Live, Connect, Bridge"),
                                           ("Läuft", "neben jedem Ratsinformationssystem oder ganz ohne")],
@@ -723,8 +723,9 @@ def get_marketing_definitions() -> dict:
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Trust Center", "title_highlight": "",
-                "subline": "Verträge, Dienstleister, Betrieb und Nachweise: Was Datenschutz, IT und Vergabe vor einer "
-                           "Entscheidung prüfen, steht hier auf einer Seite.",
+                "subline": "Was Datenschutz, IT und Vergabestelle vor einer Entscheidung wissen wollen, finden sie "
+                           "hier: unsere Verträge und Dienstleister, wie wir mandari betreiben und was wir nachweisen "
+                           "können.",
                 "subline_secondary": "",
                 "ctas": [cta("Muster-AVV ansehen", "/avv/", "file-signature", "primary"),
                          cta("Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht", "message-square",
@@ -739,25 +740,26 @@ def get_marketing_definitions() -> dict:
                               "Alle Systeme laufen bei der Hetzner Online GmbH in Rechenzentren in Deutschland, ohne "
                               "CDN mit Drittland-Transfer. Die Sicherungen liegen verschlüsselt in Deutschland und "
                               "Finnland (EU)."),
-                    m.begriff("Verschlüsselt",
-                              "TLS für jede Verbindung. Gespeicherte Arbeitsinhalte verschlüsseln wir mit AES-256-GCM "
-                              "und einem eigenen Schlüssel je Organisation."),
+                    m.begriff("Verschlüsselung",
+                              "Jede Verbindung läuft über TLS. Gespeicherte Arbeitsinhalte verschlüsseln wir mit "
+                              "AES-256-GCM, mit einem eigenen Schlüssel für jede Organisation."),
                     m.begriff("Vertrag nach Art. 28 DSGVO",
                               "Mit jeder Kommune und jeder buchenden Organisation schließen wir einen "
-                              "Auftragsverarbeitungsvertrag. Den Mustertext lesen Sie vorab.",
+                              "Auftragsverarbeitungsvertrag. Den Mustertext können Sie vorher lesen.",
                               link_label="Muster-AVV lesen", link_url="/avv/"),
-                    m.begriff("KI nur auf Freigabe",
-                              "KI-Funktionen laufen nur über Anbieter, die wir ausdrücklich freigegeben haben; ohne "
-                              "Freigabe bleiben sie aus. Die Texterkennung läuft auf unseren eigenen Systemen."),
-                    m.begriff("Ihre Daten bleiben Ihre",
-                              "Nach Vertragsende exportieren wir Ihre Daten auf Anfrage innerhalb von 30 Tagen, danach "
-                              "löschen wir unwiderruflich und vernichten den Schlüssel Ihrer Organisation."),
-                    m.begriff("Prüfbar",
-                              "Der Code ist öffentlich (AGPL-3.0), jede Version hat eine Stückliste, und für "
-                              "Sicherheitslücken gibt es einen festen Meldeweg.",
+                    m.begriff("KI nur mit Freigabe",
+                              "KI-Funktionen nutzen nur Anbieter, die wir ausdrücklich freigegeben haben. Gibt es keine "
+                              "Freigabe, bleibt die Funktion aus. Die Texterkennung läuft auf unseren eigenen "
+                              "Systemen."),
+                    m.begriff("Nach dem Vertragsende",
+                              "Auf Anfrage exportieren wir Ihre Daten innerhalb von 30 Tagen. Danach löschen wir sie "
+                              "unwiderruflich und vernichten den Schlüssel Ihrer Organisation."),
+                    m.begriff("Selbst nachprüfen",
+                              "Der Code ist öffentlich und steht unter AGPL-3.0. Zu jeder Version gibt es eine "
+                              "Stückliste, und Sicherheitslücken melden Sie über einen festen Weg.",
                               link_label="Sicherheitslücke melden", link_url="/sicherheit/disclosure/"),
                 ],
-                subline="Die wichtigsten Zusagen. Einzelheiten stehen weiter unten und im Muster-AVV.",
+                subline="Das Wichtigste vorab. Die Einzelheiten folgen weiter unten und stehen im Muster-AVV.",
                 anchor="ueberblick",
             ),
             # Muster 3: Unterauftragsverarbeiter nach Zweck, Sitz rechts
@@ -787,30 +789,30 @@ def get_marketing_definitions() -> dict:
                 ],
                 spalten=["Dienstleister", "Wofür", "Sitz"],
                 kopfart="ueber",
-                subline="Die vollständige Liste, ohne Tracker und ohne Analytics-Dienste. Über geplante Änderungen "
-                        "informieren wir vorab; gegen neue Unterauftragsverarbeiter können Sie widersprechen.",
+                subline="Das sind alle Dienstleister, die für uns Daten verarbeiten. Tracker oder Analysedienste "
+                        "setzen wir nicht ein. Planen wir eine Änderung, sagen wir es Ihnen vorher, und Sie können "
+                        "widersprechen.",
                 anchor="subprocessors",
                 note="<p>Mit allen Unterauftragsverarbeitern bestehen Verträge nach Art. 28 DSGVO. Widerspruchsrecht "
-                     "und Benachrichtigung regelt der <a href=\"/avv/\">AVV in Ziffer 7</a>. Weitere KI-Anbieter "
-                     "lassen sich erst nutzen, wenn wir sie freigegeben haben.</p>",
+                     "und Benachrichtigung regelt der <a href=\"/avv/\">AVV in Ziffer 7</a>. Einen weiteren "
+                     "KI-Anbieter nutzen wir erst, wenn wir ihn freigegeben haben.</p>",
             ),
             # Muster 5a: Betrieb und Sicherung im Text, Eckdaten in der Randspalte
             m.randspalte(
-                "Betrieb und Sicherung.",
-                "<p><strong>Betrieb.</strong> Hetzner ist nach ISO/IEC 27001:2022 zertifiziert; Dedicated Server, "
-                "Storage Box und Object Storage sind nach BSI C5:2020 (Typ 2) testiert. Das sind Eigenschaften der "
-                "Dienste von Hetzner, keine Prüfung unseres eigenen Betriebs. PostgreSQL, Redis und Elasticsearch "
-                "betreiben wir selbst.</p>"
-                "<p><strong>Sicherung.</strong> Wir sichern alle Datenbanken täglich und bewahren jede Sicherung 30 Tage "
-                "auf, verschlüsselt und getrennt vom Produktivsystem. Betreiben wir für Ihre Verwaltung eine eigene "
-                "Instanz, sichern wir auf Wunsch nur in Deutschland. Wiederherstellungen testen wir regelmäßig.</p>"
-                "<p><strong>Nach Vertragsende.</strong> Datenexport auf Anfrage innerhalb von 30 Tagen, danach "
-                "unwiderrufliche Löschung samt dem Schlüssel Ihrer Organisation. Fristen und Löschläufe stehen im "
-                "<a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
-                "<p><strong>Verfügbarkeit.</strong> Den Betriebszustand sehen Sie auf der Statusseite, Wartungsfenster "
-                "kündigen wir vorab an, Vorfälle stehen im <a href=\"/transparenz/\">Transparenzbericht</a>. Eine "
-                "Service-Level-Vereinbarung mit Verfügbarkeitszusage kommt mit Version 1.0; bis dahin gelten die "
-                "<a href=\"/agb/\">AGB</a>.</p>",
+                "Betrieb und Sicherung",
+                "<p>mandari läuft auf Servern der Hetzner Online GmbH. Hetzner ist nach ISO/IEC 27001:2022 "
+                "zertifiziert, Dedicated Server, Storage Box und Object Storage sind nach BSI C5:2020 (Typ 2) "
+                "testiert. Das gilt für die Dienste von Hetzner, nicht für unseren eigenen Betrieb. PostgreSQL, Redis "
+                "und Elasticsearch betreiben wir selbst.</p>"
+                "<p>Alle Datenbanken sichern wir täglich. Jede Sicherung bleibt 30 Tage erhalten, verschlüsselt und "
+                "getrennt vom laufenden System, und ob die Wiederherstellung klappt, testen wir regelmäßig. Betreiben "
+                "wir für Ihre Verwaltung eine eigene Instanz, sichern wir auf Wunsch nur in Deutschland.</p>"
+                "<p>Endet der Vertrag, exportieren wir Ihre Daten auf Anfrage innerhalb von 30 Tagen. Danach löschen "
+                "wir sie unwiderruflich, zusammen mit dem Schlüssel Ihrer Organisation. Fristen und Löschläufe stehen "
+                "im <a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
+                "<p>Ob gerade alles läuft, sehen Sie auf der Statusseite. Wartungen kündigen wir vorher an, Vorfälle "
+                "stehen im <a href=\"/transparenz/\">Transparenzbericht</a>. Eine Service-Level-Vereinbarung mit "
+                "zugesagter Verfügbarkeit kommt mit Version 1.0, bis dahin gelten die <a href=\"/agb/\">AGB</a>.</p>",
                 [
                     m.rand_fakten("Eckdaten", ("Rechenzentren", "Deutschland"),
                                   ("Sicherung", "täglich, 30 Tage aufbewahrt"),
@@ -859,16 +861,15 @@ def get_marketing_definitions() -> dict:
                 ],
                 spalten=["Unterlage oder Nachweis", "Inhalt", "Stand"],
                 kopfart="ueber",
-                subline="Was heute vorliegt und was als Nächstes kommt. Eine eigene Zertifizierung unseres Betriebs "
-                        "gibt es noch nicht.",
+                subline="Was es heute schon gibt und was noch kommt. Ein eigenes Zertifikat für unseren Betrieb "
+                        "haben wir noch nicht.",
                 anchor="audits",
-                note="<p>Fortschritt öffentlich: <a href=\"https://github.com/mandariOSS/mandari/issues/97\">Fahrplan "
-                     "Sicherheitsnachweise</a>.</p>",
+                note="<p>Wie weit wir sind, steht im öffentlichen <a "
+                     "href=\"https://github.com/mandariOSS/mandari/issues/97\">Fahrplan Sicherheitsnachweise</a>.</p>",
             ),
             m.einladung(
                 "Noch eine Frage offen?",
-                "Wenn Datenschutz oder IT hier keine Antwort finden, schreiben Sie uns. Wir antworten direkt, "
-                "in der Regel innerhalb eines Werktags.",
+                "Fehlt Ihnen etwas, schreiben Sie uns. Meist antworten wir innerhalb eines Werktags.",
                 "Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht",
                 link_label="Erstgespräch vereinbaren", link_url="/kontakt/#termin",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Datenschutz", "datenschutz@mandari.de", ""),

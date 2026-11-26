@@ -1,12 +1,12 @@
 """
 Seed-Inhalt der Produktseite /voice/ (mandari Voice) und der Preise für mandari Voice auf /preise/.
 
-mandari Voice überträgt Gremiensitzungen, untertitelt sie live und macht aus der Aufnahme eine prüffertige
-Niederschrift mit Sprechernamen. Die Seite folgt der Dramaturgie Vision, Verständnis, Lösung, Beweis, Einladung:
+mandari Voice macht aus der Aufnahme einer Gremiensitzung einen Entwurf der Niederschrift mit Namen und
+überträgt die Sitzung auf Wunsch live mit Untertiteln. Die Seite folgt der Dramaturgie Vision, Verständnis, Lösung, Beweis, Einladung:
 
 * Seitenkopf mit dem Claim, ein Satz, ein Aufruf (Bild folgt: ``PRODUKTE["voice"]`` in
   ``marketing/templatetags/baender.py``, bis dahin kompakt ohne Bild),
-* „Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.“ früh und mit Randspalte: Voice ist ein eigenes Produkt
+* „Mit oder ohne Ratsinformationssystem“ früh und mit Randspalte: Voice ist ein eigenes Produkt
   mit eigenem Zugang, mandari Session ist keine Voraussetzung,
 * Ablauf einer Sitzung als Kette wie auf /kommunen/: ein echter Bildschirm aus der Demo (Tagesordnung mit Datenschutz
   je Punkt) und je Schritt, was daraus entsteht,
@@ -101,8 +101,8 @@ NACHLASS_SESSION = f"{NACHLASS_SESSION_PROZENT} %"
 
 def uebersicht_zeile():
     """Zeile von mandari Voice in der Übersicht „Alle Produkte“ auf /preise/."""
-    return m.zeile("mandari Voice", "Sitzungen übertragen, live untertiteln und als Niederschrift mit "
-                   "Sprechernamen abschließen. Mit oder ohne mandari Session, neben jedem Ratsinformationssystem.",
+    return m.zeile("mandari Voice", "Aus der Aufnahme Ihrer Sitzung wird ein Entwurf der Niederschrift, auf "
+                   "Wunsch mit Livestream und Untertiteln. Läuft neben jedem Ratsinformationssystem.",
                    url="/voice/", ort="für Verwaltungen", stand=f"ab {MINUTES_AB} im Monat", status="zahl")
 
 
@@ -133,7 +133,12 @@ def zusatz_gruppe():
 
 
 def seite():
-    """Blockliste von /voice/."""
+    """Blockliste von /voice/.
+
+    Texte überarbeitet 26.11.2026 (Sven: „zu sehr KI“): kurze Sätze aus Sicht der Schriftführung, Überschriften sagen,
+    worum es geht, keine fetten Stichworte vor Absätzen, keine Slogans. Abgeglichen mit Vorschlägen eines zweiten
+    Modells und dem Ton von SpeechMind (Nutzen zuerst, „Sie behalten das letzte Wort“), ohne erfundene Zahlen.
+    """
     from marketing import preisrechner
     from marketing.management.commands.migrate_pages_to_streamfield import cta
 
@@ -142,178 +147,191 @@ def seite():
     return [
         ("hero", {
             "badge_text": "", "badge_icon": "", "badge_color": "primary",
-            "title": "Demokratie hörbar machen.", "title_highlight": "",
+            "title": "Nach der Sitzung liegt der Entwurf bereit.", "title_highlight": "",
             "subline": (
-                "Von der ersten Wortmeldung bis zur fertigen Niederschrift: mandari Voice überträgt Ihre Sitzung, "
-                "untertitelt sie live in mehreren Sprachen und macht daraus eine prüffertige Niederschrift mit "
-                "Sprechernamen."
+                "mandari Voice macht aus der Aufnahme Ihrer Sitzung einen Entwurf der Niederschrift, mit den Namen der "
+                "Redner:innen. Ihre Schriftführung prüft, korrigiert und gibt frei. Auf Wunsch übertragen Sie die "
+                "Sitzung live, mit Untertiteln in mehreren Sprachen."
             ),
             "subline_secondary": "",
             "ctas": [cta("Erstgespräch vereinbaren", KONTAKT), cta("Preis berechnen", rechner, style="outline")],
             "background_color": "primary",
         }),
-        # Muster 5a: eigenständig, mit Stichworten; rechts Stand und Anbindung
+        # Muster 5a: eigenständig neben jedem RIS, rechts Stand und Anbindung
         m.randspalte(
-            "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.",
-            "<p><strong>Mit Ihrem RIS.</strong> mandari Voice läuft neben SessionNet, ALLRIS, SD.NET, regisafe und "
-            "jedem anderen Ratsinformationssystem. Spricht Ihr System OParl, übernimmt Voice Sitzung, Tagesordnung, "
-            "Vorlagen und Personen von dort. Die fertige Niederschrift geht als Übergabepaket zurück: Word, PDF und "
-            "die Daten der Sitzung nach OParl.</p>"
-            "<p><strong>Ganz ohne RIS.</strong> Legen Sie die Sitzung in Voice an und laden Sie Tagesordnung und "
-            "Vorlagen hoch, als PDF, Word oder Scan. Gescannte Seiten liest Voice per Texterkennung.</p>"
-            "<p><strong>Eigener Zugang.</strong> Ihre Beschäftigten melden sich über das Verzeichnis Ihrer Kommune an, "
-            "per SAML oder OpenID Connect und mit zweitem Faktor. Ein mandari-Konto braucht niemand, die Rollen "
-            "vergibt Ihre Verwaltung.</p>"
-            "<p><strong>Mit mandari Session verbunden.</strong> Arbeitet Ihre Kommune mit mandari Session, kommen "
-            "Tagesordnungspunkt und Abstimmungsergebnis live aus dem Sitzungscockpit, und die Niederschrift geht je "
-            "Tagesordnungspunkt als Vorschlag zurück in den Sitzungsdienst.</p>",
+            "Mit oder ohne Ratsinformationssystem",
+            "<p>Voice läuft neben jedem Ratsinformationssystem, ob SessionNet, ALLRIS, SD.NET oder regisafe. Bietet "
+            "Ihr System eine OParl-Schnittstelle, holt sich Voice Sitzung, Tagesordnung, Vorlagen und Personen von "
+            "dort. Die fertige Niederschrift geht als Word-Datei und PDF zurück, zusammen mit den Daten der Sitzung "
+            "im OParl-Format.</p>"
+            "<p>Ohne Schnittstelle geht es auch. Sie legen die Sitzung direkt in Voice an und laden Tagesordnung und "
+            "Vorlagen hoch, als PDF, Word-Datei oder Scan. Auch gescannte Seiten kann Voice lesen.</p>"
+            "<p>Ihre Beschäftigten melden sich mit dem Zugang an, den sie aus Ihrer Verwaltung kennen, über SAML oder "
+            "OpenID Connect und mit zweitem Faktor. Ein eigenes mandari-Konto braucht niemand, und die Rollen vergibt "
+            "Ihre Verwaltung.</p>"
+            "<p>Arbeitet Ihre Kommune schon mit mandari Session, greifen beide ineinander: Tagesordnungspunkt und "
+            "Abstimmungsergebnis kommen live aus dem Sitzungscockpit, und der Entwurf landet je Tagesordnungspunkt "
+            "als Vorschlag im Sitzungsdienst.</p>",
             [
                 m.rand_fakten("mandari Voice", ("Für", "Verwaltungen und ihre Gremien"), ("Stand", PILOT)),
-                m.rand_fakten("Anbindung", ("Ratsinformationssystem", "über OParl 1.0 und 1.1"),
-                              ("Ohne RIS", "PDF, Word und Scans"), ("Anmeldung", "SAML oder OpenID Connect")),
-                m.rand_links("Mehr dazu", ("Was die OParl-Schnittstelle ist", "/oparl-schnittstelle/"),
+                m.rand_fakten("Anbindung und Anmeldung", ("Ratsinformationssystem", "über OParl 1.0 und 1.1"),
+                              ("Dateien hochladen", "PDF, Word und Scans"), ("Anmeldung", "SAML oder OpenID Connect")),
+                m.rand_links("Mehr dazu", ("So funktioniert die OParl-Schnittstelle", "/oparl-schnittstelle/"),
                              ("mandari Session für den Sitzungsdienst", "/kommunen/")),
             ],
-            subline="mandari Voice ist ein eigenes Produkt mit eigenem Zugang. Sie brauchen dafür weder mandari "
-                    "Session noch einen Wechsel Ihres Systems.",
+            subline="Sie müssen nichts umstellen. mandari Voice hat einen eigenen Zugang und läuft neben dem System, "
+                    "das Sie heute nutzen. mandari Session brauchen Sie dafür nicht.",
             anchor="ris",
         ),
         # Muster 11c wie auf /kommunen/: links die Aussage, rechts ein echter Bildschirm aus der Demo, darunter die
         # Schritte einer Sitzung mit dem, was aus jedem entsteht
         m.kette(
-            "Eine Sitzung mit mandari Voice.",
-            [m.kettenschritt("Vorbereiten",
-                             "Tagesordnung und Vorlagen kommen über OParl oder als Upload. Je Punkt legen Sie fest, "
-                             "was öffentlich ist; der Sitzplan verbindet Mikrofon und Person.",
-                             "Tagesordnung mit Datenschutz je Punkt, Sitzplan", ort="vor der Sitzung"),
+            "So läuft eine Sitzung mit Voice ab",
+            [m.kettenschritt("Sitzung vorbereiten",
+                             "Tagesordnung und Vorlagen holt Voice aus Ihrem Ratsinformationssystem, oder Sie laden "
+                             "sie hoch. Für jeden Punkt legen Sie fest, ob er öffentlich ist. Im Sitzplan ordnen Sie "
+                             "jedem Mikrofon eine Person zu.",
+                             "Tagesordnung mit Datenschutz je Punkt und Sitzplan", ort="vor der Sitzung"),
              m.kettenschritt("Aufnehmen und übertragen",
-                             "Voice Bridge, Videokonferenz oder Browser liefern den Ton, eine fertige Aufnahme laden "
-                             "Sie hoch. Stream und Untertitel laufen live, nichtöffentliche Teile bleiben dunkel.",
-                             "Aufnahme; mit Voice Komplett Livestream und Untertitel", ort="in der Sitzung"),
-             m.kettenschritt("Entwurf",
-                             "Voice schreibt das Transkript mit Sprechernamen und je Tagesordnungspunkt einen "
-                             "Entwurf: Ergebnis-, Verlaufs- oder Wortprotokoll.",
+                             "Den Ton liefert die Konferenzanlage über Voice Bridge, die Videokonferenz oder einfach "
+                             "der Browser. Eine fertige Aufnahme können Sie auch hochladen. Mit Voice Komplett laufen "
+                             "Stream und Untertitel live, bei nichtöffentlichen Punkten bleiben beide aus.",
+                             "Aufnahme, mit Voice Komplett auch Livestream und Untertitel", ort="in der Sitzung"),
+             m.kettenschritt("Entwurf schreiben",
+                             "Ist die Sitzung vorbei, schreibt Voice die Aufnahme mit Namen aus und entwirft für jeden "
+                             "Tagesordnungspunkt die Niederschrift, als Ergebnis-, Verlaufs- oder Wortprotokoll.",
                              "Transkript und Entwurf je Tagesordnungspunkt", ort="nach der Sitzung"),
              m.kettenschritt("Prüfen und zeichnen",
-                             "Die Schriftführung prüft Satz für Satz mit Ton und gibt frei, der Vorsitz zeichnet.",
-                             "Niederschrift als Word und PDF, Übergabepaket für Ihr RIS, auf Wunsch in Leichter "
-                             "Sprache", ort="Schriftführung und Vorsitz"),
+                             "Ihre Schriftführung liest den Entwurf und hört jeden Satz bei Bedarf im Original nach. "
+                             "Passt eine Formulierung nicht, ändert sie sie direkt. Dann gibt sie frei, und der Vorsitz "
+                             "zeichnet.",
+                             "Niederschrift als Word-Datei und PDF, für Ihr Ratsinformationssystem und auf Wunsch in "
+                             "Leichter Sprache", ort="Schriftführung und Vorsitz"),
              m.kettenschritt("Genehmigen und löschen",
-                             "Nach der Genehmigung durch das Gremium löscht Voice Ton, Transkript und Entwürfe.",
-                             "Löschnachweis; die genehmigte Niederschrift bleibt", ort="das Gremium")],
+                             "Sobald das Gremium die Niederschrift genehmigt hat, löscht Voice Aufnahme, Transkript "
+                             "und Entwürfe.",
+                             "Ein Löschnachweis; die Niederschrift bleibt", ort="das Gremium")],
             produkt="voice", bild="voice-tagesordnung",
-            spalten=["Schritt", "In mandari Voice", "Daraus entsteht"],
-            subline="Übertragung, Untertitel und Niederschrift sind in vielen Kommunen drei getrennte Aufgaben mit "
-                    "viel Handarbeit. In mandari Voice ist es ein Ablauf: Was im Saal gesprochen wird, läuft live in "
-                    "den Stream, erscheint als Untertitel und wird zur Niederschrift.",
+            spalten=["Schritt", "So läuft es ab", "Daraus entsteht"],
+            subline="Übertragung, Untertitel und Protokoll sind heute oft drei getrennte Aufgaben, jede mit eigener "
+                    "Technik und viel Nacharbeit. Mit Voice wird daraus ein Ablauf: Was im Saal gesagt wird, geht live "
+                    "in den Stream, erscheint als Untertitel und liegt nach der Sitzung als Entwurf bei Ihrer "
+                    "Schriftführung.",
             anchor="ablauf",
         ),
-        # Muster 3: die fünf Bausteine mit dem Paket, in dem sie enthalten sind
+        # Muster 3: die fünf Bausteine nach Paket
         m.register(
-            "Fünf Bausteine, ein Ablauf.",
+            "Was in welchem Paket steckt",
             [m.gruppe(
                 "In beiden Paketen",
-                m.zeile("Voice Minutes", "Aufnahme hochladen oder im Browser aufnehmen, Tagesordnung per OParl oder "
-                        "Upload. Transkript mit Sprechernamen, Entwurf je Tagesordnungspunkt als Ergebnis-, Verlaufs- "
-                        "oder Wortprotokoll, auf Wunsch in Leichter Sprache. Der Abgleich mit früheren "
-                        "Niederschriften des Gremiums findet Schreibweisen, offene Aufträge und Wiedervorlagen. Im "
-                        "Editor hören Sie jeden Satz nach; die Schriftführung gibt frei, der Vorsitz zeichnet. Export "
-                        "als Word, PDF und Untertitel, Übergabe ans RIS, Löschung nach Genehmigung mit Nachweis.",
+                m.zeile("Voice Minutes", "Sie nehmen im Browser auf oder laden eine Aufnahme hoch, die Tagesordnung "
+                        "kommt per OParl oder als Datei. Voice schreibt daraus ein Transkript mit Namen und für jeden "
+                        "Tagesordnungspunkt einen Entwurf, auf Wunsch auch in Leichter Sprache. Dabei gleicht Voice mit "
+                        "früheren Niederschriften des Gremiums ab: Namen und Begriffe stimmen, offene Aufträge und "
+                        "Wiedervorlagen fallen auf. Im Editor hören Sie jeden Satz nach. Die fertige Niederschrift "
+                        "exportieren Sie als Word-Datei, PDF oder Untertitel und geben sie an Ihr "
+                        "Ratsinformationssystem weiter.",
                         ort="die Niederschrift")),
              m.gruppe(
                 "Nur in Voice Komplett",
-                m.zeile("Voice Stream", "Livestream über SRT, RTMP oder WHIP, Player ohne Tracking. Regie mit "
-                        "Blackout für nichtöffentliche Teile, eigene Bauchbinden mit den Namen aus der Tagesordnung, "
-                        "Mediathek mit Kapiteln je Tagesordnungspunkt und Sprungmarken je Redebeitrag.",
+                m.zeile("Voice Stream", "Sie übertragen die Sitzung live, Ihre Technik sendet per SRT, RTMP oder WHIP. "
+                        "Der Player kommt ohne Tracking aus. Nichtöffentliche Teile blenden Sie in der Regie aus, und "
+                        "die Namen aus der Tagesordnung erscheinen als Bauchbinde. Danach steht die Aufzeichnung in der "
+                        "Mediathek, mit Kapiteln je Tagesordnungspunkt und Sprungmarken zu jedem Redebeitrag.",
                         ort="die Übertragung"),
-                m.zeile("Voice Live", "Untertitel in Echtzeit und Übersetzung in die 24 Amtssprachen der EU, für die "
-                        "Saalanzeige, den Live-Ticker und den Stream. Die Schriftführung korrigiert live; die genaue "
-                        "Fassung entsteht nach der Sitzung in einem zweiten Lauf.",
+                m.zeile("Voice Live", "Untertitel in Echtzeit, auf Wunsch übersetzt in die 24 Amtssprachen der EU, "
+                        "für die Saalanzeige, den Live-Ticker und den Stream. Fehler korrigiert die Schriftführung "
+                        "direkt; die genaue Fassung für die Niederschrift entsteht nach der Sitzung.",
                         ort="die Untertitel"),
-                m.zeile("Voice Connect", "Hybride Sitzungen mit Zoom, Microsoft Teams, Webex, OpenTalk, "
-                        "BigBlueButton und Jitsi. Die Namen der Online-Teilnehmenden kommen von der Plattform.",
+                m.zeile("Voice Connect", "Wer online teilnimmt, ist über Zoom, Microsoft Teams, Webex, OpenTalk, "
+                        "BigBlueButton oder Jitsi dabei. Voice übernimmt die Namen direkt von der Plattform.",
                         ort="die hybride Sitzung")),
              m.gruppe(
                 "Zu beiden Paketen dazu",
-                m.zeile("Voice Bridge", "Das Gerät im Sitzungssaal liest die Mikrofon-Ereignisse der "
-                        "Konferenzanlage (Bosch DICENTIS, Televic, Shure, Sennheiser), nimmt Einzelspuren über AES67 "
-                        "auf, sendet per SRT und ruft Kamera-Presets ab. Es baut nur ausgehende Verbindungen auf, "
-                        "einen offenen Port braucht es nicht.",
+                m.zeile("Voice Bridge", "Ein Gerät für Ihren Sitzungssaal. Es hängt an der Konferenzanlage, zum "
+                        "Beispiel von Bosch (DICENTIS), Televic, Shure oder Sennheiser, und weiß, welches Mikrofon "
+                        "gerade an ist. So stimmen die Namen im Protokoll. Die Bridge nimmt jede Spur einzeln auf "
+                        "(AES67), sendet den Stream per SRT und ruft gespeicherte Kameraeinstellungen ab. Sie baut "
+                        "nur ausgehende Verbindungen auf, Sie müssen also keinen Port öffnen.",
                         ort="das Gerät im Saal, je Saal"),
              )],
-            spalten=["Baustein", "Was er leistet"],
-            subline="Voice Minutes ist der Kern. Voice Komplett nimmt Stream, Live und Connect dazu, Voice Bridge "
-                    "bringt den Saal an.",
+            spalten=["Baustein", "Was Sie damit machen"],
+            subline="Mit Voice Minutes entsteht die Niederschrift. Voice Komplett bringt Livestream, Untertitel und "
+                    "hybride Sitzungen dazu. Voice Bridge ist das Gerät für Ihren Sitzungssaal und passt zu beiden "
+                    "Paketen.",
             anchor="bausteine",
         ),
-        # Muster 5b: Grundsätze als Zusagen
+        # Muster 5b: Grundsätze, als Antworten auf die Fragen, die Datenschutz und Gremium stellen
         m.begriffe(
             "Worauf Sie sich verlassen können",
             [
-                m.begriff("Namen ohne Stimmbiometrie",
-                          "Wer spricht, erkennt Voice am offenen Mikrofon und am Sitzplan, an der Rednerliste, an "
-                          "der Worterteilung im Text und in hybriden Sitzungen am Konto der Videokonferenz. "
-                          "Stimmprofile und Gesichtserkennung gibt es nicht."),
-                m.begriff("Datenschutz als Automatik",
+                m.begriff("Wie Voice erkennt, wer spricht",
+                          "Am offenen Mikrofon und am Sitzplan, an der Rednerliste und an der Worterteilung, in "
+                          "hybriden Sitzungen am Konto der Videokonferenz. Stimmprofile oder Gesichtserkennung gibt "
+                          "es nicht."),
+                m.begriff("Was die KI nicht zu hören bekommt",
                           "Einwohnerfragestunde und Personalsachen schneidet Voice aus dem Ton, bevor eine KI ihn "
-                          "verarbeitet. Nichtöffentliche Punkte bleiben ausgeschlossen, bis das Gremium sie mit "
-                          "dokumentierter Rechtsgrundlage freischaltet; dann laufen sie nur über geschützte "
-                          "Infrastruktur. Stream und Untertitel bleiben in diesen Teilen dunkel."),
-                m.begriff("Die KI schreibt Entwürfe, Menschen entscheiden",
-                          "Beschlusstext und Abstimmungsergebnis kommen aus der Vorlage, der Konferenzanlage oder der "
-                          "Eingabe der Schriftführung, nie aus dem Ton. Die Schriftführung gibt frei, der Vorsitz "
-                          "zeichnet."),
-                m.begriff("Löschung mit Nachweis",
-                          "Jede Sitzung hat einen eigenen Schlüssel. Nach der Genehmigung löscht Voice Ton, "
-                          "Transkript und Entwürfe, verwirft den Schlüssel und stellt einen Löschnachweis aus."),
-                m.begriff("Offene Modelle, offen benannt",
-                          "Voice arbeitet mit Open-Source-Modellen. Jeder Entwurf speichert Modell und Promptversion, "
-                          "die Niederschrift nennt die eingesetzten Modelle."),
-                m.begriff("Open Source",
-                          "mandari Voice steht unter AGPL-3.0, wie die ganze Plattform: Sie dürfen den Code prüfen, "
-                          "ändern und selbst betreiben."),
-                m.begriff("Barrierefrei von Anfang an",
-                          "Live-Untertitel unterstützen Sie bei den Untertiteln für Live-Inhalte nach WCAG 1.2.4 und "
-                          "BITV 2.0. Die Niederschrift gibt es auf Wunsch zusätzlich in Leichter Sprache."),
+                          "verarbeitet. Nichtöffentliche Punkte bleiben außen vor, bis das Gremium sie mit "
+                          "dokumentierter Rechtsgrundlage freigibt; dann laufen sie nur über besonders geschützte "
+                          "Infrastruktur. Stream und Untertitel bleiben bei diesen Teilen aus."),
+                m.begriff("Sie behalten das letzte Wort",
+                          "Beschlusstext und Abstimmungsergebnis übernimmt Voice aus der Vorlage, der Konferenzanlage "
+                          "oder von der Schriftführung, nie aus dem Ton. Die KI schlägt vor, Ihre Schriftführung gibt "
+                          "frei, der Vorsitz zeichnet."),
+                m.begriff("Löschen mit Nachweis",
+                          "Jede Sitzung bekommt einen eigenen Schlüssel. Nach der Genehmigung löscht Voice Aufnahme, "
+                          "Transkript und Entwürfe, verwirft den Schlüssel und stellt Ihnen einen Löschnachweis aus."),
+                m.begriff("Nachvollziehbare KI",
+                          "Voice arbeitet mit offenen Sprachmodellen. Zu jedem Entwurf speichert Voice, welches Modell "
+                          "und welche Fassung der Anweisung ihn geschrieben haben, und die Niederschrift nennt die "
+                          "Modelle."),
+                m.begriff("Offener Quellcode",
+                          "mandari Voice steht wie die ganze Plattform unter AGPL-3.0. Sie dürfen den Code prüfen, "
+                          "anpassen und selbst betreiben."),
+                m.begriff("Untertitel und Leichte Sprache",
+                          "Die Live-Untertitel helfen Ihnen, die Anforderungen an Live-Inhalte nach WCAG 1.2.4 und "
+                          "BITV 2.0 umzusetzen. Die Niederschrift gibt es auf Wunsch zusätzlich in Leichter Sprache."),
             ],
-            subline="Ohne Stimmbiometrie, ohne US-Cloud, mit offen benannten Open-Source-Modellen. Diese Zusagen "
-                    "gelten in jeder Sitzung.",
+            subline="Diese Regeln gelten für jede Sitzung: keine Stimmbiometrie, keine US-Cloud, und Sie sehen, "
+                    "welche KI-Modelle gearbeitet haben.",
             anchor="grundsaetze",
         ),
         # Muster 8: drei Wege des Betriebs nach denselben Kriterien
         m.vergleich(
-            "Betrieb, wie Ihre Kommune ihn braucht.",
-            [("Betrieb durch mandari", "als Dienst"), ("Mit Ihrem KI-Endpunkt", "Betrieb durch mandari, KI bei Ihnen"),
+            "Wo Voice läuft, entscheiden Sie",
+            [("Betrieb durch mandari", "als Dienst"),
+             ("Mit Ihrem KI-Endpunkt", "wir betreiben Voice, die KI läuft bei Ihnen"),
              ("Selbstbetrieb", "im eigenen Rechenzentrum")],
             [
                 ("Voice läuft", ["in Rechenzentren in Deutschland", "in Rechenzentren in Deutschland",
                                  "bei Ihnen oder Ihrem IT-Dienstleister"]),
-                ("Öffentliche Teile", ["KI-Verarbeitung in der EU", "über den KI-Endpunkt Ihrer Kommune",
-                                       "über Ihren eigenen Endpunkt"]),
-                ("Nichtöffentliche Teile", ["nur nach Freischaltung, auf BSI-C5-testierter Infrastruktur in "
-                                            "Deutschland", "nur nach Freischaltung, über Ihren geschützten Endpunkt",
-                                            "nur nach Freischaltung, auf Ihrer Infrastruktur"]),
+                ("KI für öffentliche Teile", ["in der EU", "über den KI-Endpunkt Ihrer Kommune",
+                                              "über Ihren eigenen Endpunkt"]),
+                ("KI für nichtöffentliche Teile", ["nur nach Freischaltung, auf BSI-C5-testierter Infrastruktur in "
+                                                   "Deutschland", "nur nach Freischaltung, über Ihren geschützten "
+                                                   "Endpunkt", "nur nach Freischaltung, auf Ihrer Infrastruktur"]),
                 ("Updates und Sicherung", ["mandari", "mandari", "Ihre IT, auf Wunsch mit Betreuungsvertrag"]),
             ],
-            subline="Die Software ist in allen Fällen dieselbe und steht unter AGPL-3.0. Sie entscheiden, wo Voice "
-                    "läuft und welche KI Ihre Sitzungen verarbeitet.",
+            subline="Die Software ist immer dieselbe und steht unter AGPL-3.0. Sie wählen, ob wir Voice für Sie "
+                    "betreiben, ob Ihre eigene KI die Sitzungen verarbeitet oder ob alles in Ihrem Rechenzentrum "
+                    "läuft.",
             anchor="betrieb",
-            note="<p>Gesendet wird nur an KI-Endpunkte, die für Ihre Kommune freigegeben sind, und mit Ihren Daten "
-                 "wird kein Modell trainiert. Auf Wunsch rechnet eine eigene GPU nur für Ihre Kommune.</p>",
+            note="<p>Voice schickt Daten nur an KI-Endpunkte, die für Ihre Kommune freigegeben sind, und mit Ihren "
+                 "Daten wird kein Modell trainiert. Auf Wunsch rechnet eine eigene GPU nur für Ihre Kommune.</p>",
         ),
         # Muster 9a: Preis im Satz, rechts wie gerechnet wird
         m.zahlensatz(
             "Was mandari Voice kostet",
-            f"Voice Minutes gibt es ab <b>{MINUTES_AB}</b> im Monat, Voice Komplett ab <b>{KOMPLETT_AB}</b>. Keine "
-            "Stundenkontingente, keine Nutzerlizenzen: alle Gremiensitzungen und alle Nutzer:innen sind dabei.",
-            rand="<p>Monatspreise nach Einwohnerzahl bei Jahresvertrag, inklusive 19 % MwSt. Die Einrichtung umfasst "
-                 "Ihre Word-Vorlage und die Anmeldung über Ihr Verzeichnis. Zum Kennenlernen: drei Monate Voice "
-                 f"Minutes für {PROBEPHASE_PREIS}.</p>"
+            f"Voice Minutes gibt es ab <b>{MINUTES_AB}</b> im Monat, Voice Komplett ab <b>{KOMPLETT_AB}</b>. Sie zahlen "
+            "nicht nach Stunden oder Nutzer:innen: Alle Gremiensitzungen und alle Beschäftigten sind dabei.",
+            rand="<p>Der Monatspreis richtet sich nach der Einwohnerzahl und gilt bei Jahresvertrag, inklusive 19 % "
+                 "MwSt. Zur Einrichtung gehören Ihre Word-Vorlage und die Anmeldung über Ihr Verzeichnis. Zum "
+                 f"Kennenlernen gibt es drei Monate Voice Minutes für {PROBEPHASE_PREIS}.</p>"
                  f"<p><a href=\"{rechner}\">Preis für Ihre Kommune berechnen</a></p>",
             anchor="preise",
         ),
         ("accordion_faq", {
-            "header": m.kopf("Häufige Fragen zu mandari Voice", "Steht Ihre Frage nicht dabei? Schreiben Sie uns."),
+            "header": m.kopf("Häufige Fragen zu mandari Voice", "Ihre Frage ist nicht dabei? Schreiben Sie uns."),
             "anchor_id": "faq", "background": "white",
             "rand": [
                 m.rand_fakten("Direkt fragen", ("E-Mail", "hello@mandari.de"),
@@ -324,51 +342,54 @@ def seite():
             ],
             "items": [
                 {"question": "Brauchen wir dafür mandari Session?",
-                 "answer": "<p>Nein. mandari Voice ist ein eigenes Produkt mit eigenem Zugang und läuft neben jedem "
-                           "Ratsinformationssystem, über OParl oder ganz ohne Schnittstelle. Ein mandari-Konto "
-                           "braucht niemand.</p>"
-                           "<p>Arbeitet Ihre Kommune mit mandari Session, greifen beide ineinander: "
-                           "Tagesordnungspunkt und Abstimmungsergebnis kommen live aus dem Sitzungscockpit, die "
-                           f"Niederschrift geht als Vorschlag zurück. Dann gibt es {NACHLASS_SESSION} Nachlass auf "
-                           "mandari Voice.</p>"},
+                 "answer": "<p>Nein. mandari Voice hat einen eigenen Zugang und läuft neben jedem "
+                           "Ratsinformationssystem, mit OParl oder ganz ohne Schnittstelle. Ein mandari-Konto braucht "
+                           "niemand.</p>"
+                           "<p>Nutzen Sie mandari Session, greifen beide ineinander: Tagesordnungspunkt und "
+                           "Abstimmungsergebnis kommen live aus dem Sitzungscockpit, und der Entwurf geht als Vorschlag "
+                           "zurück in den Sitzungsdienst. Dann sinken die laufenden Kosten von mandari Voice um "
+                           f"{NACHLASS_SESSION}.</p>"},
                 {"question": "Erkennt mandari Voice Stimmen?",
-                 "answer": "<p>Nein. Es gibt keine Stimmprofile und keine Gesichtserkennung. Wer spricht, ergibt sich "
-                           "aus dem offenen Mikrofon der Konferenzanlage und dem Sitzplan, aus der Rednerliste, aus der "
-                           "Worterteilung im Text und in hybriden Sitzungen aus dem Konto der Videokonferenz. Wo das "
-                           "nicht reicht, ordnet die Schriftführung zu.</p>"},
+                 "answer": "<p>Nein, Stimmprofile und Gesichtserkennung gibt es nicht. Wer spricht, ergibt sich aus "
+                           "dem offenen Mikrofon und dem Sitzplan, aus der Rednerliste und der Worterteilung, in "
+                           "hybriden Sitzungen aus dem Konto der Videokonferenz. Wo das nicht reicht, ordnet die "
+                           "Schriftführung den Beitrag selbst zu.</p>"},
                 {"question": "Wo laufen die Daten?",
-                 "answer": "<p>In Deutschland und in der EU. mandari Voice läuft in Rechenzentren in Deutschland, die "
-                           "KI verarbeitet öffentliche Teile in der EU, und mit Ihren Daten wird kein Modell "
-                           "trainiert. Nichtöffentliche Tagesordnungspunkte verarbeitet Voice nur, wenn das Gremium "
-                           "sie mit dokumentierter Rechtsgrundlage freigeschaltet hat, und dann nur auf "
-                           "BSI-C5-testierter Infrastruktur in Deutschland.</p>"
+                 "answer": "<p>In Deutschland und in der EU. Voice läuft in Rechenzentren in Deutschland, die KI "
+                           "verarbeitet öffentliche Teile in der EU, und mit Ihren Daten wird kein Modell trainiert. "
+                           "Nichtöffentliche Punkte verarbeitet Voice nur, wenn das Gremium sie mit dokumentierter "
+                           "Rechtsgrundlage freigegeben hat, und dann nur auf BSI-C5-testierter Infrastruktur in "
+                           "Deutschland.</p>"
                            "<p>Sie können auch den KI-Endpunkt Ihrer Kommune anbinden oder Voice ganz selbst "
-                           "betreiben. Gesendet wird nur an Endpunkte, die für Ihre Kommune freigegeben sind.</p>"},
+                           "betreiben. Voice schickt Daten nur an Endpunkte, die für Ihre Kommune freigegeben "
+                           "sind.</p>"},
                 {"question": "Was passiert mit der Aufnahme?",
-                 "answer": "<p>Sie liegt verschlüsselt, mit einem eigenen Schlüssel je Sitzung. Einwohnerfragestunde "
-                           "und Personalsachen schneidet Voice heraus, bevor eine KI sie verarbeitet. Nach der "
-                           "Genehmigung der Niederschrift löscht Voice Ton, Transkript und Entwürfe, verwirft den "
-                           "Schlüssel der Sitzung und stellt einen Löschnachweis aus. Er nennt auch die Frist, bis zu "
-                           "der verschlüsselte Sicherungen noch bestehen.</p>"
-                           "<p>Die genehmigte Niederschrift behalten Sie. Für Aufzeichnungen in der Mediathek legen Sie "
-                           "eine eigene Frist fest.</p>"},
+                 "answer": "<p>Sie wird verschlüsselt gespeichert, mit einem eigenen Schlüssel für jede Sitzung. "
+                           "Einwohnerfragestunde und Personalsachen schneidet Voice heraus, bevor eine KI den Ton "
+                           "verarbeitet. Hat das Gremium die Niederschrift genehmigt, löscht Voice Aufnahme, "
+                           "Transkript und Entwürfe, verwirft den Schlüssel und stellt einen Löschnachweis aus. Darin "
+                           "steht auch, bis wann verschlüsselte Sicherungen noch bestehen.</p>"
+                           "<p>Die genehmigte Niederschrift behalten Sie. Wie lange Aufzeichnungen in der Mediathek "
+                           "bleiben, legen Sie selbst fest.</p>"},
                 {"question": "Wer schreibt Beschlüsse und Abstimmungsergebnisse?",
-                 "answer": "<p>Nicht die KI. Beschlusstext und Abstimmungsergebnis kommen aus der Vorlage, aus der "
-                           "Konferenzanlage, aus mandari Session oder aus der Eingabe der Schriftführung. Die KI "
-                           "entwirft den Verlauf, und jeden Satz können Sie im Editor nachhören.</p>"},
+                 "answer": "<p>Nicht die KI. Beschlusstext und Abstimmungsergebnis kommen aus der Vorlage, der "
+                           "Konferenzanlage, aus mandari Session oder von der Schriftführung. Die KI entwirft nur den "
+                           "Verlauf, und jeden Satz können Sie im Editor nachhören.</p>"},
                 {"question": "Welche Regelungen braucht unsere Kommune?",
-                 "answer": "<p>Für Aufzeichnung und Übertragung in der Regel eine Regelung in Geschäftsordnung oder "
-                           "Hauptsatzung, je nach Umfang dazu eine Datenschutz-Folgenabschätzung. Voice erstellt "
-                           "dafür Entwürfe aus Ihren Einstellungen: Musterklauseln für Geschäftsordnung und "
-                           "Hauptsatzung, eine Vorlage für die Datenschutz-Folgenabschätzung und den Aushang nach "
-                           "Art. 13 DSGVO. Prüfen lassen Sie die Texte wie jede Änderung des Ortsrechts.</p>"},
+                 "answer": "<p>Für Aufzeichnung und Übertragung brauchen Sie in der Regel eine Regelung in der "
+                           "Geschäftsordnung oder Hauptsatzung, je nach Umfang auch eine Datenschutz-Folgenabschätzung. "
+                           "Voice hilft dabei: Aus Ihren Einstellungen entstehen Entwürfe für die Klauseln in "
+                           "Geschäftsordnung und Hauptsatzung, eine Vorlage für die Datenschutz-Folgenabschätzung und "
+                           "der Aushang nach Art. 13 DSGVO. Prüfen lassen Sie die Texte wie jede Änderung des "
+                           "Ortsrechts.</p>"},
             ],
         }),
         m.einladung(
             "Pilotkommunen gesucht.",
-            f"Testen Sie Voice Minutes drei Monate lang mit Ihren eigenen Sitzungen, für {PROBEPHASE_PREIS} inklusive "
-            "Mehrwertsteuer. Schließen Sie danach ab, rechnen wir den Betrag auf die Einrichtung an. Im Erstgespräch "
-            "klären wir Ihre Gremien, die Technik im Saal und den Zeitplan.",
+            f"Probieren Sie Voice Minutes drei Monate lang mit Ihren eigenen Sitzungen aus, für {PROBEPHASE_PREIS} "
+            "inklusive Mehrwertsteuer. Machen Sie danach weiter, rechnen wir den Betrag auf die Einrichtung an. Im "
+            "ersten Gespräch klären wir, welche Gremien dabei sind, welche Technik im Saal steht und wann es losgehen "
+            "kann.",
             "Erstgespräch vereinbaren", KONTAKT,
             link_label="Probephase anfragen", link_url=PROBEPHASE_URL,
             wege=[("E-Mail", "hello@mandari.de", ""), ("Gespräch", "per Video, am Telefon oder in Münster", ""),

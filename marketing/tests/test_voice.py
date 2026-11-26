@@ -39,7 +39,7 @@ class SeedTests(SimpleTestCase):
         self.assertEqual(typen.count("hero"), 1)
         self.assertEqual(typen[-1], "gradient_cta")
         hero = self.bloecke["hero"]
-        self.assertEqual(hero["title"], "Demokratie hörbar machen.")
+        self.assertEqual(hero["title"], "Nach der Sitzung liegt der Entwurf bereit.")
         self.assertEqual([c["label"] for c in hero["ctas"]], ["Erstgespräch vereinbaren", "Preis berechnen"])
         self.assertEqual(hero["ctas"][1]["url"], "/preise/?fuer=verwaltung&voice=minutes#rechner")
 
@@ -48,8 +48,9 @@ class SeedTests(SimpleTestCase):
         typen = [typ for typ, _ in self.seite]
         ris = self.seite[typen.index("randspalte")][1]
         self.assertLessEqual(typen.index("randspalte"), 2)
-        self.assertEqual(ris["header"]["title"], "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.")
-        for wort in ("Ganz ohne RIS", "OParl", "SAML", "OpenID Connect", "mandari-Konto", "Texterkennung",
+        self.assertEqual(ris["header"]["title"], "Mit oder ohne Ratsinformationssystem")
+        for wort in ("Ohne Schnittstelle geht es auch", "OParl", "SAML", "OpenID Connect", "mandari-Konto",
+                     "gescannte Seiten",
                      "mandari Session"):
             self.assertIn(wort, ris["body"], wort)
         erste = self.bloecke["accordion_faq"]["items"][0]
@@ -92,7 +93,7 @@ class SeedTests(SimpleTestCase):
             self.assertLessEqual(klasse["flat_mit_session"], klasse["flat_ohne_session"])
         self.assertEqual([k["session"] for k in daten["klassen"]], sorted(k["session"] for k in daten["klassen"]))
         self.assertIn("Interne Besprechungen", text(seeds_voice.zusatz_gruppe()))
-        self.assertIn("Keine Stundenkontingente, keine Nutzerlizenzen", text(self.seite))
+        self.assertIn("Sie zahlen nicht nach Stunden oder Nutzer:innen", text(self.seite))
         # Der Teaser nennt den Einstieg aus der Tabelle und führt in den Rechner
         self.assertIn(seeds_voice.KLASSEN[0][2], self.bloecke["zahlensatz"]["satz"])
         self.assertIn("/preise/?fuer=verwaltung&voice=minutes#rechner", self.bloecke["zahlensatz"]["rand"])
@@ -167,7 +168,7 @@ class SeitenTests(TestCase):
 
     def test_produktseite(self):
         html = self.seite("/voice/")
-        for wort in ("Demokratie hörbar machen.", "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.",
+        for wort in ("Nach der Sitzung liegt der Entwurf bereit.", "Mit oder ohne Ratsinformationssystem",
                      'id="ablauf"', 'id="bausteine"', 'id="grundsaetze"', 'id="betrieb"', "Probephase anfragen",
                      'href="/preise/?fuer=verwaltung&amp;voice=minutes#rechner"', "Pilotphase", "Pilotkommunen gesucht."):
             self.assertIn(wort, html)

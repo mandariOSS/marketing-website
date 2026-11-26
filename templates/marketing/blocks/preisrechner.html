@@ -37,7 +37,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <legend class="rechner-frage">Was brauchen Sie?</legend>
                         <div class="rechner-wahl">
                             <label class="rechner-option"><input type="checkbox" name="session" x-model="session"><span><span class="rechner-titel">mandari Session <span class="rechner-preis" x-text="preisText('session')"></span></span> <span class="rechner-hilfe">Ratsinformationssystem und Sitzungsdienst, Bürgerportal und OParl inklusive</span></span></label>
-                            <label class="rechner-option"><input type="checkbox" name="voice" x-model="voiceAn"><span><span class="rechner-titel">mandari Voice <span class="rechner-preis" x-text="preisText(paket)"></span></span> <span class="rechner-hilfe">Sitzungen übertragen, untertiteln und als Niederschrift abschließen</span></span></label>
+                            <label class="rechner-option"><input type="checkbox" name="voice" x-model="voiceAn"><span><span class="rechner-titel">mandari Voice <span class="rechner-preis" x-text="preisText(paket)"></span></span> <span class="rechner-hilfe">Niederschrift aus der Aufnahme, auf Wunsch mit Livestream und Untertiteln</span></span></label>
                             <div x-show="voiceAn" class="rechner-unter">
                                 <fieldset>
                                     <legend class="sr-only">Paket von mandari Voice</legend>
@@ -128,7 +128,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                 <div x-show="fuer === 'buerger'">
                     <div class="rechner-summe">
                         <p><span class="rechner-betrag">0 €</span> <span class="m-text">für immer</span></p>
-                        <p class="mt-3 text-base m-text">Das Bürgerportal ist kostenlos: ohne Anmeldung, ohne Tracking, ohne Limit.</p>
+                        <p class="mt-3 text-base m-text">Das Bürgerportal ist kostenlos. Sie brauchen kein Konto, und wir setzen kein Tracking ein.</p>
                     </div>
                     <div class="mt-6"><a class="btn-primary" :href="d.links.insight">Bürgerportal öffnen</a></div>
                 </div>
