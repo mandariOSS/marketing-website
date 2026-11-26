@@ -124,6 +124,7 @@ def get_marketing_definitions() -> dict:
     from marketing import seeds_ris  # Sachseite /ratsinformationssystem/
     from marketing import seeds_buergerinformationssystem, seeds_oparl, seeds_sitzungsmanagement  # Sachseiten (#939)
     from marketing import preisrechner, seeds_voice  # Preisrechner, Produktseite /voice/ und Preise von Voice
+    from marketing import seeds_vergleich_voice  # /vergleich/mandari-voice/ und Einzelvergleiche von Voice
     from marketing.seeds_unternehmen import get_company_page_definitions
 
     return {
@@ -1504,6 +1505,9 @@ def get_marketing_definitions() -> dict:
         # ════════════════════════════════════════════════════════════
         "vergleich": seeds_vergleich.uebersichtsseite(),
         **{slug: seeds_vergleich.anbieterseite(slug) for slug in seeds_vergleich.ANBIETER},
+        # /vergleich/mandari-voice/ + /vergleich/mandari-voice-vs-<anbieter>/ (marketing/seeds_vergleich_voice.py)
+        "mandari-voice": seeds_vergleich_voice.uebersichtsseite(),
+        **{slug: seeds_vergleich_voice.anbieterseite(slug) for slug in seeds_vergleich_voice.ANBIETER},
     }
 
 

@@ -177,7 +177,8 @@ def seite():
                 m.rand_fakten("Anbindung und Anmeldung", ("Ratsinformationssystem", "über OParl 1.0 und 1.1"),
                               ("Dateien hochladen", "PDF, Word und Scans"), ("Anmeldung", "SAML oder OpenID Connect")),
                 m.rand_links("Mehr dazu", ("So funktioniert die OParl-Schnittstelle", "/oparl-schnittstelle/"),
-                             ("mandari Session für den Sitzungsdienst", "/kommunen/")),
+                             ("mandari Session für den Sitzungsdienst", "/kommunen/"),
+                             ("mandari Voice im Vergleich", "/vergleich/mandari-voice/")),
             ],
             subline="Sie müssen nichts umstellen. mandari Voice hat einen eigenen Zugang und läuft neben dem System, "
                     "das Sie heute nutzen. mandari Session brauchen Sie dafür nicht.",
@@ -337,6 +338,7 @@ def seite():
                 m.rand_fakten("Direkt fragen", ("E-Mail", "hello@mandari.de"),
                               ("Antwort", "in der Regel innerhalb eines Werktags")),
                 m.rand_links("Zum Nachlesen", ("Preis für Ihre Kommune berechnen", rechner),
+                             ("mandari Voice im Vergleich", "/vergleich/mandari-voice/"),
                              ("OParl-Schnittstelle", "/oparl-schnittstelle/"),
                              ("mandari Session", "/kommunen/")),
             ],

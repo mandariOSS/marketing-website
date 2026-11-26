@@ -881,7 +881,9 @@ def uebersichtsseite():
             subline="Jede Funktion mit Erläuterung und Quelle, Anbieter für Anbieter.",
             anchor="anbieter",
             note="<p>Was ein <a href=\"/ratsinformationssystem/\">Ratsinformationssystem</a> ausmacht und wie es sich "
-                 "von Sitzungsdienst und Bürgerinformationssystem abgrenzt, erklären wir auf einer eigenen Seite.</p>",
+                 "von Sitzungsdienst und Bürgerinformationssystem abgrenzt, erklären wir auf einer eigenen Seite. "
+                 "Übertragung, Live-Untertitel und KI-Niederschrift vergleichen wir im "
+                 "<a href=\"/vergleich/mandari-voice/\">Vergleich für mandari Voice</a>.</p>",
         ),
         m.randspalte(
             "Wie wir vergleichen",

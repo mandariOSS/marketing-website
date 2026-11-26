@@ -227,6 +227,51 @@ MARKETING_PAGE_META = [
             "von Sitzungsdienst bis KI, und was mandari anders macht. Stand Oktober 2026."
         ),
     },
+    # Voice-Vergleich (marketing/seeds_vergleich_voice.py), Sven 26.11.2026
+    {
+        "title": "mandari Voice im Vergleich",
+        "slug": "mandari-voice",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "KI-Protokoll und Livestream für Gremien im Vergleich",
+        "search_description": (
+            "mandari Voice im sachlichen Vergleich mit SpeechMind, VIDEO.TAXI und Tucan.ai: 24 Funktionen von "
+            "Livestream bis Niederschrift, jede Angabe mit Quelle. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. SpeechMind",
+        "slug": "mandari-voice-vs-speechmind",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "SpeechMind-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und SpeechMind im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. VIDEO.TAXI",
+        "slug": "mandari-voice-vs-video-taxi",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "VIDEO.TAXI-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und VIDEO.TAXI im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. Tucan.ai",
+        "slug": "mandari-voice-vs-tucan-ai",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "Tucan.ai-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und Tucan.ai im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
 
     # ── Vertrauen ─────────────────────────────────────────────────────
     # /sicherheit/ wurde in /trust/ integriert (komplette Doppelung)

@@ -44,6 +44,7 @@ ABSCHNITTE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "/vergleich/mandari-vs-somacos/",
             "/vergleich/mandari-vs-sternberg/",
             "/vergleich/mandari-vs-regisafe/",
+            "/vergleich/mandari-voice/",
             "/migration/",
             "/vergabe/",
         ),
