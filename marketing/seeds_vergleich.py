@@ -927,22 +927,22 @@ def uebersichtsseite():
 def roadmap_luecken():
     """Abschnitt für /roadmap/: die Funktionen aus dem Vergleich, die noch in Prüfung sind (Register).
 
-    Die zugesagten und geplanten Lücken stehen auf der Roadmap bereits in der Quartalsachse (BITV, Single
+    Die zugesagten und geplanten Lücken stehen auf der Roadmap bereits unter „Was als Nächstes kommt“ (BITV, Single
     Sign-on, KI-Entwurf, hybride Sitzungen, Vollständige Ratsarbeit, App, Livestream, Penetrationstest); hier
     nur der Verweis auf die Übersicht im Vergleich, damit nichts doppelt steht.
     """
     from marketing import seeds_muster as m
 
     return [m.register(
-        "Aus dem Marktvergleich: in Prüfung",
+        "In Prüfung, noch ohne Termin",
         [m.gruppe("", *_luecken_zeilen("pruefung")[:8])],
         spalten=["Vorhaben", "Worum es geht", "Wo es das gibt", "Stand"],
         kopfart="ueber",
-        subline=f"Funktionen, die etablierte Ratsinformationssysteme nennen und die wir für mandari prüfen "
-                f"(Stand {STAND}). Wir nennen einen Zeitraum, sobald er belastbar ist.",
+        subline=f"Diese Funktionen bieten etablierte Ratsinformationssysteme an, und wir prüfen sie für mandari "
+                f"(Stand {STAND}). Einen Zeitraum nennen wir, sobald er belastbar ist.",
         anchor="marktvergleich",
         note=(
-            "<p>Die zugesagten und geplanten Funktionen aus dem Vergleich stehen oben in der Zeitachse; alle "
+            "<p>Die zugesagten und geplanten Funktionen aus dem Vergleich stehen oben unter „Was als Nächstes kommt“. Alle "
             "Funktionen im Überblick zeigt der <a href=\"/vergleich/#uebersicht\">RIS-Vergleich</a>. Die Kürzel in eckigen "
             "Klammern verweisen auf die <a href=\"/vergleich/#quellen\">Quellen im RIS-Vergleich</a>.</p>"
         ),

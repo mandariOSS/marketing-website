@@ -220,7 +220,7 @@ class SeitenTests(TestCase):
         self.assertIn('href="/voice/"', self.seite("/kommunen/").split('role="main"', 1)[1])
         roadmap = self.seite("/roadmap/")
         self.assertIn("Pilotbetrieb mandari Voice", roadmap)
-        self.assertRegex(roadmap, r'<li class="produkt-voice">\s*<p class="text-sm"><span class="font-semibold kenn">Voice')
+        self.assertIn('<a class="reg-titel" href="/voice/">Pilotbetrieb mandari Voice</a>', roadmap)
         start = self.seite("/")
         fuss = start[start.rfind("<footer"):]
         self.assertIn('<a href="/voice/">mandari Voice</a>', fuss)

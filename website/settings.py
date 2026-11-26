@@ -72,6 +72,11 @@ CSP_REPORT_URI = os.environ.get("CSP_REPORT_URI", "/csp-report/").strip()
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
 INDEXNOW_ENDPOINT = os.environ.get("INDEXNOW_ENDPOINT", "").strip() or "https://api.indexnow.org/indexnow"
 
+# Zustellweg der Kontaktformulare, wenn CONTACT_SMTP_* fehlt (marketing/contact.py). Die geschützte Vorschau
+# vorschau.mandari.de setzt django.core.mail.backends.dummy.EmailBackend: Formulare und Terminauswahl sind
+# sichtbar wie auf mandari.de, Anfragen werden verworfen. Ohne Wert gilt der Django-Standard (SMTP).
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "").strip() or "django.core.mail.backends.smtp.EmailBackend"
+
 from urllib.parse import urlparse
 
 _site_domain = urlparse(SITE_URL).netloc
