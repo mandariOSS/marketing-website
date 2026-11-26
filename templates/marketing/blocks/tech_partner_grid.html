@@ -3,7 +3,7 @@
 <section class="{% abschnitt band band_anfang band_ende %}">
     <div class="wrap">
         {% if self.header %}{% include_block self.header %}{% endif %}
-        <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-10 gap-y-8 max-w-5xl">
+        <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-10 gap-y-8">
             {% for p in self.partners %}
             <li>
                 {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 dark:text-white underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4 hover:decoration-current">{{ p.name }}<span class="sr-only"> (öffnet in neuem Tab)</span></a>{% else %}<span class="font-semibold text-gray-900 dark:text-white">{{ p.name }}</span>{% endif %}

@@ -6,7 +6,7 @@
 <section class="band-{{ band|default:'grau' }} abschnitt">
     <div class="wrap">
         {% block_template "marketing/blocks/section_header.html" kopf %}
-        <dl class="max-w-5xl divide-y divide-gray-200 dark:divide-gray-700 border-y border-gray-200 dark:border-gray-700">
+        <dl class="divide-y divide-gray-200 dark:divide-gray-700 border-y border-gray-200 dark:border-gray-700">
             {% for label, wert in entity.rows %}
             <div class="py-4 grid sm:grid-cols-3 gap-x-8 gap-y-1"><dt class="t-body font-semibold text-gray-900 dark:text-white">{{ label }}</dt><dd class="sm:col-span-2 t-body text-gray-600 dark:text-gray-300">{{ wert }}</dd></div>
             {% endfor %}

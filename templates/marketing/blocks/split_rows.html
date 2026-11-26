@@ -19,7 +19,7 @@
             {% endfor %}
         </div>
         {% elif self.layout == "zeitleiste" %}
-        <ol class="max-w-5xl border-t border-gray-200 dark:border-gray-700">
+        <ol class="border-t border-gray-200 dark:border-gray-700">
             {% for row in self.rows %}
             <li{% if row.anchor_id %} id="{{ row.anchor_id }}"{% endif %} class="grid gap-y-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-8 py-7 border-b border-gray-200 dark:border-gray-700 scroll-mt-24">
                 <p class="t-body font-semibold text-gray-900 dark:text-white tabular-nums">{{ row.title }}</p>
