@@ -125,7 +125,7 @@ jobs:
               "/unternehmen/": ["Unser Wertekompass", "Angaben zum Unternehmen", "Lernen wir uns kennen."],
               "/presse/": ["Kurzprofil", "Fakten und Kennzahlen", "383.983", "Logo-Paket herunterladen"],
               "/partner/": ["Vier Wege, mit uns zu arbeiten", "So entsteht eine Partnerschaft"],
-              "/open-source/": ["Öffentliches Geld. Öffentlicher Code.", "Auf wessen Schultern wir stehen"],
+              "/open-source/": ["Öffentliches Geld. Öffentlicher Code.", "Auf wessen Schultern wir stehen", "Warum wir die AGPL-3.0 gewählt haben", "Warum nicht die EUPL?", "Häufige Fragen zur AGPL-3.0", '"@type":"FAQPage"', '"@type":"SoftwareSourceCode"'],
               "/vergleich/": ["mandari vs. Sternberg SD.NET", "mandari vs. regisafe", "Alle Funktionen auf einen Blick", "Was mandari auszeichnet", 'id="staerken"', "[SO1]", "[RS5]", "[MR2]", "[OS2]"],
               "/vergleich/mandari-vs-sternberg/": ["Stand Oktober 2026", "AGPL-3.0", "keine öffentliche Angabe", "Funktion / Kriterium", "Noch nicht verfügbar", "[ST1]"],
               "/vergleich/mandari-vs-allris/": ["ALLRIS", "Funktion / Kriterium", "Noch nicht verfügbar", "[AL2]"],

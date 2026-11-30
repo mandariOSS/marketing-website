@@ -461,6 +461,21 @@ def get_company_page_definitions() -> dict:
                 "Insight vollständig unter AGPL-3.0: Was wir betreiben, können Sie lesen, prüfen und selbst betreiben.",
                 cta_label="Quellcode ansehen", cta_url="https://github.com/mandariOSS/mandari",
             ),
+            # Muster 6b: warum wir offen entwickeln – die Überzeugung, die Vorteile für Auftraggeber folgen darunter
+            m.leitsatz(
+                "Wir entwickeln mandari offen, weil die Werkzeuge der Demokratie allen gehören sollen.",
+                "<p>Im Rat entscheiden gewählte Menschen über Schulen, Straßen und den Haushalt. Die Software ist an "
+                "jeder dieser Entscheidungen beteiligt: Sie legt fest, wer welche Unterlage sehen darf, wie eine "
+                "Abstimmung festgehalten wird und was davon öffentlich wird. Solche Regeln gehören offen auf den "
+                "Tisch, so wie die Geschäftsordnung.</p>"
+                "<p>Code, den jeder lesen kann, schreibt man sorgfältiger. Und Fehler findet dann auch, wer nicht bei "
+                "uns arbeitet.</p>"
+                "<p>Für uns als Unternehmen ist offener Code eine Verpflichtung. Kommunen sollen bei mandari bleiben, "
+                "weil die Arbeit gut ist, und nicht, weil ein Wechsel zu teuer wäre. Offener Code ist die "
+                "verlässlichste Zusage, die wir dafür geben können.</p>",
+                links=[("Wertekompass lesen", "/unternehmen/#werte")],
+                anchor="warum",
+            ),
             # Muster 5b: vier Freiheiten als Begriffe
             m.begriffe(
                 "Was offener Code für Ihre Verwaltung bedeutet",
@@ -480,6 +495,92 @@ def get_company_page_definitions() -> dict:
                 ],
                 anchor="freiheiten", subline="Vier Freiheiten, die Ihnen keine geschlossene Software geben kann.",
             ),
+            # Muster 8: die Lizenzwahl als Vergleich der vier Lizenzarten, die für mandari in Frage kamen
+            m.vergleich(
+                "Warum wir die AGPL-3.0 gewählt haben",
+                [("MIT, Apache-2.0", "freizügige Lizenzen"), ("GPL-3.0", "offen bei Weitergabe"),
+                 ("EUPL-1.2", "Lizenz der Europäischen Kommission"), ("AGPL-3.0", "unsere Wahl")],
+                [
+                    ("Eine geänderte Fassung wird weitergegeben",
+                     ["Darf geschlossen bleiben.", "Bleibt offen, der Quellcode geht mit.",
+                      "Bleibt offen, der Quellcode geht mit.", "Bleibt offen, der Quellcode geht mit."]),
+                    ("Eine geänderte Fassung läuft als Onlinedienst",
+                     ["Darf geschlossen bleiben.",
+                      "Darf geschlossen bleiben, denn ein Onlinedienst gilt nicht als Weitergabe.",
+                      "Bleibt offen. Auch wer die Software über das Netz bereitstellt, legt den Quellcode offen.",
+                      "Bleibt offen. Wer sie über das Netz anbietet, bietet allen Nutzer:innen den Quellcode an."]),
+                    ("Der Code wird mit Code unter anderer Lizenz verbunden",
+                     ["Darf Teil eines geschlossenen Produkts werden.", "Das Ganze steht unter der GPL-3.0.",
+                      "Das Ganze darf unter einer verträglichen Lizenz erscheinen, etwa der GPL-3.0. Damit kann die "
+                      "Pflicht für Onlinedienste entfallen.",
+                      "Auch mit GPL-3.0 verbunden gilt die Pflicht für Onlinedienste für das Ganze weiter."]),
+                ],
+                subline="Die AGPL hält mandari offen, auch als Onlinedienst. Wer mandari verändert und als Dienst "
+                        "anbietet, muss allen, die damit arbeiten, den Quellcode anbieten, und die dürfen ihn "
+                        "weitergeben. So kann kein Anbieter mandari verbessern und als geschlossenen Dienst verkaufen.",
+                anchor="agpl",
+                note="<p>Alle vier sind freie Lizenzen. Die AGPL-3.0 ist seit 2007 erprobt und von der Open Source "
+                     "Initiative anerkannt. Unter ihr stehen auch Nextcloud und die Beteiligungsplattformen Decidim und "
+                     "CONSUL Democracy.</p>",
+            ),
+            ("accordion_faq", {
+                "header": m.kopf("Häufige Fragen zur AGPL-3.0",
+                                 "Kurz beantwortet für IT, Rechtsamt und Vergabestelle."),
+                "anchor_id": "fragen", "background": "white",
+                "rand": [
+                    m.rand_fakten("Lizenzen bei mandari", ("Quellcode", "AGPL-3.0-or-later"),
+                                  ("Dokumentation", "CC BY 4.0"), ("Name und Logo", "Marke, nicht Teil der Lizenz")),
+                    m.rand_links("Zum Nachlesen",
+                                 ("Lizenztext", "https://github.com/mandariOSS/mandari/blob/main/LICENSE"),
+                                 ("Lizenzangaben je Datei", "https://github.com/mandariOSS/mandari/blob/main/REUSE.toml"),
+                                 ("Beschaffung und Vergabe", "/vergabe/")),
+                ],
+                "items": [
+                    {"question": "Muss unsere Verwaltung eigenen Code veröffentlichen?",
+                     "answer": "<p>Nein. Die AGPL verlangt keine Veröffentlichung für alle, sondern den Quellcode für "
+                               "die, die Ihre Fassung erhalten oder nutzen. Wer mandari unverändert einsetzt, bei uns "
+                               "oder im eigenen Rechenzentrum, und keine Kopien weitergibt, hat keine Pflichten.</p>"
+                               "<p>Zwei Fälle lösen Pflichten aus. Ändern Sie den Code und bieten die geänderte Fassung "
+                               "über ein Netz an, bieten Sie den Menschen, die damit arbeiten, den Quellcode Ihrer "
+                               "Fassung an. Geben Sie eine Kopie an eine andere Stelle weiter, etwa an eine "
+                               "Nachbarkommune, gehört der Quellcode samt Lizenz dazu, auch bei einer unveränderten "
+                               "Kopie. Einstellungen, Inhalte und Daten fallen nicht darunter.</p>"
+                               "<p>Am einfachsten reichen Sie Änderungen beim Hauptprojekt ein. Nehmen wir sie auf, "
+                               "pflegen wir sie in jeder neuen Version mit.</p>"},
+                    {"question": "Dürfen wir mandari mit unseren Fachverfahren verbinden?",
+                     "answer": "<p>Ja. Programme, die über Schnittstellen wie "
+                               "<a href=\"/oparl-schnittstelle/\">OParl</a> Daten mit mandari austauschen, bleiben "
+                               "eigenständige Programme mit ihrer eigenen Lizenz. Die AGPL gilt für mandari, nicht für "
+                               "Ihr Dokumentenmanagement oder Ihre Finanzsoftware.</p>"},
+                    {"question": "Darf ein IT-Dienstleister mandari für uns betreiben?",
+                     "answer": "<p>Ja. Ihr kommunales Rechenzentrum oder ein anderes Unternehmen darf mandari "
+                               "betreiben, anpassen und dafür Geld verlangen. Die Lizenz verlangt, dass Änderungen am "
+                               "Code für alle offen bleiben, die damit arbeiten. Name und Logo von mandari sind nicht Teil der Lizenz: Eine "
+                               "geänderte Fassung trägt einen eigenen Namen und ein eigenes Logo.</p>"},
+                    {"question": "Kostet die Lizenz etwas?",
+                     "answer": "<p>Nein. Lizenzgebühren gibt es nicht, weder im Betrieb durch mandari noch im "
+                               "Selbstbetrieb. Bezahlt wird Leistung: Betrieb, Betreuung, Einführung und Schulung. "
+                               "<a href=\"/preise/\">Preise ansehen</a></p>"},
+                    {"question": "Warum nicht die EUPL?",
+                     "answer": "<p>Die EUPL hat echte Vorzüge: Sie stammt von der Europäischen Kommission, erfasst "
+                               "ebenfalls Onlinedienste und ist auch in deutscher Sprache verbindlich. Verbindet aber "
+                               "jemand EUPL-Code mit Code unter einer ihrer verträglichen Lizenzen, darf er das Ganze "
+                               "unter dieser Lizenz weitergeben, etwa unter der GPL-3.0, die Onlinedienste nicht "
+                               "erfasst. Die AGPL lässt diesen Weg nicht zu. Für eine Plattform, die fast immer als "
+                               "Onlinedienst läuft, gab das den Ausschlag.</p>"},
+                    {"question": "Kann sich die Lizenz später ändern?",
+                     "answer": "<p>Für veröffentlichte Versionen nicht. Die Rechte aus der AGPL gelten unwiderruflich "
+                               "für die gesamte Schutzdauer des Urheberrechts, solange die Bedingungen der Lizenz "
+                               "eingehalten werden. Jede Version, die unter der AGPL erschienen ist, dürfen Sie also "
+                               "dauerhaft nutzen, ändern und weitergeben. Die Plattform aus mandari Session, Work und "
+                               "Insight entwickeln wir unter der AGPL weiter.</p>"},
+                    {"question": "Welche Fassung der Lizenz gilt genau?",
+                     "answer": "<p>Der Code steht unter AGPL-3.0-or-later, also unter Version 3 oder nach Ihrer Wahl "
+                               "einer späteren Fassung der Free Software Foundation. Jede Datei trägt ihre Lizenz- und "
+                               "Urheberangabe maschinenlesbar nach der REUSE-Spezifikation, eine automatische Prüfung "
+                               "hält das bei jeder Änderung ein. Die Dokumentation steht unter CC BY 4.0.</p>"},
+                ],
+            }),
             # Muster 3: was Sie nachprüfen können, und wo
             m.register(
                 "Wir entwickeln vor aller Augen",
