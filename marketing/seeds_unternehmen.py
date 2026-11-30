@@ -701,7 +701,7 @@ def get_company_page_definitions() -> dict:
                         ("psycopg", "https://www.psycopg.org/", "Anbindung an PostgreSQL", "LGPL-3.0"),
                         ("Elasticsearch", "https://www.elastic.co/elasticsearch", "Volltextsuche",
                          "AGPL-3.0, SSPL oder ELv2"),
-                        ("Redis", "https://redis.io/", "Zwischenspeicher und Sitzungen", "RSALv2 oder SSPL"),
+                        ("Valkey", "https://valkey.io/", "Zwischenspeicher, Echtzeit und Drossel", "BSD-3-Clause"),
                     ),
                     m.schicht(
                         "Betrieb", "Was mandari ausliefert, verschlüsselt und überwacht.",
