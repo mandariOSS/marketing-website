@@ -9,7 +9,7 @@
             {% if self.header.subline %}<p class="lg:col-span-6 lg:col-start-7 lg:pt-2 t-lead m-text">{{ self.header.subline }}</p>{% endif %}
         </div>
         {% endif %}
-        <dl class="stm-faelle stm-klein m-text" aria-hidden="true">
+        <dl class="stm-faelle stm-klein m-text">
             {% for s in self.spalten %}<div><dt class="m-tinte">{{ s.name }}</dt>{% if s.satz %}<dd>{{ s.satz }}</dd>{% endif %}</div>{% endfor %}
         </dl>
         <table class="stm">
