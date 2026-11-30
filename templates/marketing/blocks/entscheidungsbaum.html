@@ -1,0 +1,35 @@
+{% load wagtailcore_tags baender %}
+{# M12 Entscheidungsbaum: links der Ausgangsfall, nach rechts die Äste bis zum Ergebnis; alle Ergebnisse stehen in einer Spalte (ein Ast ohne Unteräste führt mit einer Linie hinüber). Ergebnisse, die etwas verlangen, stehen auf einer Fläche, die übrigen im Rahmen. Am Handy von oben nach unten, eingerückt. #}
+<section class="{% abschnitt band band_anfang band_ende %}">
+    <div class="wrap"{% if self.anchor_id %} id="{{ self.anchor_id }}"{% endif %}>
+        {% if self.header.title %}
+        <div class="grid gap-y-4 lg:grid-cols-12 lg:gap-x-10 mb-10 lg:mb-12">
+            <h2 class="lg:col-span-5 t-h2 m-tinte">{{ self.header.title }}</h2>
+            {% if self.header.subline %}<p class="lg:col-span-6 lg:col-start-7 lg:pt-2 t-lead m-text">{{ self.header.subline }}</p>{% endif %}
+        </div>
+        {% endif %}
+        <div class="baum">
+            <p class="baum-start">{{ self.start }}</p>
+            <ul class="baum-aeste">
+                {% for a in self.aeste %}
+                <li>
+                    <p class="baum-knoten baum-ast">{{ a.bedingung }}</p>
+                    {% if a.unteraeste %}
+                    <ul class="baum-aeste">
+                        {% for u in a.unteraeste %}
+                        <li>
+                            <p class="baum-knoten baum-unterast">{{ u.bedingung }}</p>
+                            <ul class="baum-aeste"><li><p class="baum-ergebnis{% if u.pflicht %} baum-pflicht{% endif %}">{{ u.ergebnis }}</p></li></ul>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <ul class="baum-aeste baum-weit"><li><p class="baum-ergebnis{% if a.pflicht %} baum-pflicht{% endif %}">{{ a.ergebnis }}</p></li></ul>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% if self.note %}<div class="mt-10 max-w-[45rem] text-base m-text richtext">{{ self.note|richtext }}</div>{% endif %}
+    </div>
+</section>

@@ -180,6 +180,43 @@ def vergleich(title, optionen, kriterien, *, subline="", anchor="", note=""):
     })
 
 
+def stufenmatrix(title, spalten, zeilen, *, subline="", anchor="", legende=("", "", ""), note=""):
+    """M8b: ``zeilen`` als (name, satz, [(stufe, text), …]) oder mit viertem Wert True für die hervorgehobene Zeile."""
+    def zeile(name, satz, zellen, hervorheben=False):
+        return {"name": name, "satz": satz, "hervorheben": hervorheben,
+                "zellen": [{"stufe": s, "text": t} for s, t in zellen]}
+
+    voll, halb, leer = legende
+    return ("stufenmatrix", {
+        "header": kopf(title, subline), "anchor_id": anchor, "note": _p(note),
+        "spalten": [{"name": n, "satz": s} for n, s in spalten],
+        "zeilen": [zeile(*z) for z in zeilen],
+        "legende_voll": voll, "legende_halb": halb, "legende_leer": leer,
+    })
+
+
+def ast(bedingung, ergebnis="", *, pflicht=False, unteraeste=None):
+    """M12: ein Ast mit Ergebnis oder mit Unterästen als (bedingung, ergebnis, pflicht)."""
+    return {"bedingung": bedingung, "ergebnis": ergebnis, "pflicht": pflicht,
+            "unteraeste": [{"bedingung": b, "ergebnis": e, "pflicht": p} for b, e, p in (unteraeste or [])]}
+
+
+def entscheidungsbaum(title, start, aeste, *, subline="", anchor="", note=""):
+    return ("entscheidungsbaum", {"header": kopf(title, subline), "start": start, "aeste": list(aeste),
+                                  "note": _p(note), "anchor_id": anchor})
+
+
+def schicht(titel, satz, *eintraege):
+    """M13: eine Schicht; Einträge als (name, url, zweck, lizenz)."""
+    return {"titel": titel, "satz": satz,
+            "eintraege": [{"name": n, "url": u, "zweck": z, "lizenz": li} for n, u, z, li in eintraege]}
+
+
+def schichten(title, schichten_, *, subline="", anchor="", note=""):
+    return ("schichten", {"header": kopf(title, subline), "schichten": list(schichten_), "note": _p(note),
+                          "anchor_id": anchor})
+
+
 def zahlensatz(titel, satz, *, rand="", anchor=""):
     return ("zahlensatz", {"titel": titel, "satz": _p(satz), "rand": rand, "anchor_id": anchor})
 

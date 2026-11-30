@@ -1289,6 +1289,56 @@ class VergleichBlock(StructBlock):
         label = "Vergleichstabelle (M8)"
 
 
+STUFEN = [("voll", "voll (●)"), ("halb", "halb (◐)"), ("leer", "leer (○)")]
+
+
+class StufenSpalteBlock(StructBlock):
+    name = CharBlock()
+    satz = CharBlock(required=False)
+
+    class Meta:
+        icon = "list-ul"
+        label = "Spalte"
+
+
+class StufenZelleBlock(StructBlock):
+    stufe = ChoiceBlock(choices=STUFEN)
+    text = CharBlock(help_text="zwei bis fünf Wörter")
+
+    class Meta:
+        icon = "radio-full"
+        label = "Zelle"
+
+
+class StufenZeileBlock(StructBlock):
+    name = CharBlock()
+    satz = CharBlock(required=False)
+    hervorheben = BooleanBlock(required=False, help_text="die Zeile auf einer Fläche, etwa unsere Wahl")
+    zellen = ListBlock(StufenZelleBlock(), min_num=2, max_num=4)
+
+    class Meta:
+        icon = "list-ul"
+        label = "Zeile"
+
+
+class StufenmatrixBlock(StructBlock):
+    """M8b: Optionen als Zeilen, Fälle als Spalten; jede Zelle eine Stufe als Symbol und wenige Wörter."""
+
+    header = SectionHeaderBlock(required=False)
+    spalten = ListBlock(StufenSpalteBlock(), min_num=2, max_num=4)
+    zeilen = ListBlock(StufenZeileBlock(), min_num=2)
+    legende_voll = CharBlock(required=False)
+    legende_halb = CharBlock(required=False)
+    legende_leer = CharBlock(required=False)
+    note = RichTextBlock(required=False, features=LINK_FEATURES)
+    anchor_id = CharBlock(required=False)
+
+    class Meta:
+        template = "marketing/blocks/stufenmatrix.html"
+        icon = "table"
+        label = "Stufenmatrix (M8b)"
+
+
 # ── M9 Kennzahl im Kontext ────────────────────────────────────────────────
 
 
@@ -1424,6 +1474,83 @@ class KetteBlock(StructBlock):
         label = "Kette: Bildschirm und Schritte mit Ergebnis (M11c)"
 
 
+# ── M12 Entscheidungsbaum ─────────────────────────────────────────────────
+
+
+class BaumUnterastBlock(StructBlock):
+    bedingung = CharBlock()
+    ergebnis = CharBlock()
+    pflicht = BooleanBlock(required=False, help_text="Ergebnis verlangt etwas (Fläche statt Rahmen)")
+
+    class Meta:
+        icon = "arrow-right"
+        label = "Unterast"
+
+
+class BaumAstBlock(StructBlock):
+    bedingung = CharBlock()
+    ergebnis = CharBlock(required=False, help_text="nur ohne Unteräste")
+    pflicht = BooleanBlock(required=False)
+    unteraeste = ListBlock(BaumUnterastBlock(), required=False, default=[], max_num=3)
+
+    class Meta:
+        icon = "arrow-right"
+        label = "Ast"
+
+
+class EntscheidungsbaumBlock(StructBlock):
+    """M12: ein Ausgangsfall, zwei bis drei Äste, je Ast ein Ergebnis oder Unteräste mit Ergebnis."""
+
+    header = SectionHeaderBlock(required=False)
+    start = CharBlock()
+    aeste = ListBlock(BaumAstBlock(), min_num=2, max_num=3)
+    note = RichTextBlock(required=False, features=LINK_FEATURES)
+    anchor_id = CharBlock(required=False)
+
+    class Meta:
+        template = "marketing/blocks/entscheidungsbaum.html"
+        icon = "redirect"
+        label = "Entscheidungsbaum (M12)"
+
+
+# ── M13 Schichtenbild ─────────────────────────────────────────────────────
+
+
+class SchichtEintragBlock(StructBlock):
+    name = CharBlock()
+    url = CharBlock(validators=[sichere_adresse], required=False)
+    zweck = CharBlock(required=False)
+    lizenz = CharBlock(required=False)
+
+    class Meta:
+        icon = "link"
+        label = "Eintrag"
+
+
+class SchichtBlock(StructBlock):
+    titel = CharBlock()
+    satz = CharBlock(required=False)
+    eintraege = ListBlock(SchichtEintragBlock(), min_num=1)
+
+    class Meta:
+        icon = "list-ul"
+        label = "Schicht"
+
+
+class SchichtenBlock(StructBlock):
+    """M13: übereinanderliegende Schichten, oben das Sichtbare, unten das Fundament; je Schicht die Teile."""
+
+    header = SectionHeaderBlock(required=False)
+    schichten = ListBlock(SchichtBlock(), min_num=2, max_num=7)
+    note = RichTextBlock(required=False, features=LINK_FEATURES)
+    anchor_id = CharBlock(required=False)
+
+    class Meta:
+        template = "marketing/blocks/schichten.html"
+        icon = "group"
+        label = "Schichtenbild (M13)"
+
+
 # ─────────────────────── Composite block container ──────────────────────
 
 
@@ -1468,6 +1595,9 @@ class MarketingStreamBlock(StreamBlock):
     leitsatz = LeitsatzBlock()
     produktbilder = ProduktbilderBlock()
     vergleich = VergleichBlock()
+    stufenmatrix = StufenmatrixBlock()
+    entscheidungsbaum = EntscheidungsbaumBlock()
+    schichten = SchichtenBlock()
     zahlensatz = ZahlensatzBlock()
     nullen = NullenBlock()
     downloads = DownloadsBlock()
