@@ -143,7 +143,8 @@ MARKETING_PAGE_META = [
         "slug": "preise",
         "seo_title": "Preise",
         "search_description": (
-            "Was mandari kostet: Das Bürgerportal ist kostenlos, mandari Work gibt es ab 39,90 € im Monat, "
+            "Was mandari kostet: Das Bürgerportal ist kostenlos, mandari Work gibt es ab 49,90 € im Monat nach Größe "
+            "der Fraktion (bis Ende 2026 39,90 €), "
             "mandari Session kalkulieren wir je Kommune."
         ),
     },

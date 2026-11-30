@@ -631,9 +631,9 @@ def get_marketing_definitions() -> dict:
             ),
             m.einladung(
                 "Starten Sie mit Ihrer Fraktion.",
-                f"Ab Version 1.0 {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
-                + (f", bis dahin {seeds_voice.euro(preisrechner.WORK_BETA[0])} für jede Fraktion"
-                   if preisrechner.WORK_BETA else "")
+                f"Ab dem 1. Januar 2027 {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
+                + (f", bis dahin {seeds_voice.euro(preisrechner.WORK_BISHER[0])} für jede Fraktion"
+                   if preisrechner.work_bisher() else "")
                 + ". Alle Mitglieder, Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
                 WORK_AUFRUF, WORK_AUFRUF_URL,
                 link_label="Preise und Zusatzleistungen ansehen", link_url="/preise/",

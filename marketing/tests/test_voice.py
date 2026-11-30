@@ -227,17 +227,24 @@ class SeitenTests(TestCase):
 
 
 class WorkStufenTests(SimpleTestCase):
-    """mandari Work nach Größe der Fraktion ab Version 1.0 (Sven 30.10.2026), bis dahin der Beta-Preis."""
+    """mandari Work nach Größe der Fraktion ab dem 01.01.2027 (Sven 30.11.2026), bis dahin der bisherige Preis."""
 
-    def test_stufen_und_beta_preis(self):
+    def test_stufen_und_bisheriger_preis(self):
         work = preisrechner.daten()["work"]
         self.assertEqual([s["kuerzel"] for s in work["stufen"]], ["klein", "mittel", "gross"])
         self.assertEqual([s["monat"] for s in work["stufen"]], [49.90, 89.90, 129.90])
         # Jahrespreis: zehn Monatspreise (zwei Monate gespart)
         for stufe in work["stufen"]:
             self.assertEqual(stufe["jahr"], round(stufe["monat"] * 10))
-        self.assertEqual(work["beta"], {"monat": 39.90, "jahr": 399})
+        bisher = {"monat": 39.90, "jahr": 399} if preisrechner.work_bisher() else None
+        self.assertEqual(work["bisher"], bisher)
         self.assertEqual(preisrechner.work_ab(), "ab 49,90 € im Monat")
+
+    def test_stichtag_01_01_2027(self):
+        from datetime import date
+
+        self.assertEqual(preisrechner.work_bisher(date(2026, 12, 31)), (39.90, 399))
+        self.assertIsNone(preisrechner.work_bisher(date(2027, 1, 1)))
 
     def test_preisseite_und_fraktionen_nennen_die_stufen(self):
         definitionen = get_marketing_definitions()
@@ -247,4 +254,4 @@ class WorkStufenTests(SimpleTestCase):
         for alt in ("39,90 € im Monat", "Preis je Fraktion", "Der Preis bleibt gleich"):
             self.assertNotIn(alt, preise, alt)
         self.assertNotIn("pauschal für die ganze Fraktion", fraktionen)
-        self.assertIn("nach Größe der Fraktion, bis dahin 39,90 € für jede Fraktion", fraktionen)
+        self.assertIn("Ab dem 1. Januar 2027", fraktionen)

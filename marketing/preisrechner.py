@@ -11,32 +11,44 @@ einmalig und im ersten Jahr zusammen. Die Zahlen kommen aus einer Quelle: mandar
 Session und Fraktions-Flat: Vorschlag vom 25.11.2026 nach dem Wettbewerbsranking (intern
 geschaeft/preisuebersicht/WETTBEWERB_RANKING_2026-10.md); vor der Veröffentlichung von Sven freizugeben.
 
-mandari Work: Fraktionen wählen ihre Größe (gewählte Mandatsträger:innen); Stufen ab Version 1.0 nach Svens Entscheidung
-vom 30.10.2026, bis dahin gilt der Beta-Preis (``WORK_BETA``), den der Rechner dazu nennt.
+mandari Work: Fraktionen wählen ihre Größe (gewählte Mandatsträger:innen). Die Stufen gelten ab dem 01.01.2027 für
+alle Abos (Sven 30.11.2026), bis dahin der bisherige Preis für jede Fraktion (``work_bisher``), den der Rechner bis
+zum 31.12.2026 dazu nennt; er schaltet am Stichtag ohne neuen Deploy um.
 
 Alle Preise brutto inklusive 19 % MwSt. Ohne JavaScript bleibt die Preistabelle unter dem Rechner sichtbar.
 """
 
 from __future__ import annotations
 
+from datetime import date
+
+from django.utils import timezone
+
 from marketing import seeds_voice as voice
 
-#: mandari Work je Fraktion oder Gruppe nach gewählten Mandatsträger:innen, ab Version 1.0 (Sven 30.10.2026), brutto:
+#: mandari Work je Fraktion oder Gruppe nach gewählten Mandatsträger:innen, ab dem 01.01.2027 (Sven 30.10. und
+#: 30.11.2026), brutto:
 #: Kürzel, Name, Größe, Monat, Jahr (zehn Monatspreise)
 WORK_STUFEN = (
     ("klein", "Kleine Fraktion", "bis 9 Mandatsträger:innen", 49.90, 499),
     ("mittel", "Mittlere Fraktion", "10 bis 24 Mandatsträger:innen", 89.90, 899),
     ("gross", "Große Fraktion", "ab 25 Mandatsträger:innen", 129.90, 1_299),
 )
-#: Beta-Preis bis Version 1.0, gleich für jede Größe (Monat, Jahr). Wer in der Beta bucht, behält ihn, solange das Abo
-#: ununterbrochen läuft (AGB). Mit Version 1.0 auf ``None`` setzen: Dann rechnet der Rechner nur noch die Stufen.
-WORK_BETA: tuple[float, int] | None = (39.90, 399)
+#: Stichtag der Stufen: ab hier gelten sie für neue und laufende Abos (laufende nach Zustimmung im Kundenportal)
+WORK_STUFEN_AB = date(2027, 1, 1)
+#: Bisheriger Preis bis zum Stichtag, gleich für jede Größe (Monat, Jahr)
+WORK_BISHER: tuple[float, int] = (39.90, 399)
 WORK_DOMAIN = 5
 
 
 def work_ab() -> str:
     """Einstiegspreis von mandari Work für Übersichten: „ab 49,90 € im Monat“."""
     return f"ab {voice.euro(WORK_STUFEN[0][3])} im Monat"
+
+
+def work_bisher(heute: date | None = None) -> tuple[float, int] | None:
+    """Bisheriger Preis (Monat, Jahr) bis zum 31.12.2026, ab dem Stichtag ``None``: dann nur noch die Stufen."""
+    return WORK_BISHER if (heute or timezone.localdate()) < WORK_STUFEN_AB else None
 
 #: mandari Session je Klasse (gleiche Klassen wie Voice): Monatspreis bei Jahresvertrag, Einrichtung; in XL und XXL
 #: ist die Einrichtung ein Ab-Preis (Übernahme aus dem bisherigen System nach Umfang).
@@ -93,7 +105,7 @@ def daten() -> dict:
                 {"kuerzel": kuerzel, "name": name, "groesse": groesse, "monat": monat, "jahr": jahr}
                 for kuerzel, name, groesse, monat, jahr in WORK_STUFEN
             ],
-            "beta": {"monat": WORK_BETA[0], "jahr": WORK_BETA[1]} if WORK_BETA else None,
+            "bisher": {"monat": bisher[0], "jahr": bisher[1]} if (bisher := work_bisher()) else None,
             "domain": WORK_DOMAIN,
             "aufruf": WORK_AUFRUF,
         },

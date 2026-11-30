@@ -3,7 +3,7 @@
 Preisrechner (marketing/preisrechner.py, static/js/preisrechner.js): links die Fragen, rechts das Ergebnis im Monat,
 im Jahr, einmalig und im ersten Jahr zusammen. Verwaltungen wählen mit Ja/Nein: mandari Session, mandari Voice und
 Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Fraktionen wählen ihre Größe (Stufe von
-mandari Work, ab Version 1.0) und die Zahlweise; bis 1.0 steht der Beta-Preis dabei. Eine Ebene: die Fragen stehen direkt auf dem
+mandari Work ab dem 01.01.2027) und die Zahlweise; bis zum 31.12.2026 steht der bisherige Preis dabei. Eine Ebene: die Fragen stehen direkt auf dem
 Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
 darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am unteren Rand.
 {% endcomment %}
@@ -120,7 +120,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <p><span class="rechner-betrag" x-text="eur(workBetrag)"></span> <span class="m-text" x-text="workEinheit"></span></p>
                         <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(workBetrag))"></span> netto zzgl. 19 % USt</p>
                         <p class="mt-3 text-base m-text">Unbegrenzt viele Mitglieder, 25 Gäste inklusive.</p>
-                        <p x-show="d.work.beta" class="mt-3 text-base m-text">Bis Version 1.0 zahlt jede Fraktion den Beta-Preis von <span x-text="d.work.beta ? eur(d.work.beta.monat) : ''"></span> im Monat oder <span x-text="d.work.beta ? eur(d.work.beta.jahr) : ''"></span> im Jahr. Wer jetzt bucht, behält ihn, solange das Abo ohne Unterbrechung läuft.</p>
+                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Bis zum 31. Dezember 2026 zahlt jede Fraktion <span x-text="d.work.bisher ? eur(d.work.bisher.monat) : ''"></span> im Monat oder <span x-text="d.work.bisher ? eur(d.work.bisher.jahr) : ''"></span> im Jahr. Ab dem 1. Januar 2027 gelten die Stufen nach Größe, auch für laufende Abos.</p>
                     </div>
                     <div class="mt-6"><a class="btn-primary" :href="d.links.work" x-text="d.work.aufruf">{{ rechner_daten.work.aufruf }}</a></div>
                 </div>
