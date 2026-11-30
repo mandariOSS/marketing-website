@@ -515,9 +515,9 @@ def get_company_page_definitions() -> dict:
                       "Pflicht für Onlinedienste entfallen.",
                       "Auch mit GPL-3.0 verbunden gilt die Pflicht für Onlinedienste für das Ganze weiter."]),
                 ],
-                subline="Die AGPL hält mandari offen, auch als Onlinedienst. Kein Anbieter kann mandari übernehmen, "
-                        "verbessern und als geschlossenen Dienst verkaufen. Jede Verbesserung erreicht alle Kommunen, "
-                        "auch uns, wenn ein anderer Anbieter mandari besser macht.",
+                subline="Die AGPL hält mandari offen, auch als Onlinedienst. Wer mandari verändert und als Dienst "
+                        "anbietet, muss allen, die damit arbeiten, den Quellcode anbieten, und die dürfen ihn "
+                        "weitergeben. So kann kein Anbieter mandari verbessern und als geschlossenen Dienst verkaufen.",
                 anchor="agpl",
                 note="<p>Alle vier sind freie Lizenzen. Die AGPL-3.0 ist seit 2007 erprobt und von der Open Source "
                      "Initiative anerkannt. Unter ihr stehen auch Nextcloud und die Beteiligungsplattformen Decidim und "
@@ -537,10 +537,14 @@ def get_company_page_definitions() -> dict:
                 ],
                 "items": [
                     {"question": "Muss unsere Verwaltung eigenen Code veröffentlichen?",
-                     "answer": "<p>Nein, solange Sie mandari unverändert einsetzen. Eine Pflicht entsteht erst, wenn "
-                               "Sie den Code von mandari ändern und die geänderte Fassung über ein Netz anbieten. "
-                               "Dann bieten Sie den Menschen, die damit arbeiten, den Quellcode Ihrer Fassung an. "
-                               "Einstellungen, Inhalte und Daten gehören nicht dazu.</p>"
+                     "answer": "<p>Nein. Die AGPL verlangt keine Veröffentlichung für alle, sondern den Quellcode für "
+                               "die, die Ihre Fassung erhalten oder nutzen. Wer mandari unverändert einsetzt, bei uns "
+                               "oder im eigenen Rechenzentrum, und keine Kopien weitergibt, hat keine Pflichten.</p>"
+                               "<p>Zwei Fälle lösen Pflichten aus. Ändern Sie den Code und bieten die geänderte Fassung "
+                               "über ein Netz an, bieten Sie den Menschen, die damit arbeiten, den Quellcode Ihrer "
+                               "Fassung an. Geben Sie eine Kopie an eine andere Stelle weiter, etwa an eine "
+                               "Nachbarkommune, gehört der Quellcode samt Lizenz dazu, auch bei einer unveränderten "
+                               "Kopie. Einstellungen, Inhalte und Daten fallen nicht darunter.</p>"
                                "<p>Am einfachsten reichen Sie Änderungen beim Hauptprojekt ein. Nehmen wir sie auf, "
                                "pflegen wir sie in jeder neuen Version mit.</p>"},
                     {"question": "Dürfen wir mandari mit unseren Fachverfahren verbinden?",
@@ -550,8 +554,8 @@ def get_company_page_definitions() -> dict:
                                "Ihr Dokumentenmanagement oder Ihre Finanzsoftware.</p>"},
                     {"question": "Darf ein IT-Dienstleister mandari für uns betreiben?",
                      "answer": "<p>Ja. Ihr kommunales Rechenzentrum oder ein anderes Unternehmen darf mandari "
-                               "betreiben, anpassen und dafür Geld verlangen. Die Lizenz verlangt nur, dass Änderungen "
-                               "am Code offen bleiben. Name und Logo von mandari sind nicht Teil der Lizenz: Eine "
+                               "betreiben, anpassen und dafür Geld verlangen. Die Lizenz verlangt, dass Änderungen am "
+                               "Code für alle offen bleiben, die damit arbeiten. Name und Logo von mandari sind nicht Teil der Lizenz: Eine "
                                "geänderte Fassung trägt einen eigenen Namen und ein eigenes Logo.</p>"},
                     {"question": "Kostet die Lizenz etwas?",
                      "answer": "<p>Nein. Lizenzgebühren gibt es nicht, weder im Betrieb durch mandari noch im "
