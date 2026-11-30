@@ -54,7 +54,8 @@ class RhythmusTests(SimpleTestCase):
     def test_jede_seite_hat_ein_nicht_text_element(self):
         nicht_text = {"zeitskala", "dauerbalken", "quartalsachse", "register", "vergleich", "zahlensatz", "nullen",
                       "produktbilder", "feature_matrix", "market_matrix", "comparison_table", "pricing_table",
-                      "zusage", "leitsatz", "downloads", "schrittfolge", "tagesfolge", "kette"}
+                      "zusage", "leitsatz", "downloads", "schrittfolge", "tagesfolge", "kette", "stufenmatrix",
+                      "entscheidungsbaum", "schichten"}
         for slug, bloecke in get_marketing_definitions().items():
             if slug in RUHEND:
                 continue
@@ -179,3 +180,34 @@ class SeitenTests(TestCase):
             self.assertIn('aria-label="Zum Dokument"', html, url)
             self.assertIn('class="dok-klebt dok-inhalt"', html, url)
         self.assertIn("<dd class=\"font-semibold\">Juli 2026</dd>", self.seite("/kuendigung/"))
+
+
+class GrafikmusterTests(SimpleTestCase):
+    """M8b und M12: Prüfungen beim Bearbeiten, die die Vorlagen voraussetzen."""
+
+    def test_stufenmatrix_braucht_eine_zelle_je_spalte(self):
+        from django.core.exceptions import ValidationError
+
+        from marketing import seeds_muster as m
+        from marketing.blocks import StufenmatrixBlock
+
+        block = StufenmatrixBlock()
+        zeilen = [("X", "", [("voll", "a"), ("leer", "b")]), ("Y", "", [("halb", "c"), ("voll", "d")])]
+        _, gut = m.stufenmatrix("T", [("A", ""), ("B", "")], zeilen)
+        block.clean(block.to_python(gut))
+        _, schlecht = m.stufenmatrix("T", [("A", ""), ("B", ""), ("C", "")], zeilen)
+        with self.assertRaises(ValidationError):
+            block.clean(block.to_python(schlecht))
+
+    def test_ast_hat_ergebnis_oder_unteraeste(self):
+        from django.core.exceptions import ValidationError
+
+        from marketing import seeds_muster as m
+        from marketing.blocks import BaumAstBlock
+
+        block = BaumAstBlock()
+        block.clean(block.to_python(m.ast("a", "Ergebnis")))
+        block.clean(block.to_python(m.ast("a", unteraeste=[("b", "Ergebnis", False)])))
+        for falsch in (m.ast("a", "Ergebnis", unteraeste=[("b", "c", False)]), m.ast("a")):
+            with self.assertRaises(ValidationError):
+                block.clean(block.to_python(falsch))

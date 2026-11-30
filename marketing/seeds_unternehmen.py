@@ -495,33 +495,56 @@ def get_company_page_definitions() -> dict:
                 ],
                 anchor="freiheiten", subline="Vier Freiheiten, die Ihnen keine geschlossene Software geben kann.",
             ),
-            # Muster 8: die Lizenzwahl als Vergleich der vier Lizenzarten, die für mandari in Frage kamen
-            m.vergleich(
+            # Muster 8b: die Lizenzwahl als Stufenmatrix – je Lizenz auf einen Blick, in welchem Fall der Code offen bleibt
+            m.stufenmatrix(
                 "Warum wir die AGPL-3.0 gewählt haben",
-                [("MIT, Apache-2.0", "freizügige Lizenzen"), ("GPL-3.0", "offen bei Weitergabe"),
-                 ("EUPL-1.2", "Lizenz der Europäischen Kommission"), ("AGPL-3.0", "unsere Wahl")],
+                [("Weitergabe", "Jemand gibt eine geänderte Fassung weiter."),
+                 ("Onlinedienst", "Jemand betreibt eine geänderte Fassung im Netz."),
+                 ("Verbindung", "Jemand verbindet den Code mit Code unter anderer Lizenz.")],
                 [
-                    ("Eine geänderte Fassung wird weitergegeben",
-                     ["Darf geschlossen bleiben.", "Bleibt offen, der Quellcode geht mit.",
-                      "Bleibt offen, der Quellcode geht mit.", "Bleibt offen, der Quellcode geht mit."]),
-                    ("Eine geänderte Fassung läuft als Onlinedienst",
-                     ["Darf geschlossen bleiben.",
-                      "Darf geschlossen bleiben, denn ein Onlinedienst gilt nicht als Weitergabe.",
-                      "Bleibt offen. Auch wer die Software über das Netz bereitstellt, legt den Quellcode offen.",
-                      "Bleibt offen. Wer sie über das Netz anbietet, bietet allen Nutzer:innen den Quellcode an."]),
-                    ("Der Code wird mit Code unter anderer Lizenz verbunden",
-                     ["Darf Teil eines geschlossenen Produkts werden.", "Das Ganze steht unter der GPL-3.0.",
-                      "Das Ganze darf unter einer verträglichen Lizenz erscheinen, etwa der GPL-3.0. Damit kann die "
-                      "Pflicht für Onlinedienste entfallen.",
-                      "Auch mit GPL-3.0 verbunden gilt die Pflicht für Onlinedienste für das Ganze weiter."]),
+                    ("MIT, Apache-2.0", "freizügige Lizenzen",
+                     [("leer", "darf geschlossen bleiben"), ("leer", "darf geschlossen bleiben"),
+                      ("leer", "darf in ein geschlossenes Produkt")]),
+                    ("GPL-3.0", "offen bei Weitergabe",
+                     [("voll", "Quellcode geht mit"), ("leer", "darf geschlossen bleiben"),
+                      ("voll", "das Ganze steht unter GPL")]),
+                    ("EUPL-1.2", "Lizenz der Europäischen Kommission",
+                     [("voll", "Quellcode geht mit"), ("voll", "Quellcode wird angeboten"),
+                      ("halb", "Pflicht im Netz kann entfallen")]),
+                    ("AGPL-3.0", "unsere Wahl",
+                     [("voll", "Quellcode geht mit"), ("voll", "Quellcode für alle Nutzer:innen"),
+                      ("voll", "Pflicht im Netz bleibt")], True),
                 ],
                 subline="Die AGPL hält mandari offen, auch als Onlinedienst. Wer mandari verändert und als Dienst "
                         "anbietet, muss allen, die damit arbeiten, den Quellcode anbieten, und die dürfen ihn "
                         "weitergeben. So kann kein Anbieter mandari verbessern und als geschlossenen Dienst verkaufen.",
                 anchor="agpl",
+                legende=("bleibt offen", "offen mit Lücke", "darf geschlossen bleiben"),
                 note="<p>Alle vier sind freie Lizenzen. Die AGPL-3.0 ist seit 2007 erprobt und von der Open Source "
                      "Initiative anerkannt. Unter ihr stehen auch Nextcloud und die Beteiligungsplattformen Decidim und "
-                     "CONSUL Democracy.</p>",
+                     "CONSUL Democracy. Wo die EUPL ihre Lücke hat, steht bei den Fragen: "
+                     "<a href=\"#fragen\">Warum nicht die EUPL?</a></p>",
+            ),
+            # Muster 12: was die Lizenz von einer Verwaltung verlangt, als Entscheidungsbaum
+            m.entscheidungsbaum(
+                "Was die AGPL von Ihrer Verwaltung verlangt",
+                "Ihre Verwaltung setzt mandari ein",
+                [
+                    m.ast("Sie nutzen mandari selbst, bei uns oder im eigenen Rechenzentrum", unteraeste=[
+                        ("unverändert", "Keine Pflichten", False),
+                        ("geändert, andere nutzen es über das Netz",
+                         "Bieten Sie allen, die damit arbeiten, den Quellcode Ihrer Fassung an", True),
+                        ("geändert, nur zum Testen", "Keine Pflichten", False),
+                    ]),
+                    m.ast("Sie geben eine Kopie weiter, etwa an eine Nachbarkommune",
+                          "Geben Sie Quellcode und Lizenztext mit, auch bei einer unveränderten Kopie", pflicht=True),
+                ],
+                subline="Wer mandari nutzt, wie es ist, hat keine Pflichten. Pflichten entstehen erst, wenn Sie den "
+                        "Code ändern oder Kopien weitergeben.",
+                anchor="pflichten",
+                note="<p>Einstellungen, Inhalte und Daten fallen nicht unter die Lizenz. Änderungen reichen Sie am "
+                     "einfachsten beim Hauptprojekt ein: Nehmen wir sie auf, pflegen wir sie in jeder neuen Version "
+                     "mit.</p>",
             ),
             ("accordion_faq", {
                 "header": m.kopf("Häufige Fragen zur AGPL-3.0",
@@ -544,9 +567,7 @@ def get_company_page_definitions() -> dict:
                                "über ein Netz an, bieten Sie den Menschen, die damit arbeiten, den Quellcode Ihrer "
                                "Fassung an. Geben Sie eine Kopie an eine andere Stelle weiter, etwa an eine "
                                "Nachbarkommune, gehört der Quellcode samt Lizenz dazu, auch bei einer unveränderten "
-                               "Kopie. Einstellungen, Inhalte und Daten fallen nicht darunter.</p>"
-                               "<p>Am einfachsten reichen Sie Änderungen beim Hauptprojekt ein. Nehmen wir sie auf, "
-                               "pflegen wir sie in jeder neuen Version mit.</p>"},
+                               "Kopie. Einstellungen, Inhalte und Daten fallen nicht darunter.</p>"},
                     {"question": "Dürfen wir mandari mit unseren Fachverfahren verbinden?",
                      "answer": "<p>Ja. Programme, die über Schnittstellen wie "
                                "<a href=\"/oparl-schnittstelle/\">OParl</a> Daten mit mandari austauschen, bleiben "
@@ -611,31 +632,110 @@ def get_company_page_definitions() -> dict:
                         "Betriebsstatus sind öffentlich.",
                 anchor="entwicklung",
             ),
-            # Muster 5a: die freien Projekte, rechts der Weg zum Mitwirken
-            m.randspalte(
+            # Muster 13: die Projekte, auf denen mandari aufbaut, als Schichtenbild von der Oberfläche bis zum Fundament
+            # (Quelle: DEPENDENCIES.md im Repository mandari, Lizenzen wie dort)
+            m.schichten(
                 "Auf wessen Schultern wir stehen",
-                "<p>mandari wäre ohne diese freien Projekte nicht möglich. Sie verdienen Sichtbarkeit – und Beiträge "
-                "zurück.</p>"
-                "<ul>"
-                '<li><a href="https://www.python.org">Python</a> – Programmiersprache (PSF-Lizenz)</li>'
-                '<li><a href="https://www.djangoproject.com/">Django</a> – Web-Framework (BSD-3)</li>'
-                '<li><a href="https://wagtail.org/">Wagtail</a> – Redaktionssystem dieser Website (BSD-3)</li>'
-                '<li><a href="https://www.postgresql.org/">PostgreSQL</a> – Datenbank (PostgreSQL-Lizenz)</li>'
-                '<li><a href="https://oparl.org/">OParl</a> – Standard für offene Ratsdaten (CC BY-SA)</li>'
-                '<li><a href="https://htmx.org/">HTMX</a> – Oberfläche ohne schwere Skripte (BSD-2)</li>'
-                '<li><a href="https://tailwindcss.com/">Tailwind CSS</a> – Gestaltung (MIT)</li>'
-                '<li><a href="https://lucide.dev/">Lucide</a> – Symbole (ISC)</li>'
-                '<li><a href="https://altcha.org/">Altcha</a> – Spamschutz ohne Captcha (MIT)</li>'
-                '<li><a href="https://www.docker.com/">Docker</a> – Container für den Betrieb (Apache-2.0)</li>'
-                "</ul>",
                 [
-                    m.rand_text("<p>Mitwirken können Sie mit einem Fehlerbericht ebenso wie mit Code. Wie das geht, "
-                                "steht in der Datei CONTRIBUTING im jeweiligen Repository.</p>"),
-                    m.rand_links("Mitmachen", ("Wege zum ersten Beitrag", "/mitmachen/"),
-                                 ("CONTRIBUTING", "https://github.com/mandariOSS/mandari/blob/main/CONTRIBUTING.md"),
-                                 ("Alle Repositories", "https://github.com/mandariOSS")),
+                    m.schicht(
+                        "Oberfläche", "Was im Browser läuft.",
+                        ("HTMX", "https://htmx.org/", "Seiten aktualisieren ohne schwere Skripte", "0BSD"),
+                        ("Alpine.js", "https://alpinejs.dev/", "kleine Bedienelemente", "MIT"),
+                        ("Tailwind CSS", "https://tailwindcss.com/", "Gestaltung", "MIT"),
+                        ("TipTap", "https://tiptap.dev/", "Editor für Anträge und Notizen", "MIT"),
+                        ("Yjs", "https://yjs.dev/", "gemeinsames Bearbeiten in Echtzeit", "MIT"),
+                        ("pdf.js", "https://mozilla.github.io/pdf.js/", "PDF-Anzeige", "Apache-2.0"),
+                        ("Leaflet", "https://leafletjs.com/", "Karten", "BSD-2-Clause"),
+                        ("Chart.js", "https://www.chartjs.org/", "Diagramme", "MIT"),
+                        ("FullCalendar", "https://fullcalendar.io/", "Kalender", "MIT"),
+                        ("SortableJS", "https://sortablejs.github.io/Sortable/", "Sortieren per Ziehen", "MIT"),
+                        ("marked", "https://marked.js.org/", "Markdown-Darstellung", "MIT"),
+                        ("jsdiff", "https://github.com/kpdecker/jsdiff", "Textvergleich", "BSD-3-Clause"),
+                        ("Lucide", "https://lucide.dev/", "Symbole", "ISC"),
+                        ("Inter", "https://rsms.me/inter/", "Schrift", "OFL-1.1"),
+                    ),
+                    m.schicht(
+                        "Anwendung", "Was auf dem Server rechnet.",
+                        ("Python", "https://www.python.org/", "Programmiersprache", "PSF-2.0"),
+                        ("Django", "https://www.djangoproject.com/", "Web-Framework", "BSD-3-Clause"),
+                        ("Django Ninja", "https://django-ninja.dev/", "Programmierschnittstellen", "MIT"),
+                        ("Channels und Daphne", "https://channels.readthedocs.io/", "Echtzeit über WebSockets",
+                         "BSD-3-Clause"),
+                        ("django-cotton", "https://django-cotton.com/", "Vorlagenbausteine", "MIT"),
+                        ("django-htmx", "https://github.com/adamchainz/django-htmx", "HTMX in Django", "MIT"),
+                        ("Django OAuth Toolkit", "https://django-oauth-toolkit.readthedocs.io/",
+                         "Anmeldung über OpenID Connect", "BSD-3-Clause"),
+                        ("Unfold", "https://unfoldadmin.com/", "Verwaltungsoberfläche", "MIT"),
+                        ("py_webauthn", "https://github.com/duo-labs/py_webauthn", "Passkeys und Sicherheitsschlüssel",
+                         "BSD-3-Clause"),
+                        ("cryptography", "https://cryptography.io/", "Verschlüsselung einzelner Felder",
+                         "Apache-2.0 oder BSD-3-Clause"),
+                        ("HTTPX", "https://www.python-httpx.org/", "Abruf der OParl-Schnittstellen", "BSD-3-Clause"),
+                        ("Pydantic", "https://docs.pydantic.dev/", "Prüfung abgerufener Daten", "MIT"),
+                        ("SQLAlchemy", "https://www.sqlalchemy.org/", "Datenbankzugriff beim Abruf", "MIT"),
+                        ("Beautiful Soup", "https://www.crummy.com/software/BeautifulSoup/",
+                         "Ratsinformationen ohne OParl lesen", "MIT"),
+                        ("jsonschema", "https://python-jsonschema.readthedocs.io/", "Prüfung der Datenverträge", "MIT"),
+                        ("RDFLib", "https://rdflib.readthedocs.io/", "Datenkatalog nach DCAT-AP.de", "BSD-3-Clause"),
+                        ("WhiteNoise", "https://whitenoise.readthedocs.io/", "Auslieferung statischer Dateien", "MIT"),
+                    ),
+                    m.schicht(
+                        "Dokumente", "Was Unterlagen lesbar, durchsuchbar und druckbar macht.",
+                        ("Tesseract", "https://github.com/tesseract-ocr/tesseract", "Texterkennung in Scans",
+                         "Apache-2.0"),
+                        ("Poppler", "https://poppler.freedesktop.org/", "PDF-Seiten als Bild", "GPL-2.0 oder GPL-3.0"),
+                        ("pypdfium2", "https://github.com/pypdfium2-team/pypdfium2", "PDF-Seiten analysieren",
+                         "Apache-2.0 oder BSD-3-Clause"),
+                        ("pypdf", "https://pypdf.readthedocs.io/", "Textebene von PDFs", "BSD-3-Clause"),
+                        ("ReportLab", "https://www.reportlab.com/opensource/", "PDF-Erzeugung", "BSD-3-Clause"),
+                        ("xhtml2pdf", "https://xhtml2pdf.readthedocs.io/", "PDF aus Vorlagen", "Apache-2.0"),
+                        ("python-docx", "https://python-docx.readthedocs.io/", "Word-Dateien", "MIT"),
+                        ("Pillow", "https://python-pillow.org/", "Bildverarbeitung", "MIT-CMU"),
+                        ("PyAV mit FFmpeg", "https://github.com/PyAV-Org/PyAV", "Bilder aus Live-Übertragungen",
+                         "BSD-3-Clause, FFmpeg LGPL"),
+                        ("segno", "https://github.com/heuer/segno", "QR-Codes", "BSD-3-Clause"),
+                    ),
+                    m.schicht(
+                        "Daten und Suche", "Wo Sitzungen, Unterlagen und Beschlüsse liegen.",
+                        ("PostgreSQL", "https://www.postgresql.org/", "Datenbank", "PostgreSQL-Lizenz"),
+                        ("PgBouncer", "https://www.pgbouncer.org/", "Verbindungen zur Datenbank bündeln", "ISC"),
+                        ("psycopg", "https://www.psycopg.org/", "Anbindung an PostgreSQL", "LGPL-3.0"),
+                        ("Elasticsearch", "https://www.elastic.co/elasticsearch", "Volltextsuche",
+                         "AGPL-3.0, SSPL oder ELv2"),
+                        ("Valkey", "https://valkey.io/", "Zwischenspeicher, Echtzeit und Drossel", "BSD-3-Clause"),
+                    ),
+                    m.schicht(
+                        "Betrieb", "Was mandari ausliefert, verschlüsselt und überwacht.",
+                        ("Docker", "https://www.docker.com/", "Container", "Apache-2.0"),
+                        ("Caddy", "https://caddyserver.com/", "Webserver mit automatischer Verschlüsselung",
+                         "Apache-2.0"),
+                        ("Let’s Encrypt", "https://letsencrypt.org/", "Zertifikate", "gemeinnütziger Dienst"),
+                        ("OpenTelemetry", "https://opentelemetry.io/", "Abläufe nachverfolgen", "Apache-2.0"),
+                        ("Prometheus", "https://prometheus.io/", "Betriebsmesswerte", "Apache-2.0"),
+                    ),
+                    m.schicht(
+                        "Offene Standards und Daten", "Worauf sich alle verlassen können.",
+                        ("OParl", "https://oparl.org/", "Standard für offene Ratsdaten", "CC BY-SA"),
+                        ("DCAT-AP.de", "https://www.dcat-ap.de/", "Beschreibung offener Verwaltungsdaten",
+                         "offener Standard"),
+                        ("OpenID Connect", "https://openid.net/connect/", "Anmeldung über andere Dienste",
+                         "offener Standard"),
+                        ("WebAuthn", "https://www.w3.org/TR/webauthn/", "Anmeldung ohne Passwort", "W3C-Standard"),
+                        ("OpenStreetMap", "https://www.openstreetmap.org/", "Kartendaten", "ODbL"),
+                    ),
                 ],
+                subline="mandari baut auf diesen Projekten auf, von der Oberfläche im Browser bis zum Fundament. Sie "
+                        "verdienen Sichtbarkeit und Beiträge zurück.",
                 anchor="danke",
+                note="<p>Die vollständige Liste mit allen indirekten Paketen und genauen Versionen hängt als "
+                     "Stückliste (SBOM) an jedem <a href=\"https://github.com/mandariOSS/mandari/releases\">Release</a>. "
+                     "Zweck und Lizenz jedes direkt eingebundenen Pakets stehen in "
+                     "<a href=\"https://github.com/mandariOSS/mandari/blob/main/DEPENDENCIES.md\">DEPENDENCIES.md</a>. "
+                     "Diese Website läuft mit <a href=\"https://wagtail.org/\">Wagtail</a> (BSD-3-Clause) und "
+                     "<a href=\"https://altcha.org/\">Altcha</a> (MIT), die Dokumentation mit "
+                     "<a href=\"https://squidfunk.github.io/mkdocs-material/\">MkDocs Material</a> (MIT).</p>"
+                     "<p>Mitwirken können Sie mit einem Fehlerbericht ebenso wie mit Code: "
+                     "<a href=\"/mitmachen/\">Wege zum ersten Beitrag</a>.</p>",
             ),
             m.einladung(
                 "Fragen aus IT und Informationssicherheit?",

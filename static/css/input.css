@@ -779,6 +779,98 @@
   .vgl-viele td::before { content: attr(data-spalte); display: block; font-size: 0.8125rem; color: var(--m-leise); margin-top: 0.5rem; }
 }
 
+/* M8b Stufenmatrix: Optionen × Fälle; die Stufe als Symbol (voll, halb, leer), daneben wenige Wörter. Die gewählte
+   Option liegt auf der Markenfläche. Unter 768 px je Option ein Block, links der Fall, rechts Symbol und Wörter. */
+.stm { width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--m-text); }
+.stm thead th:first-child { width: 24%; }
+.stm th, .stm td { text-align: left; vertical-align: top; padding: 1.25rem 1.5rem 1.25rem 0; }
+.stm :is(th, td):first-child { padding-left: 1rem; }
+.stm :is(th, td):last-child { padding-right: 1rem; }
+.stm thead th { padding-top: 0; border-bottom: 2px solid var(--m-linie-stark); font-weight: 400; }
+.stm tbody tr { border-bottom: 1px solid var(--m-linie); }
+.stm-fall, .stm-name { font-size: 1.125rem; line-height: 1.4; font-weight: 600; color: var(--m-tinte); }
+.stm-klein { font-size: 0.875rem; line-height: 1.5; font-weight: 400; }
+.stm-zelle { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1.125rem; line-height: 1.45; color: var(--m-tinte); }
+.stm-stufe { flex: none; position: relative; overflow: hidden; width: 1.125rem; height: 1.125rem; margin-top: 0.2rem; border: 2px solid var(--m-tinte); border-radius: 50%; }
+.stm-voll { background: var(--m-tinte); }
+.stm-halb::after { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--m-tinte); }
+.stm-leer { border-color: var(--m-leise); }
+.stm-leer + span { color: var(--m-text); }
+.stm-wahl :is(th, td) { background: var(--m-akzent-flaeche); }
+.stm-wahl .stm-name { color: var(--m-akzent); }
+.stm-faelle { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.stm-faelle dt { font-weight: 600; }
+@media (width >= 768px) { .stm-faelle { display: none; } }
+.stm-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; }
+.stm-legende > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.stm-legende .stm-stufe { width: 0.875rem; height: 0.875rem; margin-top: 0; }
+@media (width < 768px) {
+  .stm thead { display: none; }
+  .stm, .stm tbody, .stm tr, .stm th, .stm td { display: block; width: 100% !important; }
+  .stm tbody tr { padding: 1rem 0; }
+  .stm :is(th, td), .stm :is(th, td):first-child, .stm :is(th, td):last-child { padding: 0.35rem 1rem; }
+  .stm td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; }
+  .stm td::before { content: attr(data-spalte); font-size: 0.875rem; line-height: 1.75; color: var(--m-text); }
+  .stm-zelle { font-size: 1rem; }
+}
+
+/* M12 Entscheidungsbaum: Knoten mit Linien in der Farbe der starken Linie; --y ist die Mitte der ersten Textzeile
+   eines Knotens (Innenabstand oben + halbe Zeilenhöhe), dort setzen die Linien an. Ab 1024 px von links nach rechts,
+   alle Ergebnisse in einer Spalte; darunter von oben nach unten, je Ebene eingerückt. */
+.baum { --x: 2.5rem; --y: 1.4rem; --abstand: 1.25rem; --unterast: 12rem; --linie: 2px solid var(--m-linie-stark); }
+.baum-aeste { list-style: none; margin: 0; padding: 0; }
+.baum p { margin: 0; }
+.baum-start, .baum-knoten, .baum-ergebnis { padding: 0.65rem 1rem; border-radius: 0.25rem; font-size: 1rem; line-height: 1.5; color: var(--m-tinte); }
+.baum-start { background: var(--m-tinte); color: var(--band-hell); font-weight: 600; }
+.baum-knoten { border: 1px solid var(--m-linie-stark); }
+.baum-ergebnis { border: 1px solid var(--m-linie-stark); font-weight: 600; }
+.baum-pflicht { background: var(--m-akzent-flaeche); border-color: var(--m-akzent); }
+.baum-aeste { position: relative; display: flex; flex-direction: column; gap: var(--abstand); }
+.baum-aeste > li { position: relative; }
+.baum-aeste > li::before { content: ""; position: absolute; left: calc(var(--x) / -2); top: var(--y); width: calc(var(--x) / 2); border-top: var(--linie); }
+.baum-aeste > li::after { content: ""; position: absolute; left: calc(var(--x) / -2); border-left: var(--linie); }
+@media (min-width: 1024px) {
+  .baum, .baum li { display: flex; align-items: flex-start; }
+  .baum-start { flex: none; width: 12rem; }
+  .baum-ast { flex: none; width: 14rem; }
+  .baum-unterast { flex: none; width: var(--unterast); }
+  .baum-ergebnis { flex: 1; }
+  .baum-aeste { flex: 1; padding-left: var(--x); }
+  .baum-aeste::before { content: ""; position: absolute; left: 0; top: var(--y); width: calc(var(--x) / 2); border-top: var(--linie); }
+  .baum-aeste > li::after { top: 0; bottom: calc(-1 * var(--abstand)); }
+  .baum-aeste > li:first-child::after { top: var(--y); }
+  .baum-aeste > li:last-child::after { bottom: auto; height: var(--y); }
+  .baum-aeste > li:only-child::after { display: none; }
+  .baum-weit { padding-left: calc(var(--unterast) + 2 * var(--x)); }
+  .baum-weit::before { width: calc(var(--unterast) + 2 * var(--x)); }
+  .baum-weit > li::before { display: none; }
+}
+@media (width < 1024px) {
+  .baum { --x: 1.5rem; --abstand: 0.75rem; }
+  .baum-aeste { margin-top: var(--abstand); padding-left: var(--x); }
+  .baum-aeste > li::after { top: calc(-1 * var(--abstand)); bottom: calc(-1 * var(--abstand)); }
+  .baum-aeste > li:last-child::after { bottom: auto; height: calc(var(--y) + var(--abstand)); }
+}
+
+/* M13 Schichtenbild: jede Schicht eine Stufe dunkler (Tinte über dem Band, im Dunkelmodus heller), oben das
+   Sichtbare, unten das Fundament. Zweck und Lizenz in Textfarbe: Auch auf der tiefsten Stufe bleibt AA. */
+.schichten { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.schicht { display: grid; gap: 1rem 2.5rem; padding: 1.5rem 1.25rem; border-radius: 0.25rem; background: color-mix(in srgb, var(--m-tinte) var(--tiefe, 4%), transparent); }
+.schicht:nth-child(1) { --tiefe: 3%; }
+.schicht:nth-child(2) { --tiefe: 4.5%; }
+.schicht:nth-child(3) { --tiefe: 6%; }
+.schicht:nth-child(4) { --tiefe: 7.5%; }
+.schicht:nth-child(5) { --tiefe: 9%; }
+.schicht:nth-child(n+6) { --tiefe: 10.5%; }
+.schicht-teile { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); }
+.schicht-name { font-weight: 600; color: var(--m-tinte); }
+.schicht-zweck, .schicht-lizenz { font-size: 0.875rem; line-height: 1.5; color: var(--m-text); }
+.schicht-lizenz { margin-top: 0.125rem; opacity: 0.85; }
+@media (min-width: 1024px) {
+  .schicht { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: 1.75rem 2rem; }
+  .schicht-teile { gap: 1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+}
+
 /* M9 Kennzahl im Kontext */
 .zahlensatz { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; color: var(--m-leise); }
 .zahlensatz :is(b, strong) { color: var(--m-tinte); font-weight: 640; font-variant-numeric: tabular-nums; }
