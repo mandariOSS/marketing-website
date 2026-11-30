@@ -28,6 +28,7 @@ from wagtail.blocks import (
     RichTextBlock,
     StreamBlock,
     StructBlock,
+    StructBlockValidationError,
     TextBlock,
     URLBlock,
 )
@@ -1333,6 +1334,18 @@ class StufenmatrixBlock(StructBlock):
     note = RichTextBlock(required=False, features=LINK_FEATURES)
     anchor_id = CharBlock(required=False)
 
+    def clean(self, value):
+        # Die Vorlage ordnet Zellen den Spalten nach ihrer Stelle zu: Jede Zeile braucht genau eine Zelle je Spalte.
+        value = super().clean(value)
+        spalten = len(value["spalten"])
+        falsch = [z["name"] for z in value["zeilen"] if len(z["zellen"]) != spalten]
+        if falsch:
+            raise StructBlockValidationError(non_block_errors=[ValidationError(
+                f"Jede Zeile braucht genau {spalten} Zellen, eine je Spalte und in derselben Reihenfolge. "
+                f"Abweichend: {', '.join(falsch)}."
+            )])
+        return value
+
     class Meta:
         template = "marketing/blocks/stufenmatrix.html"
         icon = "table"
@@ -1492,6 +1505,18 @@ class BaumAstBlock(StructBlock):
     ergebnis = CharBlock(required=False, help_text="nur ohne Unteräste")
     pflicht = BooleanBlock(required=False)
     unteraeste = ListBlock(BaumUnterastBlock(), required=False, default=[], max_num=3)
+
+    def clean(self, value):
+        # Ein Ast endet entweder selbst in einem Ergebnis oder verzweigt; beides zugleich zeigte die Vorlage nicht an.
+        value = super().clean(value)
+        if value["unteraeste"] and (value["ergebnis"] or value["pflicht"]):
+            raise StructBlockValidationError(block_errors={"ergebnis": ValidationError(
+                "Ein Ast mit Unterästen hat kein eigenes Ergebnis: Ergebnis und „Pflicht“ leeren oder in einen "
+                "Unterast verschieben.")})
+        if not value["unteraeste"] and not value["ergebnis"]:
+            raise StructBlockValidationError(block_errors={"ergebnis": ValidationError(
+                "Ein Ast ohne Unteräste braucht ein Ergebnis.")})
+        return value
 
     class Meta:
         icon = "arrow-right"

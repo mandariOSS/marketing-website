@@ -1,13 +1,17 @@
 {% load wagtailcore_tags baender %}
-{# M8b Stufenmatrix: Optionen als Zeilen, Fälle als Spalten. Jede Zelle zeigt die Stufe als Symbol (voll, halb, leer) und wenige Wörter; das Wort trägt die Aussage, das Symbol macht sie auf einen Blick vergleichbar. Eine Zeile darf auf einer Fläche stehen (unsere Wahl). Am Handy je Option ein Block, die Fälle als Beschriftung. #}
+{# M8b Stufenmatrix: Optionen als Zeilen, Fälle als Spalten. Jede Zelle zeigt die Stufe als Symbol (voll, halb, leer) und wenige Wörter; das Wort trägt die Aussage, das Symbol macht sie auf einen Blick vergleichbar, Screenreader lesen die Stufe als Text. Eine Zeile darf auf einer Fläche stehen (unsere Wahl). Am Handy erst die Fälle mit Beschreibung, dann je Option ein Block. #}
+{% with anker=self.anchor_id|default:self.header.anchor_id %}
 <section class="{% abschnitt band band_anfang band_ende %}">
-    <div class="wrap"{% if self.anchor_id %} id="{{ self.anchor_id }}"{% endif %}>
+    <div class="wrap"{% if anker %} id="{{ anker }}"{% endif %}>
         {% if self.header.title %}
         <div class="grid gap-y-4 lg:grid-cols-12 lg:gap-x-10 mb-10 lg:mb-12">
             <h2 class="lg:col-span-5 t-h2 m-tinte">{{ self.header.title }}</h2>
             {% if self.header.subline %}<p class="lg:col-span-6 lg:col-start-7 lg:pt-2 t-lead m-text">{{ self.header.subline }}</p>{% endif %}
         </div>
         {% endif %}
+        <dl class="stm-faelle stm-klein m-text" aria-hidden="true">
+            {% for s in self.spalten %}<div><dt class="m-tinte">{{ s.name }}</dt>{% if s.satz %}<dd>{{ s.satz }}</dd>{% endif %}</div>{% endfor %}
+        </dl>
         <table class="stm">
             {% if self.header.title %}<caption class="sr-only">{{ self.header.title }}</caption>{% endif %}
             <thead>
@@ -20,7 +24,7 @@
                 {% for z in self.zeilen %}
                 <tr{% if z.hervorheben %} class="stm-wahl"{% endif %}>
                     <th scope="row"><span class="block stm-name">{{ z.name }}</span>{% if z.satz %}<span class="block mt-1 stm-klein m-text">{{ z.satz }}</span>{% endif %}</th>
-                    {% for c in z.zellen %}<td data-spalte="{% for s in self.spalten %}{% if forloop.counter == forloop.parentloop.counter %}{{ s.name }}{% endif %}{% endfor %}"><span class="stm-zelle"><span class="stm-stufe stm-{{ c.stufe }}" aria-hidden="true"></span><span>{{ c.text }}</span></span></td>{% endfor %}
+                    {% for c in z.zellen %}<td data-spalte="{% for s in self.spalten %}{% if forloop.counter == forloop.parentloop.counter %}{{ s.name }}{% endif %}{% endfor %}"><span class="stm-zelle"><span class="stm-stufe stm-{{ c.stufe }}" aria-hidden="true"></span><span><span class="sr-only">{% if c.stufe == "voll" %}{{ self.legende_voll|default:"voll" }}{% elif c.stufe == "halb" %}{{ self.legende_halb|default:"halb" }}{% else %}{{ self.legende_leer|default:"leer" }}{% endif %}: </span>{{ c.text }}</span></span></td>{% endfor %}
                 </tr>
                 {% endfor %}
             </tbody>
@@ -35,3 +39,4 @@
         {% if self.note %}<div class="mt-8 max-w-[45rem] text-base m-text richtext">{{ self.note|richtext }}</div>{% endif %}
     </div>
 </section>
+{% endwith %}

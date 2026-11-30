@@ -1,7 +1,8 @@
 {% load wagtailcore_tags baender %}
 {# M12 Entscheidungsbaum: links der Ausgangsfall, nach rechts die Äste bis zum Ergebnis; alle Ergebnisse stehen in einer Spalte (ein Ast ohne Unteräste führt mit einer Linie hinüber). Ergebnisse, die etwas verlangen, stehen auf einer Fläche, die übrigen im Rahmen. Am Handy von oben nach unten, eingerückt. #}
+{% with anker=self.anchor_id|default:self.header.anchor_id %}
 <section class="{% abschnitt band band_anfang band_ende %}">
-    <div class="wrap"{% if self.anchor_id %} id="{{ self.anchor_id }}"{% endif %}>
+    <div class="wrap"{% if anker %} id="{{ anker }}"{% endif %}>
         {% if self.header.title %}
         <div class="grid gap-y-4 lg:grid-cols-12 lg:gap-x-10 mb-10 lg:mb-12">
             <h2 class="lg:col-span-5 t-h2 m-tinte">{{ self.header.title }}</h2>
@@ -33,3 +34,4 @@
         {% if self.note %}<div class="mt-10 max-w-[45rem] text-base m-text richtext">{{ self.note|richtext }}</div>{% endif %}
     </div>
 </section>
+{% endwith %}

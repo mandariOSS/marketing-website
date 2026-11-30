@@ -532,8 +532,9 @@ def get_company_page_definitions() -> dict:
                 [
                     m.ast("Sie nutzen mandari selbst, bei uns oder im eigenen Rechenzentrum", unteraeste=[
                         ("unverändert", "Keine Pflichten", False),
-                        ("mit eigenen Änderungen",
+                        ("geändert, andere nutzen es über das Netz",
                          "Bieten Sie allen, die damit arbeiten, den Quellcode Ihrer Fassung an", True),
+                        ("geändert, nur zum Testen", "Keine Pflichten", False),
                     ]),
                     m.ast("Sie geben eine Kopie weiter, etwa an eine Nachbarkommune",
                           "Geben Sie Quellcode und Lizenztext mit, auch bei einer unveränderten Kopie", pflicht=True),

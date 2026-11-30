@@ -798,10 +798,13 @@
 .stm-leer + span { color: var(--m-text); }
 .stm-wahl :is(th, td) { background: var(--m-akzent-flaeche); }
 .stm-wahl .stm-name { color: var(--m-akzent); }
+.stm-faelle { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.stm-faelle dt { font-weight: 600; }
+@media (width >= 768px) { .stm-faelle { display: none; } }
 .stm-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; }
 .stm-legende > span { display: inline-flex; align-items: center; gap: 0.5rem; }
 .stm-legende .stm-stufe { width: 0.875rem; height: 0.875rem; margin-top: 0; }
-@media (max-width: 767px) {
+@media (width < 768px) {
   .stm thead { display: none; }
   .stm, .stm tbody, .stm tr, .stm th, .stm td { display: block; width: 100% !important; }
   .stm tbody tr { padding: 1rem 0; }
@@ -814,7 +817,7 @@
 /* M12 Entscheidungsbaum: Knoten mit Linien in der Farbe der starken Linie; --y ist die Mitte der ersten Textzeile
    eines Knotens (Innenabstand oben + halbe Zeilenhöhe), dort setzen die Linien an. Ab 1024 px von links nach rechts,
    alle Ergebnisse in einer Spalte; darunter von oben nach unten, je Ebene eingerückt. */
-.baum { --x: 2.5rem; --y: 1.4rem; --abstand: 1.25rem; --unterast: 10rem; --linie: 2px solid var(--m-linie-stark); }
+.baum { --x: 2.5rem; --y: 1.4rem; --abstand: 1.25rem; --unterast: 12rem; --linie: 2px solid var(--m-linie-stark); }
 .baum-aeste { list-style: none; margin: 0; padding: 0; }
 .baum p { margin: 0; }
 .baum-start, .baum-knoten, .baum-ergebnis { padding: 0.65rem 1rem; border-radius: 0.25rem; font-size: 1rem; line-height: 1.5; color: var(--m-tinte); }
@@ -829,7 +832,7 @@
 @media (min-width: 1024px) {
   .baum, .baum li { display: flex; align-items: flex-start; }
   .baum-start { flex: none; width: 12rem; }
-  .baum-ast { flex: none; width: 15rem; }
+  .baum-ast { flex: none; width: 14rem; }
   .baum-unterast { flex: none; width: var(--unterast); }
   .baum-ergebnis { flex: 1; }
   .baum-aeste { flex: 1; padding-left: var(--x); }
@@ -842,7 +845,7 @@
   .baum-weit::before { width: calc(var(--unterast) + 2 * var(--x)); }
   .baum-weit > li::before { display: none; }
 }
-@media (max-width: 1023px) {
+@media (width < 1024px) {
   .baum { --x: 1.5rem; --abstand: 0.75rem; }
   .baum-aeste { margin-top: var(--abstand); padding-left: var(--x); }
   .baum-aeste > li::after { top: calc(-1 * var(--abstand)); bottom: calc(-1 * var(--abstand)); }
