@@ -52,10 +52,10 @@ SEO_TEXTE = {
         ),
     },
     "open-source": {
-        "seo_title": "Open Source: öffentliches Geld, öffentlicher Code",
+        "seo_title": "Open Source: warum wir die AGPL-3.0 gewählt haben",
         "search_description": (
-            "mandari Session, Work und Insight stehen unter AGPL-3.0: freie Anbieterwahl, Prüfbarkeit bis zur "
-            "letzten Zeile und dauerhafte Verfügbarkeit."
+            "Warum mandari Open Source ist und unter AGPL-3.0 steht: freie Anbieterwahl, prüfbarer Code und "
+            "Änderungen, die auch im Onlinedienst offen bleiben."
         ),
     },
     # Community-Seite in Du-Form (Leitfaden mandari-texte)
