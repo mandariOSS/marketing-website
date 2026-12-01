@@ -85,7 +85,7 @@ def _voice():
         "on_premise": ("yes", "Selbstbetrieb im eigenen Rechenzentrum"),
         "eigener_ki_endpunkt": ("yes", "KI-Endpunkt der Kommune anbindbar"),
         "modelle": ("yes", "Offene Sprachmodelle; jede Niederschrift nennt die Modelle"),
-        "quellcode": ("yes", "AGPL-3.0"),
+        "quellcode": ("open", "AGPL-3.0, der Code erscheint in Kürze"),
         "loeschung": ("yes", "Nach Genehmigung der Niederschrift, mit Löschnachweis"),
         "nichtoeffentlich": ("yes", "Einwohnerfragestunde und Personalsachen werden vor der KI ausgeschnitten"),
         "preise": ("yes", f"Voice Minutes ab {seeds_voice.MINUTES_AB} im Monat, Preisrechner auf der Website"),

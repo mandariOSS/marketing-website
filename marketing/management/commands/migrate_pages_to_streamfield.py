@@ -1590,6 +1590,133 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14/ — mandari 0.14, 01.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14": {
+            "meta": {
+                "title": "mandari 0.14",
+                "version": "0.14.0",
+                "release_type": "minor",
+                "release_date": "2026-12-01",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.0",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14 vom 1. Dezember 2026: Dokumente in Work sehen aus wie das fertige PDF, KI-Credits "
+                    "statt Kontingent, und alles, was Session und Work können, geht auch über die offene Schnittstelle."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.14 bringt einen neuen Editor für Dokumente in Work: Sie schreiben auf echten "
+                    "Seiten, so wie das Dokument später gedruckt aussieht. Außerdem steht mandari jetzt anderen "
+                    "Programmen offen. Alles, was Sie in mandari Session und mandari Work tun, geht auch über die "
+                    "offene Schnittstelle.</p>"
+                    "<p>Vor der Veröffentlichung haben wir die Version auf unserer Testumgebung mit allen Rollen "
+                    "durchgeprüft.</p>"
+                )),
+                _release_section("Für Fraktionen: Dokumente wie gedruckt", (
+                    "<ul>"
+                    "<li>Der Editor zeigt Seiten mit Kopf- und Fußzeile und Seitenumbruch, genau wie im PDF.</li>"
+                    "<li>Einen Antrag als PDF, etwa mit Briefkopf, übernehmen Sie und schreiben darin weiter. Logo "
+                    "und Briefkopf bleiben, wo sie waren, und jede Zeile steht wie im Original.</li>"
+                    "<li>Fertige Dokumente laden Sie als PDF, Word, OpenDocument, Markdown oder Text herunter.</li>"
+                    "<li>Änderungsvorschläge gehen Sie der Reihe nach durch. Nach jedem Annehmen oder Ablehnen "
+                    "springt der Editor zum nächsten offenen Vorschlag.</li>"
+                    "<li>Die KI überarbeitet eine markierte Stelle als Änderungsvorschlag. Sie entscheiden, ob er "
+                    "übernommen wird.</li>"
+                    "<li>Entwürfe tragen auf Wunsch das Wasserzeichen „Entwurf“, und aus einem Dokument wird mit "
+                    "einem Klick eine Vorlage.</li>"
+                    "<li>Große Dokumente mit Bildern werden wieder zuverlässig gesichert.</li>"
+                    "</ul>"
+                )),
+                _release_section("KI-Credits statt Kontingent", (
+                    "<p>Die KI-Funktionen in Work rechnen jetzt in KI-Credits. Jede Organisation bekommt jeden Monat "
+                    "freie Credits. Reichen sie nicht, kaufen Sie im Kundenportal ein Paket mit 10.000 Credits für "
+                    "14,99 €. Gekaufte Credits verfallen nicht.</p>"
+                )),
+                _release_section("Für Verwaltungen: mandari Session", (
+                    "<ul>"
+                    "<li>Im Sitzungscockpit unterbrechen Sie eine Sitzung und setzen sie später fort. Beginn und "
+                    "Ende der Unterbrechung stehen im Protokoll.</li>"
+                    "<li>Einen Protokolldienst können Sie anbinden. Er erfährt, welcher Tagesordnungspunkt gerade "
+                    "läuft, und gibt seinen Entwurf der Niederschrift als Vorschlag zurück. Ob der Vorschlag "
+                    "übernommen wird, entscheidet die Schriftführung.</li>"
+                    "</ul>"
+                )),
+                _release_section("Offen für andere Programme", (
+                    "<p>Jede Änderung in mandari Session und mandari Work läuft jetzt über dieselbe Schnittstelle, "
+                    "auch die über unsere eigene Oberfläche. Ein Fachverfahren der Verwaltung oder ein Werkzeug der "
+                    "Fraktion legt damit Sitzungen, Vorlagen, Aufgaben oder Dokumente an, mit denselben Rechten und "
+                    "Prüfungen wie in mandari selbst.</p>"
+                    "<p>Programme melden sich dafür über mandari an (OpenID Connect), im Namen einer Person oder als "
+                    "Dienstkonto einer Kommune. Was ein Programm darf, legen Sie bei der Freigabe fest. Die "
+                    "Einzelheiten stehen in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>"
+                )),
+                _release_section("Im Bürgerportal", (
+                    "<ul>"
+                    "<li>Die Karte zeigt genauere Orte. Briefköpfe und Absender gelten nicht mehr als Ort eines "
+                    "Vorgangs.</li>"
+                    "<li>Tagesordnungspunkte anstehender Sitzungen nennen ihre Vorlage jetzt auch bei Kommunen mit "
+                    "ALLRIS.</li>"
+                    "<li>Aufgeklappte Auswahllisten sind im dunklen Modus wieder lesbar.</li>"
+                    "</ul>"
+                )),
+                _release_section("Wenn Sie mandari selbst betreiben", (
+                    "<p>Session, Work und das Bürgerportal lassen sich je Installation einzeln abschalten. Wer nur "
+                    "das Bürgerportal betreibt, bekommt keine Adressen und Zeitpläne der anderen Module. Für Cache "
+                    "und Sperren nutzt mandari jetzt Valkey statt Redis, weil Redis nicht mehr unter einer offenen "
+                    "Lizenz steht. Unterstützt wird künftig immer die jüngste Version; Pflegeversionen gibt es nicht "
+                    "mehr.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.0\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-13-4/ — mandari 0.13.4, 21.11.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-13-4": {
+            "meta": {
+                "title": "mandari 0.13.4",
+                "version": "0.13.4",
+                "release_type": "patch",
+                "release_date": "2026-11-21",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.13.4",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.13.4 – Release-Notes",
+                "search_description": (
+                    "mandari 0.13.4 vom 21. November 2026: Das Bürgerportal zeigt Personen nur noch, solange sie "
+                    "ein Amt haben, und keine Fotos mehr."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.13.4 zeigt im Bürgerportal weniger persönliche Daten. Öffentlich erscheint nur "
+                    "noch, wer derzeit ein Amt hat, also in einem bestehenden Gremium Mitglied ist. Wer kein Amt "
+                    "mehr hat, bleibt im Bestand, wird aber nicht mehr angezeigt.</p>"
+                    "<ul>"
+                    "<li>Statt Fotos zeigt das Bürgerportal die Initialen.</li>"
+                    "<li>Kontaktdaten von Personen stehen nicht mehr auf den Seiten.</li>"
+                    "<li>Vorlagen mit sensiblen Angaben über Personen landen nicht mehr im Suchindex.</li>"
+                    "</ul>"
+                    "<p>mandari Session ändert sich dadurch nicht.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.13.4\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-13-3/ — mandari 0.13.3, 21.11.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-13-3": {

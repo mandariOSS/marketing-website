@@ -287,8 +287,8 @@ def seite():
                           "und welche Fassung der Anweisung ihn geschrieben haben, und die Niederschrift nennt die "
                           "Modelle."),
                 m.begriff("Offener Quellcode",
-                          "mandari Voice steht wie die ganze Plattform unter AGPL-3.0. Sie dürfen den Code prüfen, "
-                          "anpassen und selbst betreiben."),
+                          "mandari Voice erscheint wie die ganze Plattform unter AGPL-3.0; den Code veröffentlichen wir in "
+                          "Kürze. Dann dürfen Sie ihn prüfen, anpassen und selbst betreiben."),
                 m.begriff("Untertitel und Leichte Sprache",
                           "Die Live-Untertitel helfen Ihnen, die Anforderungen an Live-Inhalte nach WCAG 1.2.4 und "
                           "BITV 2.0 umzusetzen. Die Niederschrift gibt es auf Wunsch zusätzlich in Leichter Sprache."),
@@ -313,7 +313,7 @@ def seite():
                                                    "Endpunkt", "nur nach Freischaltung, auf Ihrer Infrastruktur"]),
                 ("Updates und Sicherung", ["mandari", "mandari", "Ihre IT, auf Wunsch mit Betreuungsvertrag"]),
             ],
-            subline="Die Software ist immer dieselbe und steht unter AGPL-3.0. Sie wählen, ob wir Voice für Sie "
+            subline="Die Software ist immer dieselbe und erscheint unter AGPL-3.0. Sie wählen, ob wir Voice für Sie "
                     "betreiben, ob Ihre eigene KI die Sitzungen verarbeitet oder ob alles in Ihrem Rechenzentrum "
                     "läuft.",
             anchor="betrieb",
