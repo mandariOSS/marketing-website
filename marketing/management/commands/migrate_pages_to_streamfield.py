@@ -758,12 +758,12 @@ def get_marketing_definitions() -> dict:
                             "Sicherungen auf Hetzner Storage Boxen in Falkenstein (Deutschland) und Helsinki "
                             "(Finnland, EU). AVV nach Art. 28 DSGVO besteht.",
                             ort="Industriestr. 25, 91710 Gunzenhausen (DE)"),
-                    m.zeile("Nebius B.V.", "KI-Funktionen über Nebius Token Factory: Ortsangaben aus öffentlichen "
-                            "Vorlagen für die Karte und KI-Recherche im Bürgerportal, KI-Assistent in mandari Work "
-                            "(nur auf Aufruf der Nutzer:innen, auf Wunsch je Organisation abschaltbar). "
-                            "Verarbeitungsort: je nach Modell innerhalb und außerhalb der EU, auch in den USA, laut "
-                            "Liste der Unterauftragsverarbeiter von Nebius.",
-                            ort="Schiphol Boulevard 165, 1118 BG Schiphol (NL/EU)"),
+                    m.zeile("Scaleway SAS", "KI-Funktionen über Scaleway Generative APIs: Ortsangaben aus "
+                            "öffentlichen Vorlagen für die Karte und KI-Recherche im Bürgerportal, KI-Funktionen in "
+                            "mandari Work (nur auf Aufruf der Nutzer:innen, auf Wunsch je Organisation abschaltbar). "
+                            "Verarbeitungsort: Rechenzentren in Paris (Frankreich, EU). Anfragen und Antworten werden "
+                            "nicht gespeichert, außer bei seltenen technischen Fehlern bis zu zwei Wochen.",
+                            ort="8 rue de la Ville l’Évêque, 75008 Paris (FR/EU)"),
                     m.zeile("Anthropic, PBC", "Zusammenfassungen öffentlicher Ratsdokumente im Bürgerportal und "
                             "Prüfung ihrer Ortsangaben über die Claude API. Übermittelt werden nur Texte öffentlicher "
                             "Dokumente der Kommunen, keine Angaben über Besucher:innen und keine Inhalte aus mandari "
@@ -777,7 +777,7 @@ def get_marketing_definitions() -> dict:
                             ort="Munzinger Str. 9, 79111 Freiburg (DE)"),
                 )],
                 spalten=["Unternehmen und Sitz", "Wofür"],
-                note="<p><strong>Andere KI-Anbieter:</strong> In unserem Betrieb sind heute Nebius und, nur für die "
+                note="<p><strong>Andere KI-Anbieter:</strong> In unserem Betrieb sind heute Scaleway und, nur für die "
                      "Zusammenfassungen öffentlicher Ratsdokumente, Anthropic freigegeben. "
                      "Ein anderer OpenAI-kompatibler Anbieter lässt sich erst einrichten, wenn wir ihn als Betreiber "
                      "freigegeben haben; ohne Freigabe bleiben die KI-Funktionen aus. Die Texterkennung (OCR) läuft "
@@ -1580,7 +1580,7 @@ def get_legal_definitions() -> dict:
             ("richtext_section", {
                 "header": hdr(title="KI-Komponenten"),
                 "background": "gray",
-                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet</li><li><strong>Nebius Token Factory</strong> (Nebius B.V., Niederlande) mit Sprachmodellen mit offenen Gewichten (Open-Weight-LLMs): KI-Recherche und Ortsangaben im Bürgerportal, KI-Assistent in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; bei Nebius liegt der Verarbeitungsort je nach Modell innerhalb und außerhalb der EU, auch in den USA (Liste der Unterauftragsverarbeiter von Nebius). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
+                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet</li><li><strong>Scaleway Generative APIs</strong> (Scaleway SAS, Frankreich) mit Sprachmodellen mit offenen Gewichten (Open-Weight-LLMs: GLM 5.3, DeepSeek V4.1 Flash, gpt-oss-120b): KI-Recherche und Ortsangaben im Bürgerportal, KI-Funktionen in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; Scaleway in Rechenzentren in Paris (Frankreich, EU). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
             }),
             ("richtext_section", {
                 "header": hdr(title="Software-Lizenzen"),
