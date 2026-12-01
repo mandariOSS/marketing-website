@@ -65,9 +65,10 @@ jobs:
           assert not missing, f"Klassen fehlen im kompilierten CSS: {missing}"
           groesse = len(css.encode("utf-8"))
           # Grenze: 65,6 KB vor dem Musterkatalog, die Abschnittsmuster (Zeitskala, Register, Dokumentseite …)
-          # bringen rund 15 KB (gzip 3 KB), die Abschnitte mit Bildschirmen (Weg, Tagesfolge, Kette) weitere 5 KB;
+          # bringen rund 15 KB (gzip 3 KB), die Abschnitte mit Bildschirmen (Weg, Tagesfolge, Kette) weitere 5 KB, die
+          # Grafikmuster Stufenmatrix, Entscheidungsbaum und Schichtenbild (/open-source/) weitere 5 KB;
           # darüber deutet ein Sprung auf ungenutzte Klassen in der Safelist.
-          assert groesse < 89_000, f"styles.css hat {groesse} Bytes (Grenze 89.000) – ungenutzte Klassen in der Safelist?"
+          assert groesse < 94_000, f"styles.css hat {groesse} Bytes (Grenze 94.000) – ungenutzte Klassen in der Safelist?"
           print(f"OK: {len(needles)} Klassen im CSS vorhanden, {groesse} Bytes")
           EOF
 
@@ -126,7 +127,7 @@ jobs:
               "/unternehmen/": ["Unser Wertekompass", "Angaben zum Unternehmen", "Lernen wir uns kennen."],
               "/presse/": ["Kurzprofil", "Fakten und Kennzahlen", "383.983", "Logo-Paket herunterladen"],
               "/partner/": ["Vier Wege, mit uns zu arbeiten", "So entsteht eine Partnerschaft"],
-              "/open-source/": ["Öffentliches Geld. Öffentlicher Code.", "Auf wessen Schultern wir stehen"],
+              "/open-source/": ["Öffentliches Geld. Öffentlicher Code.", "Auf wessen Schultern wir stehen", "Warum wir die AGPL-3.0 gewählt haben", 'class="stm"', "Was die AGPL von Ihrer Verwaltung verlangt", 'class="baum"', 'class="schichten"', "Elasticsearch", "Warum nicht die EUPL?", "Häufige Fragen zur AGPL-3.0", '"@type":"FAQPage"', '"@type":"SoftwareSourceCode"'],
               "/vergleich/": ["mandari vs. Sternberg SD.NET", "mandari vs. regisafe", "Alle Funktionen auf einen Blick", "Was mandari auszeichnet", 'id="staerken"', "[SO1]", "[RS5]", "[MR2]", "[OS2]"],
               "/vergleich/mandari-vs-sternberg/": ["Stand Oktober 2026", "AGPL-3.0", "keine öffentliche Angabe", "Funktion / Kriterium", "Noch nicht verfügbar", "[ST1]"],
               "/vergleich/mandari-vs-allris/": ["ALLRIS", "Funktion / Kriterium", "Noch nicht verfügbar", "[AL2]"],
