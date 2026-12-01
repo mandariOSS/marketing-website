@@ -1590,6 +1590,41 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-2/ — mandari 0.14.2, 01.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-2": {
+            "meta": {
+                "title": "mandari 0.14.2",
+                "version": "0.14.2",
+                "release_type": "patch",
+                "release_date": "2026-12-01",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.2",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.2 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.2 vom 1. Dezember 2026: Die Karte im Bürgerportal zeigt noch weniger falsche "
+                    "Orte, etwa aus Briefköpfen."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.14.2 räumt die Karte im Bürgerportal weiter auf. Angaben wie „Straße 4“ und "
+                    "weitere Briefköpfe gelten nicht mehr als Ort eines Vorgangs. Allein in Köln verschwinden "
+                    "damit gut 10.000 falsche Punkte von der Karte.</p>"
+                    "<p>Außerdem baut die Suche die Vorschau einer Vorlage jetzt immer gleich auf. Sie merken "
+                    "davon nichts; es ist ein Schritt auf dem Weg, die Suche ganz an die gemeinsame Schnittstelle "
+                    "von mandari anzuschließen.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.2\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-1/ — mandari 0.14.1, 01.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-1": {

@@ -134,8 +134,9 @@ jobs:
               "/vergleich/mandari-vs-allris/": ["ALLRIS", "Funktion / Kriterium", "Noch nicht verfügbar", "[AL2]"],
               "/vergleich/mandari-vs-somacos/": ["SessionNet", "Funktion / Kriterium", "Noch nicht verfügbar", "[SO6]"],
               "/vergleich/mandari-vs-regisafe/": ["Zertifiziert barrierefrei seit 7. Oktober 2024", "Was mandari auszeichnet", "Funktion / Kriterium", "Noch nicht verfügbar", "[RS1]"],
-              "/releases/": ["mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1", "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)"],
-              "/releases/mandari-0-14-1/": ["Erneut terminieren", "v0.14.1", "Vorherige Version"],
+              "/releases/": ["mandari 0.14.2", "mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1", "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)"],
+              "/releases/mandari-0-14-2/": ["Straße 4", "v0.14.2", "Vorherige Version"],
+              "/releases/mandari-0-14-1/": ["Erneut terminieren", "v0.14.1", "Vorherige Version", "Neuere Version"],
               "/releases/mandari-0-14/": ["Dokumente wie gedruckt", "v0.14.0", "Vorherige Version", "Neuere Version"],
               "/releases/mandari-0-13-4/": ["Initialen", "v0.13.4", "Neuere Version"],
               "/releases/mandari-0-13-3/": ["MCP-Server", "v0.13.3", "Neuere Version"],
@@ -180,7 +181,7 @@ jobs:
               if r.status_code != 301 or r.get("Location") != target:
                   errors.append(f"{url}: HTTP {r.status_code} -> {r.get('Location')} (erwartet 301 -> {target})")
           releases = c.get("/releases/").content.decode("utf-8")
-          stellen = [releases.find(f">{t}</a>") for t in ("mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1", "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)")]
+          stellen = [releases.find(f">{t}</a>") for t in ("mandari 0.14.2", "mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1", "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)")]
           if -1 in stellen or stellen != sorted(stellen):
               errors.append("/releases/: neueste Version steht nicht zuerst")
           # Kopfzeile: „Ratsinformationen für Bürger:innen“ (Zweck von Insight) im Produkte-Menü, „Bürgerportal“ genau einmal als direkter Link,
