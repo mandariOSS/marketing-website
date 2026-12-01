@@ -115,15 +115,15 @@ jobs:
               "/": ["Software für die offene Verwaltung", "Erstgespräch vereinbaren", "Ratsinformationen im Bürgerportal ansehen", "hero-insight-muenster-800.webp", "hero-work-800.webp", "hero-session-800.webp"],
               "/produkte/": ["Heute im Einsatz", 'id="insight"', 'id="voice"', "Welches Modul kann was", "Was sich anbinden lässt", "in Prüfung (ohne Termin)", "Mitteilung an das Finanzamt"],
               "/fraktionen/": ["Politik machen statt PDFs sortieren", "Funktioniert mit dem RIS Ihrer Kommune", "39,90", 'id="funktionen"'],
-              "/preise/": ["39,90", "33,53", "Wer macht was", "Wofür Ihr Beitrag sorgt", "25 Gäste inklusive", 'id="voice"', "Probephase Voice Minutes"],
-              "/voice/": ["Demokratie hörbar machen.", "Läuft neben Ihrem Ratsinformationssystem. Oder ganz ohne.", "Brauchen wir dafür mandari Session?", "Probephase anfragen", 'href="/preise/#voice"', '"@type":"FAQPage"', '"@type":"SoftwareApplication"'],
+              "/preise/": ["49,90", "Wer macht was", "Wofür Ihr Beitrag sorgt", "25 Gäste inklusive", 'id="rechner"', "Probephase Voice Minutes"],
+              "/voice/": ["Nach der Sitzung liegt der Entwurf bereit.", "Mit oder ohne Ratsinformationssystem", "Brauchen wir dafür mandari Session?", "Probephase anfragen", 'href="/preise/?fuer=verwaltung&amp;voice=minutes#rechner"', '"@type":"FAQPage"', '"@type":"SoftwareApplication"'],
               "/kommunen/": ["Sitzungsdienst ohne Medienbrüche.", "Zwei Wege zur Anbindung", "Pilotkommunen gestalten mit.", 'href="/ratsinformationssystem/"', 'href="/sitzungsmanagement/"'],
               "/ratsinformationssystem/": ["Was ist ein Ratsinformationssystem?", "Welcher Begriff meint was?", "Offen über OParl", "Häufige Fragen zum Ratsinformationssystem", "https://docs.mandari.de/insight/oparl-api/", '"@type":"FAQPage"', '"@type":"SoftwareApplication"', 'href="/oparl-schnittstelle/"'],
               "/sitzungsmanagement/": ["Was ist Sitzungsmanagement?", "Was mandari Session leistet", "Häufige Fragen zum Sitzungsmanagement", '"@type":"FAQPage"', '"@type":"SoftwareApplication"'],
               "/buergerinformationssystem/": ["Was ist ein Bürgerinformationssystem?", "Zwei Wege ins Bürgerportal", "Häufige Fragen zum Bürgerinformationssystem", 'href="/insight/"', '"@type":"FAQPage"'],
               "/oparl-schnittstelle/": ["Was ist OParl?", "Was die Schnittstelle liefert", "Häufige Fragen zur OParl-Schnittstelle", "https://docs.mandari.de/session/oparl-api/", '"@type":"FAQPage"'],
               "/migration/": ["Bestandsaufnahme"],
-              "/roadmap/": ["Verbindlichkeitsstufen", "Pilotbetrieb", "Aus dem Marktvergleich: in Prüfung", "Stand 20. November 2026", "Was kostet das? Kosten von Vorlagen", "Vorlagen in einfacher Sprache", "Hybride und digitale Sitzungen nach Landesrecht"],
+              "/roadmap/": ["Was als Nächstes kommt", "Pilotbetrieb", "In Prüfung, noch ohne Termin", "Stand 26. November 2026", "Was sich zuletzt geändert hat", "Was wir bewusst nicht bauen"],
               "/vergabe/": ["Beschaffung und Prüfung", "Vertragsgrundlagen"],
               "/unternehmen/": ["Unser Wertekompass", "Angaben zum Unternehmen", "Lernen wir uns kennen."],
               "/presse/": ["Kurzprofil", "Fakten und Kennzahlen", "383.983", "Logo-Paket herunterladen"],
@@ -147,7 +147,7 @@ jobs:
               "/releases/mandari-0-11-1/": ["Sicherheitskorrekturen", "v0.11.1", "Neuere Version"],
               "/releases/mandari-0-11/": ["Sitzungsdienst", "v0.11.0", "Vorherige Version"],
               "/releases/mandari-0-9-beta/": ["Tombstones", "v0.9.0-beta"],
-              "/trust/": ["Unterauftragsverarbeiter", 'id="subprocessors"', "Prüfungen und Nachweise"],
+              "/trust/": ["Unterauftragsverarbeiter", 'id="subprocessors"', "Unterlagen und Nachweise"],
               "/transparenz/": ["Transparenzbericht", "Reichweite des Bürgerportals", "383.983", "Stand 18. November 2026"],
               "/impressum/": ["Impressum", "AGPL-3.0-or-later"],
               "/datenschutz/": ["Datenschutz"],
@@ -182,12 +182,12 @@ jobs:
           stellen = [releases.find(f">{t}</a>") for t in ("mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1", "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)")]
           if -1 in stellen or stellen != sorted(stellen):
               errors.append("/releases/: neueste Version steht nicht zuerst")
-          # Kopfzeile: „Für Bürger:innen“ im Produkte-Menü, „Bürgerportal“ genau einmal als direkter Link,
+          # Kopfzeile: „Ratsinformationen für Bürger:innen“ (Zweck von Insight) im Produkte-Menü, „Bürgerportal“ genau einmal als direkter Link,
           # mobil ein Slide-Menü als modaler Dialog
           kopf = c.get("/preise/").content.decode("utf-8")
           kopf = kopf[kopf.find('role="banner"'):kopf.find('role="main"')]
-          if kopf.count('href="/produkte/#insight"') != 2 or kopf.count("Für Bürger:innen") != 2:
-              errors.append("Kopfzeile: 'Für Bürger:innen' fehlt im Produkte-Menü (Desktop und mobil)")
+          if kopf.count('href="/produkte/#insight"') != 2 or kopf.count("Ratsinformationen für Bürger:innen") != 2:
+              errors.append("Kopfzeile: 'Ratsinformationen für Bürger:innen' fehlt im Produkte-Menü (Desktop und mobil)")
           if kopf.count("Bürgerportal") != 1 or kopf.count('href="/insight/"') != 1:
               errors.append("Kopfzeile: 'Bürgerportal' nicht genau einmal als direkter Link")
           if 'role="dialog" aria-modal="true"' not in kopf or 'aria-controls="mobilmenue"' not in kopf:
