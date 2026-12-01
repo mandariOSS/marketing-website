@@ -12,8 +12,9 @@ Session und Fraktions-Flat: Vorschlag vom 25.11.2026 nach dem Wettbewerbsranking
 geschaeft/preisuebersicht/WETTBEWERB_RANKING_2026-10.md); vor der Veröffentlichung von Sven freizugeben.
 
 mandari Work: Fraktionen wählen ihre Größe (gewählte Mandatsträger:innen). Die Stufen gelten ab dem 01.01.2027 für
-alle Abos (Sven 30.11.2026), bis dahin der bisherige Preis für jede Fraktion (``work_bisher``), den der Rechner bis
-zum 31.12.2026 dazu nennt; er schaltet am Stichtag ohne neuen Deploy um.
+alle Abos (Sven 30.11.2026). Bei Buchung bis zum 31.12.2026 gilt noch der bisherige Preis für jede Fraktion
+(``work_bisher``, Sven 01.12.2026: Hinweis zu den Stufen); der Rechner nennt ihn bis dahin und schaltet am Stichtag
+ohne neuen Deploy um.
 
 Alle Preise brutto inklusive 19 % MwSt. Ohne JavaScript bleibt die Preistabelle unter dem Rechner sichtbar.
 """

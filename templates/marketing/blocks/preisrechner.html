@@ -120,7 +120,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <p><span class="rechner-betrag" x-text="eur(workBetrag)"></span> <span class="m-text" x-text="workEinheit"></span></p>
                         <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(workBetrag))"></span> netto zzgl. 19 % USt</p>
                         <p class="mt-3 text-base m-text">Unbegrenzt viele Mitglieder, 25 Gäste inklusive.</p>
-                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Bis zum 31. Dezember 2026 zahlt jede Fraktion <span x-text="d.work.bisher ? eur(d.work.bisher.monat) : ''"></span> im Monat oder <span x-text="d.work.bisher ? eur(d.work.bisher.jahr) : ''"></span> im Jahr. Ab dem 1. Januar 2027 gelten die Stufen nach Größe, auch für laufende Abos.</p>
+                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Bei einer Buchung bis zum 31. Dezember 2026 berechnen wir noch <span x-text="d.work.bisher ? eur(d.work.bisher.monat) : ''"></span> im Monat oder <span x-text="d.work.bisher ? eur(d.work.bisher.jahr) : ''"></span> im Jahr, gleich für jede Größe. Danach gelten die Stufen; laufende Abos wechseln mit dem nächsten Abrechnungszeitraum, wenn Sie im Kundenportal zustimmen.</p>
                     </div>
                     <div class="mt-6"><a class="btn-primary" :href="d.links.work" x-text="d.work.aufruf">{{ rechner_daten.work.aufruf }}</a></div>
                 </div>

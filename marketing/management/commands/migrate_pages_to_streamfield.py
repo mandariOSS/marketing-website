@@ -773,19 +773,23 @@ def get_marketing_definitions() -> dict:
                                      "Storage Boxen in Falkenstein und Helsinki (Finnland, EU).",
                                      ort="Gunzenhausen", stand="Deutschland")),
                     m.gruppe("KI-Funktionen",
-                             m.zeile("Seeweb S.r.l. (Regolo)", "KI-Assistent in mandari Work und im Bürgerportal, "
+                             m.zeile("Scaleway SAS", "KI-Funktionen in mandari Work, KI-Recherche im Bürgerportal und "
                                      "Ortsangaben aus öffentlichen Vorlagen für die Karte. Nur auf Aufruf der "
                                      "Nutzer:innen, je Organisation abschaltbar. Verarbeitung in Rechenzentren in "
-                                     "Italien (EU).", ort="Frosinone", stand="Italien (EU)"),
+                                     "Paris (EU). Anfragen und Antworten werden nicht gespeichert, außer bei "
+                                     "seltenen technischen Fehlern bis zu zwei Wochen.", ort="Paris",
+                                     stand="Frankreich (EU)"),
                              m.zeile("Anthropic, PBC", "Zusammenfassungen und Kostenangaben öffentlicher "
-                                     "Ratsdokumente im Bürgerportal über die Claude API. Übermittelt werden nur Texte "
+                                     "Ratsdokumente im Bürgerportal und Prüfung ihrer Ortsangaben über die Claude "
+                                     "API. Übermittelt werden nur Texte "
                                      "öffentlicher Dokumente der Kommunen, keine Angaben über Besucher:innen und keine "
                                      "Daten aus mandari Work oder Session. Verarbeitung weltweit, auch in den USA.",
                                      ort="San Francisco", stand="USA")),
                     m.gruppe("Zahlung und Rechnung",
-                             m.zeile("Mollie B.V.", "Zahlungsabwicklung für mandari Work: Name, E-Mail, Zahlungs- und "
-                                     "Mandatsdaten.", ort="Amsterdam", stand="Niederlande (EU)"),
-                             m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung.",
+                             m.zeile("Qonto SA", "Geschäftskonto. Um Zahlungen den Rechnungen zuzuordnen, ruft das "
+                                     "Kundenportal die Zahlungseingänge ab (Name und IBAN der zahlenden Stelle, "
+                                     "Betrag, Datum, Verwendungszweck).", ort="Paris", stand="Frankreich (EU)"),
+                             m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung (lexware office).",
                                      ort="Freiburg", stand="Deutschland")),
                 ],
                 spalten=["Dienstleister", "Wofür", "Sitz"],
@@ -803,7 +807,7 @@ def get_marketing_definitions() -> dict:
                 "Betrieb und Sicherung",
                 "<p>mandari läuft auf Servern der Hetzner Online GmbH. Hetzner ist nach ISO/IEC 27001:2022 "
                 "zertifiziert, Dedicated Server, Storage Box und Object Storage sind nach BSI C5:2020 (Typ 2) "
-                "testiert. Das gilt für die Dienste von Hetzner, nicht für unseren eigenen Betrieb. PostgreSQL, Redis "
+                "testiert. Das gilt für die Dienste von Hetzner, nicht für unseren eigenen Betrieb. PostgreSQL, Valkey "
                 "und Elasticsearch betreiben wir selbst.</p>"
                 "<p>Alle Datenbanken sichern wir täglich. Jede Sicherung bleibt 30 Tage erhalten, verschlüsselt und "
                 "getrennt vom laufenden System, und ob die Wiederherstellung klappt, testen wir regelmäßig. Betreiben "
@@ -1551,7 +1555,7 @@ def get_legal_definitions() -> dict:
             ("richtext_section", {
                 "header": hdr(title="KI-Komponenten"),
                 "background": "gray",
-                "body": "<p>Die KI-Funktionen nutzen zwei Anbieter:</p><ul><li><strong>Regolo</strong> (Seeweb S.r.l., Italien): Sprachmodelle mit offenen Gewichten (Open-Weight-LLMs) für den KI-Assistenten in mandari Work und im Bürgerportal und für Ortsangaben aus öffentlichen Vorlagen, Verarbeitung in Rechenzentren in Italien (EU), nur auf Aufruf der Nutzer:innen</li><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente, Verarbeitung weltweit, auch in den USA</li></ul><p>Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
+                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente</li><li><strong>Scaleway Generative APIs</strong> (Scaleway SAS, Frankreich) mit Sprachmodellen mit offenen Gewichten (Open-Weight-LLMs: GLM 5.3, DeepSeek V4.1 Flash, gpt-oss-120b): KI-Recherche und Ortsangaben im Bürgerportal, KI-Funktionen in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; Scaleway in Rechenzentren in Paris (Frankreich, EU). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
             }),
             ("richtext_section", {
                 "header": hdr(title="Software-Lizenzen"),
