@@ -146,7 +146,8 @@ class SeedTests(SimpleTestCase):
 
     def test_fusszeile_nennt_die_sachseiten_unter_dem_ratsinformationssystem(self):
         html = render_to_string("components/footer.html", {})
-        produkte = html[html.find('id="fuss-produkte"'):html.find('id="fuss-loesungen"')]
+        # Seit 25.11.2026 in der Spalte „Lösungen“ (unter „Produkte“ stehen die vier Produkte mit Namen)
+        produkte = html[html.find('id="fuss-loesungen"'):html.find('id="fuss-ressourcen"')]
         ziele = ["/ratsinformationssystem/", "/sitzungsmanagement/", "/buergerinformationssystem/",
                  "/oparl-schnittstelle/"]
         stellen = [produkte.find(f'href="{ziel}"') for ziel in ziele]

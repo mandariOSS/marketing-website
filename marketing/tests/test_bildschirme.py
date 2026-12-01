@@ -174,25 +174,25 @@ class SeitenTests(TestCase):
         self.assertEqual(antwort.status_code, 200, url)
         return antwort.content.decode("utf-8")
 
-    def test_startseite_fuehrt_eine_sitzung_durch_die_drei_produkte(self):
+    def test_startseite_fuehrt_eine_sitzung_durch_die_vier_produkte(self):
         html = self.seite("/")
-        self.assertIn("Eine Ratssitzung, drei Blickwinkel.", html)
+        self.assertIn("Eine Ratssitzung, vier Blickwinkel.", html)
         halte = re.findall(r'<li class="weg-halt produkt-(\w+)">', html)
-        self.assertEqual(halte, ["session", "work", "insight"])
-        for name in ("session-tagesordnung", "work-start", "insight-beschluesse"):
+        self.assertEqual(halte, ["session", "work", "voice", "insight"])
+        for name in ("session-tagesordnung", "work-start", "voice-editor", "insight-beschluesse"):
             self.assertIn(f"images/bildschirme/{name}-", html)
         # Die Zahlen des Bürgerportals stehen mit ihrem Stand im Satz, nicht als Platzhalter
         self.assertNotIn("[kommunen]", html)
         self.assertRegex(html, r"aus \d+ Kommunen durchsuchbar")
         self.assertRegex(html, r"Stand \d{1,2}\. \w+ 20\d\d")
         # Jeder Halt führt auf die Seite seines Produkts
-        for ziel in ('href="/kommunen/"', 'href="/fraktionen/"', 'href="/insight/"'):
+        for ziel in ('href="/kommunen/"', 'href="/fraktionen/"', 'href="/voice/"', 'href="/insight/"'):
             self.assertIn(ziel, html)
 
     def test_bildschirme_haben_groesse_text_und_herkunft(self):
         html = self.seite("/")
         bilder = re.findall(r'<figure class="schirm".*?</figure>', html, re.S)
-        self.assertEqual(len(bilder), 3)
+        self.assertEqual(len(bilder), 4)  # Session, Work, Voice, Insight
         for bild in bilder:
             self.assertRegex(bild, r'<source type="image/avif" srcset="[^"]+" sizes="[^"]+">')
             self.assertRegex(bild, r'width="\d+" height="\d+" alt="[^"]{20,}" loading="lazy"')

@@ -123,6 +123,8 @@ def get_marketing_definitions() -> dict:
     from marketing import seeds_muster as m  # Abschnittsmuster (Musterkatalog)
     from marketing import seeds_ris  # Sachseite /ratsinformationssystem/
     from marketing import seeds_buergerinformationssystem, seeds_oparl, seeds_sitzungsmanagement  # Sachseiten (#939)
+    from marketing import preisrechner, seeds_voice  # Preisrechner, Produktseite /voice/ und Preise von Voice
+    from marketing import seeds_vergleich_voice  # /vergleich/mandari-voice/ und Einzelvergleiche von Voice
     from marketing.seeds_unternehmen import get_company_page_definitions
 
     return {
@@ -189,76 +191,73 @@ def get_marketing_definitions() -> dict:
         ],
 
         # ════════════════════════════════════════════════════════════
-        # /preise/ — Insight + Work + Session
+        # /preise/ — Insight + Work + Session + Voice (Preise von Voice in marketing/seeds_voice.py)
         # ════════════════════════════════════════════════════════════
         "preise": [
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Faire Preise für", "title_highlight": "faire Demokratie.",
-                "subline": "Das Bürgerportal ist kostenlos, mandari Work hat einen festen Preis je Fraktion, "
-                            "mandari Session kalkulieren wir je Kommune. Ohne versteckte Kosten, ohne Anbieterbindung.",
+                "subline": "Das Bürgerportal ist kostenlos, mandari Work hat feste Preise nach Größe der Fraktion, "
+                            "mandari Session und mandari Voice haben feste Preise nach Einwohnerzahl. Ohne "
+                            "versteckte Kosten, ohne Anbieterbindung.",
                 "subline_secondary": "",
-                "ctas": [cta(WORK_AUFRUF, WORK_AUFRUF_URL, "zap", "primary"),
+                "ctas": [cta("Preis berechnen", f"#{preisrechner.ANKER}", "", "primary"),
                          cta("Erstgespräch vereinbaren", "/kontakt/#termin", "calendar", "secondary")],
                 "background_color": "primary",
             }),
-            # Die eine erlaubte Rasterstelle der Seite: drei gleichrangige Preisstufen
-            ("pricing_table", {
-                "header": hdr(title="Was mandari kostet", align="center",
-                              subline="Alle Preise inkl. 19 % MwSt."),
-                "tiers": [
-                    {"color": "green", "name": "mandari Insight", "subtitle": "Bürgerportal",
-                     "badge": "Immer kostenlos", "price_main": "0 €", "price_unit": "für immer",
-                     "price_note": "Finanziert über mandari Work und mandari Session",
-                     "description": "Öffentlicher Zugang zu Ratsinformationen: ohne Anmeldung, ohne Tracking, ohne Limit.",
-                     "features": [bullet("Volltextsuche und Karte"), bullet("KI-Zusammenfassungen für ausgewählte Kommunen"),
-                                  bullet("Abstimmungsverhalten einsehen"), bullet("Keine Anmeldung nötig"),
-                                  bullet("Selbstbetrieb möglich")],
-                     "is_highlighted": False, "cta_label": "Bürgerportal öffnen", "cta_url": "/insight/"},
-                    {"color": "primary", "name": "mandari Work", "subtitle": "Für Fraktionen und Gruppen, ein Preis je Organisation",
-                     "badge": "Offene Beta", "price_main": "39,90 €", "price_unit": "/Monat inkl. MwSt.",
-                     "price_net": "33,53 € netto zzgl. 19 % USt",
-                     "price_alt": "oder 399 € pro Jahr (335,29 € netto) – zwei Monate gespart",
-                     "price_note": "",
-                     "description": "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand recherchieren.",
-                     "features": [bullet("Alle Ratsdaten aus dem Bürgerportal"), bullet("Arbeitsbereiche und Notizen im Team"),
-                                  bullet("Anträge mit Vorlagen, Fristen und Freigaben"),
-                                  bullet("Fraktionssitzungen, interne Abstimmungen und Termine"),
-                                  bullet("KI-gestützte Recherche"), bullet("Unbegrenzt viele Mitglieder"),
-                                  bullet("25 Gäste inklusive, etwa für Koalitionspartner"),
-                                  bullet("Support per E-Mail mit Vorrang")],
-                     "is_highlighted": True, "cta_label": WORK_AUFRUF, "cta_url": WORK_AUFRUF_URL},
-                    {"color": "blue", "name": "mandari Session", "subtitle": "Für Verwaltungen",
-                     "badge": "Pilotphase", "price_main": "Individuell",
-                     "price_note": "Staffel nach Einwohnerzahl, Einrichtung einmalig, alle Module und das Bürgerportal inklusive. Öffentliche Preisliste in Vorbereitung.",
-                     "description": "Der Sitzungsdienst Ihrer Verwaltung in einem System, von der Tagesordnung bis zur Niederschrift.",
-                     "features": [bullet("Sitzungsplanung und Tagesordnung", "calendar-clock"),
-                                  bullet("Einladungen digital und auf Papier", "mail"),
-                                  bullet("Vorlagen und Niederschrift", "file-text"),
-                                  bullet("Sitzungsgeld und Aufwandsentschädigung", "banknote"),
-                                  bullet("Veröffentlichung nach OParl", "file-json"),
-                                  bullet("Übernahme aus dem bisherigen System", "users")],
-                     "is_highlighted": False, "cta_label": "Angebot anfragen", "cta_url": "/kontakt/?subject=Session-Angebot"},
-                ],
+            # Muster 3: alle Produkte in einer Liste (Reihenfolge wie überall), je Zeile Zielgruppe und Preis;
+            # kurz vor dem Rechner, damit die Seite nie zweimal dasselbe Muster hintereinander zeigt
+            m.register(
+                "Alle Produkte auf einen Blick",
+                [m.gruppe(
+                    "",
+                    m.zeile("mandari Session", "Der Sitzungsdienst Ihrer Verwaltung in einem System, von der "
+                            "Tagesordnung bis zur Niederschrift. Bürgerportal und Übernahme aus dem bisherigen "
+                            "System inklusive.", url="/kommunen/", ort="für Verwaltungen",
+                            stand=f"ab {seeds_voice.euro(preisrechner.SESSION['XS'][0])} im Monat", status="zahl"),
+                    m.zeile("mandari Work", "Sitzungen im Team vorbereiten, Anträge führen, im ganzen Bestand "
+                            "recherchieren. Unbegrenzt viele Mitglieder, 25 Gäste inklusive.", url="/fraktionen/",
+                            ort="für Fraktionen und Gruppen",
+                            stand=preisrechner.work_ab(), status="zahl"),
+                    m.zeile("mandari Insight", "Ratsinformationen durchsuchen und verstehen: ohne Anmeldung, ohne "
+                            "Tracking, ohne Limit.", url="/produkte/#insight", ort="für Bürger:innen",
+                            stand="kostenlos", status="zahl"),
+                    seeds_voice.uebersicht_zeile(),
+                )],
+                spalten=["Produkt", "Was es leistet", "Preis inkl. MwSt."],
+                subline="Jedes Produkt einzeln buchbar. Wer mandari Session und mandari Voice zusammen nutzt, "
+                        f"zahlt für die laufenden Kosten von Voice {seeds_voice.NACHLASS_SESSION} weniger.",
+                anchor="produkte",
+            ),
+            # Preisrechner: wer nutzt mandari, Einwohnerzahl, Produkte → Preis im Monat, im Jahr und einmalig
+            # (marketing/preisrechner.py). Ersetzt die vier Preiskarten (Sven 25.11.2026: „alles andere als einfach“).
+            ("preisrechner", {
+                "header": m.kopf("Was kostet mandari für Sie?",
+                                 "Drei Angaben, dann steht Ihr Preis da. Alle Preise inklusive 19 % MwSt.",
+                                 preisrechner.ANKER),
+                "note": "<p>Monatspreise bei Jahresvertrag, der Jahrespreis entspricht zehn Monatspreisen. "
+                        "Landkreise zählen eine Klasse unter ihrer Einwohnerzahl, ab 500.000 Einwohner:innen erstellen "
+                        "wir ein Angebot. Immer dabei: unbegrenzt viele Nutzer:innen, Betrieb in Deutschland, "
+                        f"Sicherung, Updates und Support; bei mandari Voice alle Gremiensitzungen ({seeds_voice.GREMIEN}).</p>",
             }),
             # Muster 3 als Preisliste
             m.register(
                 "Zusatzleistungen",
                 [
-                    m.gruppe("Monatlich kündbar",
-                             m.zeile("Eigene Domain", "Ihr Arbeitsportal unter eigener Adresse, z. B. mandari.fraktion.de – "
-                                     "die Einrichtung übernehmen wir. Monatlich kündbar zum Monatsende.",
-                                     stand="5,00 € im Monat", status="zahl")),
-                    m.gruppe("Zusatzleistungen auf Anfrage, Abrechnung nach Angebot",
+                    m.gruppe("mandari Work",
+                             m.zeile("Eigene Domain", "Ihr Arbeitsportal unter eigener Adresse, z. B. mandari.fraktion.de, "
+                                     "die Einrichtung übernehmen wir.", ort="monatlich kündbar",
+                                     stand=f"{seeds_voice.euro(preisrechner.WORK_DOMAIN)} im Monat", status="zahl"),
                              m.zeile("Schulung digital", "Online-Schulung für Ihre Fraktion, Termin nach Absprache.",
                                      stand="ab 250 €", status="zahl"),
                              m.zeile("Schulung vor Ort", "Präsenz-Schulung bei Ihnen, inklusive Vor- und Nachbereitung.",
                                      stand="ab 500 €", status="zahl"),
                              m.zeile("Einrichtungsassistent", "Wir richten mandari Work komplett für Sie ein: Struktur, "
                                      "Mitglieder, Vorlagen.", stand="ab 99 €", status="zahl")),
+                    seeds_voice.zusatz_gruppe(),
                 ],
                 spalten=["Leistung", "Was enthalten ist", "Preis inkl. MwSt."],
-                subline="Erweitern Sie mandari Work bei Bedarf. Alle Preise brutto inklusive Mehrwertsteuer.",
+                subline="Was zu mandari Work und mandari Voice dazukommen kann. Alle Preise inklusive 19 % MwSt.",
                 anchor="addons",
             ),
             ("feature_matrix", {
@@ -316,11 +315,11 @@ def get_marketing_definitions() -> dict:
                     {"question": "Warum ist das Bürgerportal kostenlos?",
                      "answer": "<p>Der Zugang zu kommunalpolitischen Informationen gehört allen. Das Bürgerportal finanziert sich über mandari Work und mandari Session, so bleibt es für Bürger:innen dauerhaft kostenlos.</p>"},
                     {"question": "Wie viele Personen können mit mandari Work arbeiten?",
-                     "answer": "<p><strong>Alle Mitglieder Ihrer Organisation, ohne Obergrenze.</strong> Ob Ihre Fraktion 3 oder 30 Mandatsträger:innen hat, dazu Mitarbeitende und sachkundige Bürger:innen: Der Preis bleibt gleich.</p><p>Dazu kommen <strong>25 Gäste inklusive</strong>. Gäste sind Personen außerhalb Ihrer Organisation, etwa aus einer Koalitionsfraktion oder Fachleute für ein Thema. Sie sehen nur, was Sie für sie freigeben. Brauchen Sie mehr, sprechen Sie uns an.</p>"},
+                     "answer": "<p><strong>Alle Mitglieder Ihrer Organisation, ohne Obergrenze.</strong> Mitarbeitende und sachkundige Bürger:innen sind ohne Aufpreis dabei. Ab Version 1.0 richtet sich der Preis nach der Zahl der gewählten Mandatsträger:innen Ihrer Fraktion: bis 9, 10 bis 24 oder ab 25. Bis dahin zahlt jede Fraktion den Beta-Preis.</p><p>Dazu kommen <strong>25 Gäste inklusive</strong>. Gäste sind Personen außerhalb Ihrer Organisation, etwa aus einer Koalitionsfraktion oder Fachleute für ein Thema. Sie sehen nur, was Sie für sie freigeben. Brauchen Sie mehr, sprechen Sie uns an.</p>"},
                     {"question": "Können wir mandari Work vorab ausprobieren?",
                      "answer": "<p>Ja. In der <a href=\"https://demo.mandari.de/\">Demo</a> arbeiten Sie sofort mit den Daten einer erfundenen Stadt, mit einem Klick und ohne Registrierung. Möchten Sie mandari Work mit Ihrer eigenen Fraktion kennenlernen, vereinbaren wir auf Wunsch eine Testphase von bis zu 14 Tagen.</p>"},
                     {"question": "Sind die Preise inkl. MwSt.?",
-                     "answer": "<p>Ja, alle hier genannten Preise verstehen sich inkl. 19 % deutscher Mehrwertsteuer. Für Angebotsvergleiche in Vergabeverfahren weisen wir den Nettopreis zusätzlich aus, zum Beispiel 39,90 € brutto entsprechen 33,53 € netto.</p>"},
+                     "answer": "<p>Ja, alle hier genannten Preise verstehen sich inkl. 19 % deutscher Mehrwertsteuer. Für Angebotsvergleiche in Vergabeverfahren weisen wir den Nettopreis zusätzlich aus, zum Beispiel 49,90 € brutto entsprechen 41,93 € netto.</p>"},
                     {"question": "Wie verdient mandari Geld?",
                      "answer": "<p>Mit dem Betrieb in unseren Rechenzentren, mit Betreuungsverträgen für Kommunen, die mandari selbst betreiben, und mit Einführung und Schulung. Der Code bleibt in jedem Fall frei.</p>"},
                     {"question": "Was kostet mandari, wenn wir es selbst betreiben?",
@@ -378,8 +377,17 @@ def get_marketing_definitions() -> dict:
                                   "und kostenlos.",
                                   fakten=[("Für", "Bürger:innen"), ("Stand", "Im Einsatz")],
                                   link_label="Bürgerportal öffnen", link_url="/insight/", anchor="insight"),
+                    # Bildschirm folgt (baender.PRODUKTE["voice"]); bis dahin stehen die Eckdaten in der Kennfläche
+                    m.produktbild("voice", "mandari Voice",
+                                  "Nach der Sitzung liegt der Entwurf bereit: mandari Voice macht aus der Aufnahme eine "
+                                  "Niederschrift mit Namen und überträgt die Sitzung auf Wunsch live mit Untertiteln.",
+                                  fakten=[("Für", "Verwaltungen und ihre Gremien"), ("Stand", "Pilotphase"),
+                                          ("Bausteine", "Minutes, Stream, Live, Connect, Bridge"),
+                                          ("Läuft", "neben jedem Ratsinformationssystem oder ganz ohne")],
+                                  link_label="mandari Voice ansehen", link_url="/voice/", anchor="voice"),
                 ],
-                subline="Drei Produkte für die drei Seiten der Ratsarbeit. Einzeln stark, zusammen ein System.",
+                subline="Session für die Verwaltung, Work für die Fraktionen, Insight für die Öffentlichkeit und Voice "
+                        "für die Sitzung selbst. Einzeln stark, zusammen ein System.",
                 anchor="heute",
                 # Weitere Werkzeuge kündigen wir nicht auf den Produktseiten an; was geplant ist, steht in der Roadmap.
                 # Textlinks zu den Sachseiten (#939)
@@ -393,8 +401,9 @@ def get_marketing_definitions() -> dict:
                 "Ein Fundament für alles",
                 [
                     m.begriff("Ein Datenbestand",
-                              "Sitzungen, Vorlagen, Beschlüsse und Dokumente liegen einmal vor. Jedes Produkt arbeitet auf "
-                              "demselben Stand – ohne Export, ohne Abgleich."),
+                              "Sitzungen, Vorlagen, Beschlüsse und Dokumente liegen einmal vor. Session, Work und "
+                              "Insight arbeiten auf demselben Stand – ohne Export, ohne Abgleich. mandari Voice läuft "
+                              "eigenständig und holt sich, was es braucht, über OParl."),
                     m.begriff("Offene Standards",
                               "Öffentliche Ratsdaten stehen über OParl 1.1 bereit; Beschlüsse, Berichte und Sitzungsgeld "
                               "exportieren Sie als CSV und JSON.",
@@ -413,9 +422,11 @@ def get_marketing_definitions() -> dict:
             ),
             ("feature_matrix", {
                 "header": hdr(title="Welches Modul kann was?", anchor_id="funktionen",
-                              subline="Alle Funktionen der drei Produkte, Stand November 2026. Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
+                              subline="Alle Funktionen von Session, Work und Insight, Stand November 2026. Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
                 "columns": ["Insight (Bürgerportal)", "Work (Fraktionen)", "Session (Verwaltung)"],
                 "show_legend": True,
+                # eingeklappt: die Seite bleibt kurz, Vergabe- und Themenseiten verweisen weiter auf #funktionen
+                "aufklappbar": True,
                 "groups": [
                     fgroup("Sitzungsdienst",
                         frow("Sitzungsplanung und Tagesordnung", cell("yes", "Anzeige"), cell("partial", "Vorbereitung und Notizen"), cell("yes")),
@@ -487,7 +498,7 @@ def get_marketing_definitions() -> dict:
                         frow("Externer Penetrationstest", cell("planned", "2027"), cell("planned", "2027"), cell("planned", "2027")),
                     ),
                 ],
-                "footnote": "<p>Geplante Funktionen mit Zeitraum finden Sie in der <a href=\"/roadmap/\">Roadmap</a> und als Issues auf <a href=\"https://github.com/mandariOSS/mandari/issues\">GitHub</a>. Wie sich das zu etablierten Ratsinformationssystemen verhält, zeigt der <a href=\"/vergleich/\">RIS-Vergleich</a>. Details zu jeder Funktion in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>",
+                "footnote": "<p>Übertragung, Live-Untertitel und den Entwurf der Niederschrift aus der Aufnahme leistet <a href=\"/voice/\">mandari Voice</a>, verbunden mit Session oder neben jedem anderen Ratsinformationssystem.</p><p>Geplante Funktionen mit Zeitraum finden Sie in der <a href=\"/roadmap/\">Roadmap</a> und als Issues auf <a href=\"https://github.com/mandariOSS/mandari/issues\">GitHub</a>. Wie sich das zu etablierten Ratsinformationssystemen verhält, zeigt der <a href=\"/vergleich/\">RIS-Vergleich</a>. Details zu jeder Funktion in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>",
             }),
             # Muster 3: Schnittstellen mit Stand statt sechs Kärtchen
             m.register(
@@ -620,8 +631,10 @@ def get_marketing_definitions() -> dict:
             ),
             m.einladung(
                 "Starten Sie mit Ihrer Fraktion.",
-                "39,90 € im Monat inklusive Mehrwertsteuer, pauschal für die ganze Fraktion. Alle Mitglieder, "
-                "Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
+                f"Ab dem 1. Januar 2027 {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
+                + (f", bis dahin {seeds_voice.euro(preisrechner.WORK_BISHER[0])} für jede Fraktion"
+                   if preisrechner.work_bisher() else "")
+                + ". Alle Mitglieder, Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
                 WORK_AUFRUF, WORK_AUFRUF_URL,
                 link_label="Preise und Zusatzleistungen ansehen", link_url="/preise/",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Gespräch", "per Video, am Telefon oder in Münster", ""),
@@ -711,185 +724,157 @@ def get_marketing_definitions() -> dict:
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "Trust Center", "title_highlight": "",
-                "subline": "Auftragsverarbeitung, Unterauftragsverarbeiter, Betrieb und Sicherung: alles, was Datenschutz und IT vor einer Entscheidung prüfen, an einem Ort.",
-                "subline_secondary": "Für Datenschutzbeauftragte, IT-Leitungen und Vergabestellen.",
+                "subline": "Was Datenschutz, IT und Vergabestelle vor einer Entscheidung wissen wollen, finden sie "
+                           "hier: unsere Verträge und Dienstleister, wie wir mandari betreiben und was wir nachweisen "
+                           "können.",
+                "subline_secondary": "",
                 "ctas": [cta("Muster-AVV ansehen", "/avv/", "file-signature", "primary"),
-                         cta("Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht", "message-square", "outline")],
+                         cta("Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht", "message-square",
+                             "outline")],
                 "background_color": "primary",
             }),
-            # Eckdaten: stehen auf der Dokumentseite (marketing/dokument.html) in der Randspalte
-            ("trust_banner", {"color": "primary", "items": [
-                trust_item("map-pin", "Hosting", "Betrieb in Deutschland"),
-                trust_item("lock", "Verschlüsselung", "TLS 1.3, gespeicherte Arbeitsinhalte mit AES-256"),
-                trust_item("database-backup", "Sicherung", "täglich, 30 Tage, in Deutschland und Finnland (EU)"),
-                trust_item("file-signature", "AVV", "nach Art. 28 DSGVO"),
-            ]}),
-            # ── 01 · AVV ─────────────────────────────────────────────
-            ("numbered_article", {
-                "number": "1", "anchor": "dpa",
-                "title": "Auftragsverarbeitung (AVV)",
-                "body": (
-                    "<p><strong>mandari schließt mit jeder buchenden Organisation und jeder Kommune einen "
-                    "Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO ab.</strong> Der Vertrag regelt "
-                    "Gegenstand und Dauer der Verarbeitung, Datenkategorien, Pflichten des Auftragsverarbeiters, "
-                    "Unterauftragsverhältnisse, Löschung nach Vertragsende und Ihre Kontrollrechte. "
-                    "Den vollständigen Mustertext können Sie vorab prüfen: "
-                    "<a href=\"/avv/\">Muster-AVV online lesen</a>. Die Anlagen liegen in der Dokumentation: "
-                    "<a href=\"https://docs.mandari.de/datenschutz/tom/\">Technische und organisatorische Maßnahmen</a>, "
-                    "<a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept und Aufbewahrungsfristen</a>, "
-                    "<a href=\"https://docs.mandari.de/datenschutz/avv-muster/\">Muster-AVV für mandari Session</a>.</p>"
-                    "<h3>Technische und organisatorische Maßnahmen (Kurzübersicht)</h3>"
-                    "<ul>"
-                    "<li>Verschlüsselung sensibler Inhalte mit AES-256-GCM, organisationsspezifische Schlüssel</li>"
-                    "<li>Transportverschlüsselung (TLS) für alle Verbindungen</li>"
-                    "<li>Tägliche Sicherungen, 30 Tage aufbewahrt</li>"
-                    "<li>Zugriff nur über Rollen und Rechte</li>"
-                    "<li>Betrieb in Rechenzentren in Deutschland, Sicherungen in Deutschland und Finnland (EU)</li>"
-                    "</ul>"
-                ),
-            }),
-            ("disclaimer_box", {
-                "icon": "file-signature", "color": "primary",
-                "body": (
-                    "<p><strong>AVV anfordern:</strong> Schreiben Sie uns eine kurze Mail an "
-                    "<a href=\"mailto:hello@mandari.de?subject=AVV-Anfrage\">hello@mandari.de</a> "
-                    "mit dem Namen Ihrer Organisation. Sie erhalten den unterschriftsreifen AVV "
-                    "als Dokument zurück. Den Mustertext gibt es unter <a href=\"/avv/\">mandari.de/avv</a>.</p>"
-                ),
-            }),
-            # ── 02 · Unterauftragsverarbeiter: Muster 3 innerhalb der Dokumentseite ─
-            ("numbered_article", {
-                "number": "2", "anchor": "subprocessors",
-                "title": "Unterauftragsverarbeiter",
-                "body": (
-                    "<p>Vollständige Liste der Unterauftragsverarbeiter, die wir heute einsetzen. Es gibt keine "
-                    "weiteren, insbesondere keine Tracker und keine Analytics-Dienste. Alle haben ihren Sitz in der EU. "
-                    "Betrieb und Sicherungen bleiben in der EU; den Verarbeitungsort der KI-Funktionen nennen wir in "
-                    "der Zeile zu Nebius.</p>"
-                ),
-            }),
-            m.register(
-                "",
-                [m.gruppe("",
-                    m.zeile("Hetzner Online GmbH", "Betrieb aller Systeme in Rechenzentren in Deutschland, die "
-                            "Dokumentablage zusätzlich im Hetzner-Objektspeicher in Falkenstein. Verschlüsselte "
-                            "Sicherungen auf Hetzner Storage Boxen in Falkenstein (Deutschland) und Helsinki "
-                            "(Finnland, EU). AVV nach Art. 28 DSGVO besteht.",
-                            ort="Industriestr. 25, 91710 Gunzenhausen (DE)"),
-                    m.zeile("Nebius B.V.", "KI-Funktionen über Nebius Token Factory: Zusammenfassungen öffentlicher "
-                            "Ratsdokumente, Ortsangaben aus öffentlichen Vorlagen für die Karte und KI-Recherche im "
-                            "Bürgerportal, KI-Assistent in mandari Work (nur auf Aufruf der Nutzer:innen, auf Wunsch "
-                            "je Organisation abschaltbar). Verarbeitungsort: je nach Modell innerhalb und außerhalb "
-                            "der EU, auch in den USA, laut Liste der Unterauftragsverarbeiter von Nebius.",
-                            ort="Schiphol Boulevard 165, 1118 BG Schiphol (NL/EU)"),
-                    m.zeile("Mollie B.V.", "Zahlungsabwicklung für mandari Work (Name, E-Mail, Zahlungs- und "
-                            "Mandatsdaten).", ort="Keizersgracht 126, 1015 CW Amsterdam (NL/EU)"),
-                    m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung (lexware office).",
-                            ort="Munzinger Str. 9, 79111 Freiburg (DE)"),
-                )],
-                spalten=["Unternehmen und Sitz", "Wofür"],
-                note="<p><strong>Andere KI-Anbieter:</strong> In unserem Betrieb ist heute nur Nebius freigegeben. "
-                     "Ein anderer OpenAI-kompatibler Anbieter lässt sich erst einrichten, wenn wir ihn als Betreiber "
-                     "freigegeben haben; ohne Freigabe bleiben die KI-Funktionen aus. Die Texterkennung (OCR) läuft "
-                     "auf unseren eigenen Systemen, ohne externen Anbieter.</p>"
-                     "<p>Über geplante Änderungen an dieser Liste informieren wir vorab; Sie haben ein "
-                     "Widerspruchsrecht gegen neue Unterauftragsverarbeiter (Details im <a href=\"/avv/\">AVV, Ziff. 7</a>).</p>",
+            # Muster 5b: die Zusagen auf einen Blick (Neufassung 25.11.2026: Muster statt Dokumentseite)
+            m.begriffe(
+                "Auf einen Blick",
+                [
+                    m.begriff("Betrieb in Deutschland",
+                              "Alle Systeme laufen bei der Hetzner Online GmbH in Rechenzentren in Deutschland, ohne "
+                              "CDN mit Drittland-Transfer. Die Sicherungen liegen verschlüsselt in Deutschland und "
+                              "Finnland (EU)."),
+                    m.begriff("Verschlüsselung",
+                              "Jede Verbindung läuft über TLS. Gespeicherte Arbeitsinhalte verschlüsseln wir mit "
+                              "AES-256-GCM, mit einem eigenen Schlüssel für jede Organisation."),
+                    m.begriff("Vertrag nach Art. 28 DSGVO",
+                              "Mit jeder Kommune und jeder buchenden Organisation schließen wir einen "
+                              "Auftragsverarbeitungsvertrag. Den Mustertext können Sie vorher lesen.",
+                              link_label="Muster-AVV lesen", link_url="/avv/"),
+                    m.begriff("KI nur mit Freigabe",
+                              "KI-Funktionen nutzen nur Anbieter, die wir ausdrücklich freigegeben haben. Gibt es keine "
+                              "Freigabe, bleibt die Funktion aus. Die Texterkennung läuft auf unseren eigenen "
+                              "Systemen."),
+                    m.begriff("Nach dem Vertragsende",
+                              "Auf Anfrage exportieren wir Ihre Daten innerhalb von 30 Tagen. Danach löschen wir sie "
+                              "unwiderruflich und vernichten den Schlüssel Ihrer Organisation."),
+                    m.begriff("Selbst nachprüfen",
+                              "Der Code ist öffentlich und steht unter AGPL-3.0. Zu jeder Version gibt es eine "
+                              "Stückliste, und Sicherheitslücken melden Sie über einen festen Weg.",
+                              link_label="Sicherheitslücke melden", link_url="/sicherheit/disclosure/"),
+                ],
+                subline="Das Wichtigste vorab. Die Einzelheiten folgen weiter unten und stehen im Muster-AVV.",
+                anchor="ueberblick",
             ),
-            # ── 03 · Hosting ─────────────────────────────────────────
-            ("numbered_article", {
-                "number": "3", "anchor": "hosting",
-                "title": "Betrieb und Infrastruktur",
-                "body": (
-                    "<p>Alle Systeme laufen bei der Hetzner Online GmbH in deutschen Rechenzentren "
-                    "(kein US-Cloud-Anbieter, kein CDN mit Drittland-Transfer). Hetzner ist nach ISO/IEC 27001:2022 "
-                    "zertifiziert; Dedicated Server, Storage Box und Object Storage von Hetzner sind nach BSI "
-                    "C5:2020 (Typ 2) testiert. Das sind Eigenschaften der Dienste von Hetzner, keine Prüfung "
-                    "unseres eigenen Betriebs.</p>"
-                    "<ul>"
-                    "<li>TLS-Verschlüsselung für alle Verbindungen (Caddy, automatische Zertifikate)</li>"
-                    "<li>Verschlüsselung gespeicherter Arbeitsinhalte: AES-256-GCM mit organisationsspezifischen Schlüsseln</li>"
-                    "<li>PostgreSQL, Redis und Elasticsearch betreiben wir selbst, auf denselben Systemen</li>"
-                    "<li>Die Anwendung ist Open Source (AGPL-3.0) und damit prüfbar</li>"
-                    "<li>Eingesetzte Komponenten mit Lizenzen: <a href=\"https://docs.mandari.de/entwicklung/sbom/\">Software Bill of Materials</a></li>"
-                    "<li>Betriebsmodelle und Selbstbetrieb: <a href=\"https://docs.mandari.de/betrieb/\">Betriebsdokumentation</a></li>"
-                    "</ul>"
-                ),
-            }),
-            # ── 04 · Sicherung: Muster 9a (Zahl im Satz) vor dem Text ─────
-            ("numbered_article", {
-                "number": "4", "anchor": "backup",
-                "title": "Sicherung und Wiederherstellung",
-                "body": (
-                    "<p>Die Sicherungen liegen verschlüsselt und getrennt vom Produktivsystem auf Hetzner Storage Boxen an "
-                    "zwei Standorten: Falkenstein (Deutschland) und Helsinki (Finnland, EU). Betreiben wir für Ihre "
-                    "Verwaltung eine eigene Instanz, sichern wir auf Wunsch ausschließlich in Deutschland. "
-                    "Wiederherstellungen werden regelmäßig getestet.</p>"
-                    "<p>Nach Vertragsende: Datenexport auf Anfrage innerhalb von 30 Tagen, danach unwiderrufliche "
-                    "Löschung inklusive Vernichtung des mandantenspezifischen Schlüssels. Aufbewahrungsfristen und "
-                    "Löschläufe je Mandant stehen im <a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
-                ),
-            }),
-            m.zahlensatz(
-                "Sicherung",
-                "Wir sichern alle Datenbanken <b>täglich</b> und bewahren jede Sicherung <b>30 Tage</b> auf.",
-            ),
-            # ── 05 · Verfügbarkeit ───────────────────────────────────
-            ("numbered_article", {
-                "number": "5", "anchor": "availability",
-                "title": "Verfügbarkeit und Status",
-                "body": (
-                    "<p>Den Betriebszustand sehen Sie jederzeit selbst. Eine Service-Level-Vereinbarung mit "
-                    "Verfügbarkeitszusage, Störungsklassen und Reaktionszeiten kommt mit Version 1.0 "
-                    "(<a href=\"https://github.com/mandariOSS/mandari/issues/93\">Stand im Issue</a>); bis dahin gelten "
-                    "die <a href=\"/agb/\">AGB</a>.</p>"
-                    "<ul>"
-                    "<li>Öffentliche Statusseite: <a href=\"https://status.mandari.de/\">status.mandari.de</a></li>"
-                    "<li>Wartungsfenster kündigen wir vorab an</li>"
-                    "<li>Vorfälle dokumentieren wir im <a href=\"/transparenz/\">Transparenzbericht</a></li>"
-                    "</ul>"
-                ),
-            }),
-            # ── 06 · Audits ──────────────────────────────────────────
-            ("numbered_article", {
-                "number": "6", "anchor": "audits",
-                "title": "Prüfungen und Nachweise",
-                "body": (
-                    "<p>Unsere Sicherheit können Sie heute schon selbst prüfen, externe Nachweise folgen nach dem "
-                    "Fahrplan unten. Die Rechenzentren sind nach ISO/IEC 27001 zertifiziert; eine eigene "
-                    "Zertifizierung unseres Betriebs gibt es noch nicht.</p>"
-                    "<ul>"
-                    "<li>Der Code der Anwendung ist Open Source (AGPL-3.0) und öffentlich prüfbar</li>"
-                    "<li>Meldeweg für Sicherheitslücken nach RFC 9116: <a href=\"/sicherheit/disclosure/\">Sicherheitslücke melden</a></li>"
-                    "<li>Softwarelieferkette: Alle Abhängigkeiten sind festgeschrieben, jeder Build wird "
-                    "automatisch gegen bekannte Schwachstellen geprüft und bei Befund gestoppt, und zu jedem Release "
-                    "entsteht eine maschinenlesbare Stückliste (SBOM, CycloneDX) als Download bei den "
-                    "<a href=\"https://github.com/mandariOSS/mandari/releases\">GitHub-Releases</a></li>"
-                    "<li>Lizenzinventar nach REUSE-Standard: Jede Datei im Repository trägt eine maschinenlesbare "
-                    "Lizenz- und Urheberangabe, automatisch geprüft</li>"
-                    "<li>Versionen, Supportzeiträume und Fristen für Sicherheitskorrekturen sind öffentlich geregelt: "
-                    "<a href=\"https://docs.mandari.de/entwicklung/release-politik/\">Release- und Support-Politik</a></li>"
-                    "<li>Ein externer Penetrationstest ist für 2027 geplant</li>"
-                    "</ul>"
-                ),
-            }),
+            # Muster 3: Unterauftragsverarbeiter nach Zweck, Sitz rechts
             m.register(
-                "Fahrplan Nachweise",
-                [m.gruppe("",
-                    m.zeile("Barrierefreiheitsprüfung nach BITV 2.0", "Session, Erklärung mit Prüfbericht",
-                            stand="Q4/2026", status="offen"),
-                    m.zeile("Externer Penetrationstest", "mit veröffentlichter Zusammenfassung",
-                            stand="2027", status="offen"),
-                    m.zeile("Selbstbewertung nach BSI IT-Grundschutz", "Basis-Absicherung; ISO 27001 abhängig vom "
-                            "Auftragsvolumen", stand="in Prüfung", status="offen"),
-                )],
-                spalten=["Nachweis", "Umfang", "Geplant"],
-                note="<p>Fortschritt öffentlich: <a href=\"https://github.com/mandariOSS/mandari/issues/97\">Fahrplan "
-                     "Sicherheitsnachweise</a></p>",
+                "Unterauftragsverarbeiter",
+                [
+                    m.gruppe("Betrieb",
+                             m.zeile("Hetzner Online GmbH", "Betrieb aller Systeme in Rechenzentren in Deutschland, "
+                                     "Dokumentablage im Objektspeicher in Falkenstein, verschlüsselte Sicherungen auf "
+                                     "Storage Boxen in Falkenstein und Helsinki (Finnland, EU).",
+                                     ort="Gunzenhausen", stand="Deutschland")),
+                    m.gruppe("KI-Funktionen",
+                             m.zeile("Scaleway SAS", "KI-Funktionen in mandari Work, KI-Recherche im Bürgerportal und "
+                                     "Ortsangaben aus öffentlichen Vorlagen für die Karte. Nur auf Aufruf der "
+                                     "Nutzer:innen, je Organisation abschaltbar. Verarbeitung in Rechenzentren in "
+                                     "Paris (EU). Anfragen und Antworten werden nicht gespeichert, außer bei "
+                                     "seltenen technischen Fehlern bis zu zwei Wochen.", ort="Paris",
+                                     stand="Frankreich (EU)"),
+                             m.zeile("Anthropic, PBC", "Zusammenfassungen und Kostenangaben öffentlicher "
+                                     "Ratsdokumente im Bürgerportal und Prüfung ihrer Ortsangaben über die Claude "
+                                     "API. Übermittelt werden nur Texte "
+                                     "öffentlicher Dokumente der Kommunen, keine Angaben über Besucher:innen und keine "
+                                     "Daten aus mandari Work oder Session. Verarbeitung weltweit, auch in den USA.",
+                                     ort="San Francisco", stand="USA")),
+                    m.gruppe("Zahlung und Rechnung",
+                             m.zeile("Qonto SA", "Geschäftskonto. Um Zahlungen den Rechnungen zuzuordnen, ruft das "
+                                     "Kundenportal die Zahlungseingänge ab (Name und IBAN der zahlenden Stelle, "
+                                     "Betrag, Datum, Verwendungszweck).", ort="Paris", stand="Frankreich (EU)"),
+                             m.zeile("Haufe-Lexware GmbH & Co. KG", "Rechnungsstellung und Buchhaltung (lexware office).",
+                                     ort="Freiburg", stand="Deutschland")),
+                ],
+                spalten=["Dienstleister", "Wofür", "Sitz"],
+                kopfart="ueber",
+                subline="Das sind alle Dienstleister, die für uns Daten verarbeiten. Tracker oder Analysedienste "
+                        "setzen wir nicht ein. Planen wir eine Änderung, sagen wir es Ihnen vorher, und Sie können "
+                        "widersprechen.",
+                anchor="subprocessors",
+                note="<p>Mit allen Unterauftragsverarbeitern bestehen Verträge nach Art. 28 DSGVO. Widerspruchsrecht "
+                     "und Benachrichtigung regelt der <a href=\"/avv/\">AVV in Ziffer 7</a>. Einen weiteren "
+                     "KI-Anbieter nutzen wir erst, wenn wir ihn freigegeben haben.</p>",
+            ),
+            # Muster 5a: Betrieb und Sicherung im Text, Eckdaten in der Randspalte
+            m.randspalte(
+                "Betrieb und Sicherung",
+                "<p>mandari läuft auf Servern der Hetzner Online GmbH. Hetzner ist nach ISO/IEC 27001:2022 "
+                "zertifiziert, Dedicated Server, Storage Box und Object Storage sind nach BSI C5:2020 (Typ 2) "
+                "testiert. Das gilt für die Dienste von Hetzner, nicht für unseren eigenen Betrieb. PostgreSQL, Valkey "
+                "und Elasticsearch betreiben wir selbst.</p>"
+                "<p>Alle Datenbanken sichern wir täglich. Jede Sicherung bleibt 30 Tage erhalten, verschlüsselt und "
+                "getrennt vom laufenden System, und ob die Wiederherstellung klappt, testen wir regelmäßig. Betreiben "
+                "wir für Ihre Verwaltung eine eigene Instanz, sichern wir auf Wunsch nur in Deutschland.</p>"
+                "<p>Endet der Vertrag, exportieren wir Ihre Daten auf Anfrage innerhalb von 30 Tagen. Danach löschen "
+                "wir sie unwiderruflich, zusammen mit dem Schlüssel Ihrer Organisation. Fristen und Löschläufe stehen "
+                "im <a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
+                "<p>Ob gerade alles läuft, sehen Sie auf der Statusseite. Wartungen kündigen wir vorher an, Vorfälle "
+                "stehen im <a href=\"/transparenz/\">Transparenzbericht</a>. Eine Service-Level-Vereinbarung mit "
+                "zugesagter Verfügbarkeit kommt mit Version 1.0, bis dahin gelten die <a href=\"/agb/\">AGB</a>.</p>",
+                [
+                    m.rand_fakten("Eckdaten", ("Rechenzentren", "Deutschland"),
+                                  ("Sicherung", "täglich, 30 Tage aufbewahrt"),
+                                  ("Orte der Sicherung", "Falkenstein und Helsinki (EU)"),
+                                  ("Verschlüsselung", "TLS, AES-256-GCM je Organisation")),
+                    m.rand_links("Mehr dazu", ("Statusseite", "https://status.mandari.de/"),
+                                 ("Betriebsdokumentation", "https://docs.mandari.de/betrieb/")),
+                ],
+                subline="Wo mandari läuft, wie wir sichern und was nach dem Vertragsende mit Ihren Daten geschieht.",
+                anchor="backup",
+            ),
+            # Muster 3 mit Stand: Unterlagen zum Nachlesen und Nachweise, was vorliegt und was kommt
+            m.register(
+                "Unterlagen und Nachweise",
+                [
+                    m.gruppe("Unterlagen für Ihre Prüfung",
+                             m.zeile("Muster-AVV", "Auftragsverarbeitung nach Art. 28 DSGVO mit Anlagen.",
+                                     url="/avv/", status="da"),
+                             m.zeile("Technische und organisatorische Maßnahmen", "Anlage zum AVV.",
+                                     url="https://docs.mandari.de/datenschutz/tom/", status="da"),
+                             m.zeile("Löschkonzept", "Aufbewahrungsfristen und Löschläufe je Mandant.",
+                                     url="https://docs.mandari.de/datenschutz/loeschkonzept/", status="da"),
+                             m.zeile("Vergabeunterlagen", "Leistungsbeschreibung, Eigenerklärungen, Funktionsübersicht.",
+                                     url="/vergabe/", status="da"),
+                             m.zeile("Release- und Support-Politik", "Versionen, Supportzeiträume, Fristen für "
+                                     "Sicherheitskorrekturen.",
+                                     url="https://docs.mandari.de/entwicklung/release-politik/", status="da")),
+                    m.gruppe("Sicherheit, die Sie selbst prüfen",
+                             m.zeile("Offener Quellcode", "Die Anwendung steht unter AGPL-3.0 und ist öffentlich "
+                                     "einsehbar.", url="https://github.com/mandariOSS/mandari", status="da"),
+                             m.zeile("Stückliste je Version (SBOM)", "Maschinenlesbar nach CycloneDX bei jedem Release; "
+                                     "Abhängigkeiten sind festgeschrieben, jeder Build wird gegen bekannte "
+                                     "Schwachstellen geprüft.", url="https://github.com/mandariOSS/mandari/releases",
+                                     status="da"),
+                             m.zeile("Meldeweg für Sicherheitslücken", "Nach RFC 9116, mit festen Fristen.",
+                                     url="/sicherheit/disclosure/", status="da"),
+                             m.zeile("Lizenzinventar nach REUSE", "Jede Datei trägt eine maschinenlesbare Lizenz- und "
+                                     "Urheberangabe, automatisch geprüft.", status="da")),
+                    m.gruppe("Prüfungen, die folgen",
+                             m.zeile("Barrierefreiheit nach BITV 2.0", "mandari Session, Erklärung mit Prüfbericht.",
+                                     stand="Q4/2026", status="offen"),
+                             m.zeile("Externer Penetrationstest", "Mit veröffentlichter Zusammenfassung.",
+                                     stand="2027", status="offen"),
+                             m.zeile("Selbstbewertung nach BSI IT-Grundschutz", "Basis-Absicherung; ISO 27001 je nach "
+                                     "Auftragsvolumen.", stand="in Prüfung", status="offen")),
+                ],
+                spalten=["Unterlage oder Nachweis", "Inhalt", "Stand"],
+                kopfart="ueber",
+                subline="Was es heute schon gibt und was noch kommt. Ein eigenes Zertifikat für unseren Betrieb "
+                        "haben wir noch nicht.",
+                anchor="audits",
+                note="<p>Wie weit wir sind, steht im öffentlichen <a "
+                     "href=\"https://github.com/mandariOSS/mandari/issues/97\">Fahrplan Sicherheitsnachweise</a>.</p>",
             ),
             m.einladung(
                 "Noch eine Frage offen?",
-                "Wenn Datenschutz oder IT hier keine Antwort finden, schreiben Sie uns. Wir antworten direkt, "
-                "in der Regel innerhalb eines Werktags.",
+                "Fehlt Ihnen etwas, schreiben Sie uns. Meist antworten wir innerhalb eines Werktags.",
                 "Nachricht schreiben", "/kontakt/?subject=Trust-Center-Frage#nachricht",
                 link_label="Erstgespräch vereinbaren", link_url="/kontakt/#termin",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Datenschutz", "datenschutz@mandari.de", ""),
@@ -1113,6 +1098,12 @@ def get_marketing_definitions() -> dict:
         "oparl-schnittstelle": seeds_oparl.seite(),
 
         # ════════════════════════════════════════════════════════════
+        # /voice/ — mandari Voice, eigenständiges Produkt (Übertragung,
+        # Untertitel, Niederschrift); Inhalt in marketing/seeds_voice.py
+        # ════════════════════════════════════════════════════════════
+        "voice": seeds_voice.seite(),
+
+        # ════════════════════════════════════════════════════════════
         # /kommunen/ — Für Kommunen & Verwaltungen (Zielgruppen-Seite)
         # ════════════════════════════════════════════════════════════
         "kommunen": [
@@ -1163,7 +1154,10 @@ def get_marketing_definitions() -> dict:
                      "Gremienarbeit ab: das <a href=\"/sitzungsmanagement/\">Sitzungsmanagement</a> der Verwaltung, "
                      "das Gremieninformationssystem für Ratsmitglieder und das "
                      "<a href=\"/buergerinformationssystem/\">Bürgerinformationssystem</a> für die Öffentlichkeit. "
-                     "mandari bringt diese Seiten auf einer Plattform zusammen.</p>",
+                     "mandari bringt diese Seiten auf einer Plattform zusammen.</p>"
+                     "<p>Ihre Sitzungen übertragen, live untertiteln und den Entwurf der Niederschrift aus der Aufnahme "
+                     "schreiben lassen: Das leistet <a href=\"/voice/\">mandari Voice</a>, verbunden mit Session oder "
+                     "neben Ihrem bisherigen Ratsinformationssystem.</p>",
             ),
             # Muster 5a: zwei Grundsatzentscheidungen, rechts die Eckdaten für die Prüfung
             m.randspalte(
@@ -1337,217 +1331,170 @@ def get_marketing_definitions() -> dict:
         # /roadmap/ — Verbindlichkeitsstufen, Swimlanes je Modul, Compliance, Änderungsprotokoll
         # ════════════════════════════════════════════════════════════
         "roadmap": [
+            # Neufassung 26.11.2026 (Sven: „Die Seite ist immer noch unlesbar!“): Register statt Quartalsachse. Die drei
+            # Spalten der Achse waren ungleich lang (5, 2, 12 Karten) und ließen am Desktop große Leerflächen; jetzt eine
+            # Tabelle je Zeitraum, ein Satz je Vorhaben, Produkt unter dem Titel, Verbindlichkeit in der letzten Spalte.
             ("hero", {
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "mandari", "title_highlight": "Roadmap",
-                "subline": "Was wir bauen, wann es kommt und wie verbindlich das ist. Stand 20. November 2026, die nächste Aktualisierung folgt im Dezember; Verschiebungen nennen wir offen.",
-                "subline_secondary": "Drei Verbindlichkeitsstufen: Zugesagt (im Angebot referenzierbar), Geplant (Zeitraum genannt, Änderungen möglich), In Prüfung (Idee ohne Termin).",
+                "subline": "Woran wir arbeiten und wann es kommt. Was schon fertig ist, steht in den Releases. Stand "
+                           "26. November 2026, die nächste Aktualisierung folgt im Dezember.",
+                "subline_secondary": "„Zugesagt“ heißt: Darauf können Sie sich verlassen, auch in einem Angebot. "
+                                     "„Geplant“ heißt: Wir arbeiten im genannten Zeitraum daran, Änderungen sind möglich.",
                 "ctas": [cta("Meilensteine auf GitHub", "https://github.com/mandariOSS/mandari/milestones", "github", "primary"),
                          cta("Releases", "/releases/", "tag", "secondary")],
                 "background_color": "primary",
             }),
-            # Muster 3: was seit der letzten Roadmap geliefert wurde, mit Modul und Dokumentation
             m.register(
-                "Neu seit Juli 2026",
-                [m.gruppe("",
-                    m.zeile("Was kostet das? Kosten von Vorlagen", "Das Bürgerportal zeigt bei Vorlagen Kosten, "
-                            "Fördergeld, Anteil der Kommune, Zahlungen je Jahr und was danach jedes Jahr bleibt, "
-                            "aus den Dokumenten gelesen und geprüft. Seit mandari 0.13.1.",
-                            url="/releases/mandari-0-13-1/", ort="Release-Notes", stand="Insight"),
-                    m.zeile("Kalender, Termine und Terminumfragen", "Work zeigt Sitzungen, Fristen und Aufgaben in "
-                            "einem Kalender; eigene Termine mit Einladungen und Terminumfragen. Seit mandari 0.13.1.",
-                            url="/releases/mandari-0-13-1/", ort="Release-Notes", stand="Work"),
-                    m.zeile("Vorlagen in einfacher Sprache", "Das Bürgerportal fasst Vorgänge oben in zwei "
-                            "bis vier Sätzen zusammen und bietet die Zusammenfassung auch in Einfacher Sprache "
-                            "an, klar als KI-erstellt gekennzeichnet. Seit mandari 0.13.",
-                            url="/releases/mandari-0-13/", ort="Release-Notes", stand="Insight"),
-                    m.zeile("Hybride und digitale Sitzungen nach Landesrecht", "Sitzungen finden präsent, hybrid oder "
-                            "digital statt, geprüft gegen das Landesprofil; die Anwesenheit hält fest, wer zugeschaltet "
-                            "ist. Profile für alle 16 Länder.",
-                            url="https://docs.mandari.de/session/landesrecht/", ort="Dokumentation", stand="Session"),
-                    m.zeile("Anträge per E-Mail einreichen", "Fraktionen, deren Kommune nicht mit mandari Session "
-                            "arbeitet, reichen Anträge aus Work per E-Mail ein, mit PDF und Anhängen.",
-                            url="https://docs.mandari.de/work/antraege-einreichen/", ort="Dokumentation",
-                            stand="Work"),
-                    m.zeile("Antragstellende Fraktionen und Bebauungspläne im Bürgerportal", "Anträge und Anfragen "
-                            "nennen die Fraktion, die sie gestellt hat, auch in der OParl-API. Vorlagen zu "
-                            "Bebauungsplänen zeigen den amtlichen Planbereich auf der Karte.",
-                            url="https://docs.mandari.de/insight/oparl-api/", ort="API-Dokumentation",
-                            stand="Insight"),
-                    m.zeile("Geo-Verortung bis zur Hausnummer", "Vorgänge sind bis zur Hausnummer verortet, die "
-                            "Umkreissuche findet sie rund um eine Adresse.", stand="Insight"),
-                    m.zeile("Release- und Support-Politik", "Versionierung, Kadenz, Fristen für Sicherheitsupdates "
-                            "und Stabilität der Schnittstellen sind öffentlich geregelt.",
-                            url="https://docs.mandari.de/entwicklung/release-politik/", ort="Dokumentation",
-                            stand="Betrieb"),
-                    m.zeile("Mehr-Server-Betrieb", "Rollenprofile für getrennte Daten-, Web- und Worker-Server, "
-                            "Grundlage für Wachstum und dedizierte Instanzen.", stand="Betrieb"),
-                    m.zeile("Anträge digital einreichen", "Fraktionen reichen Anträge direkt bei der Verwaltung ein und "
-                            "erhalten Eingangsnummer, Status und Beratungstermine zurück.",
-                            url="https://docs.mandari.de/work/antraege-einreichen/", ort="Dokumentation",
-                            stand="Work und Session"),
-                    m.zeile("Beschlusskontrolle und öffentliche Beschlussverfolgung", "Umsetzungsstand je Beschluss in "
-                            "der Verwaltung, Sicht für Mandatsträger:innen und auf Wunsch öffentlich mit E-Mail-Abo.",
-                            url="https://docs.mandari.de/session/beschlusskontrolle/", ort="Dokumentation",
-                            stand="Session, Work, Insight"),
-                    m.zeile("Abstimmungsergebnisse in der OParl-API", "Summen und namentliche Ergebnisse als "
-                            "Vendor-Attribute, sichtbar im Bürgerportal.",
-                            url="https://docs.mandari.de/session/oparl-api/", ort="API-Dokumentation",
-                            stand="Session und Insight"),
-                    m.zeile("Dokument-Cache und Quellen-Schonung", "Dokumente sind auch bei Ausfall des kommunalen "
-                            "Systems verfügbar; Quellen mit Störungen werden automatisch geschont.",
-                            url="https://docs.mandari.de/betrieb/dokument-cache/", ort="Dokumentation",
-                            stand="Insight und Betrieb"),
-                    m.zeile("Betriebsmonitor", "Zustand aller Quellen und Dienste im Admin, E-Mail-Alarme, "
-                            "Datenstand-Hinweis im Bürgerportal.",
-                            url="https://docs.mandari.de/betrieb/monitoring/", ort="Dokumentation", stand="Betrieb"),
-                    m.zeile("Dokumentation auf docs.mandari.de", "Eigene Doku-Plattform mit Anleitung für den Selbstbetrieb, "
-                            "Konfigurationsreferenz, API-Referenzen, Datenschutzdokumenten. Ersetzt die geplante "
-                            "Einzelanleitung.", url="https://docs.mandari.de/", ort="docs.mandari.de",
-                            stand="Dokumentation"),
-                )],
-                spalten=["Geliefert", "Was sich ändert", "Modul"],
-                subline="Was aus der letzten Roadmap umgesetzt wurde. Details in den Release-Notes und in der Dokumentation.",
-                anchor="neu",
-            ),
-            # Muster 1a als Quartalsachse: Zeitpunkte als Spalten, Vorhaben mit Modul und Verbindlichkeit
-            m.quartalsachse(
                 "Was als Nächstes kommt",
                 [
-                    m.zeitpunkt(
-                        "Q4/2026",
-                        m.vorhaben("Pilotbetrieb Work und Bürgerportal", status="Zugesagt, 2026",
-                                   text="mandari Work und das Bürgerportal im Alltag erster Kommunen und Fraktionen.",
-                                   link_label="Pilot-Kommune werden", link_url="/kontakt/?subject=Pilot-Kommune"),
-                        m.vorhaben("Barrierefreiheit nach BITV 2.0", produkt="session", status="Zugesagt",
-                                   text="Screenreader, Tastatur, Kontraste, Formulare; Selbstbewertung nach BITV 2.0 mit "
-                                        "veröffentlichtem Prüfbericht. Eine unabhängige Prüfung ist in Prüfung.",
-                                   link_label="Issue #44", link_url="https://github.com/mandariOSS/mandari/issues/44"),
-                        m.vorhaben("Vergabeunterlagen", status="Zugesagt",
-                                   text="Leistungsbeschreibung je Modul, Preisblatt brutto und netto, Eigenerklärungen, "
-                                        "Referenzblatt. Erste Fassung der Seite ist online.",
-                                   link_label="Vergabe und Unterlagen", link_url="/vergabe/"),
-                        m.vorhaben("Code-Qualität und Frontend-Architektur", status="Zugesagt, bis Q1/2027",
-                                   text="Sicherheits-Header und Content-Security-Policy in der Anwendung, echte Testgates, "
-                                        "Komponentenbibliothek, Auslagerung von JavaScript und CSS, Typisierung, "
-                                        "nachvollziehbare Lieferkette. Erste Schritte sind umgesetzt.",
-                                   link_label="Epic ansehen", link_url="https://github.com/mandariOSS/mandari/issues/177"),
-                        m.vorhaben("Adapter für Ratsinformationssysteme ohne OParl", produkt="insight",
-                                   status="Geplant, 2026–2027",
-                                   text="SessionNet läuft, ALLRIS über Bridge. Weitere Systeme folgen nach Reichweite und "
-                                        "Machbarkeit, mit Rücksicht auf die kommunalen Server.",
-                                   link_label="Epic ansehen", link_url="https://github.com/mandariOSS/mandari/issues/125"),
+                    m.gruppe(
+                        "Bis Ende 2026",
+                        m.zeile("Pilotbetrieb Work und Bürgerportal",
+                                "Erste Kommunen und Fraktionen nutzen mandari Work und das Bürgerportal im Alltag.",
+                                url="/kontakt/?subject=Pilot-Kommune", ort="mandari Work und Insight",
+                                stand="Zugesagt, 2026"),
+                        m.zeile("Barrierefreiheit nach BITV 2.0",
+                                "Bedienung mit Screenreader und Tastatur, gute Kontraste, verständliche Formulare. Wir "
+                                "bewerten selbst nach BITV 2.0 und veröffentlichen den Prüfbericht.",
+                                url="https://github.com/mandariOSS/mandari/issues/44", ort="mandari Session",
+                                stand="Zugesagt"),
+                        m.zeile("Vergabeunterlagen",
+                                "Leistungsbeschreibung je Produkt, Preisblatt, Eigenerklärungen und Referenzblatt. Eine "
+                                "erste Fassung ist online.",
+                                url="/vergabe/", ort="alle Produkte", stand="Zugesagt"),
+                        m.zeile("Sicherheit und Wartbarkeit des Codes",
+                                "Strengere Sicherheitsregeln im Browser, mehr automatische Tests und eine "
+                                "nachvollziehbare Lieferkette. Die ersten Schritte sind umgesetzt.",
+                                url="https://github.com/mandariOSS/mandari/issues/177", ort="alle Produkte",
+                                stand="Zugesagt, bis März 2027"),
+                        m.zeile("Ratsinformationssysteme ohne OParl anbinden",
+                                "Bietet eine Kommune keine OParl-Schnittstelle, lesen wir ihre öffentlichen Daten "
+                                "direkt. SessionNet und ALLRIS laufen, weitere Systeme folgen.",
+                                url="https://github.com/mandariOSS/mandari/issues/125", ort="mandari Insight",
+                                stand="Geplant, bis 2027"),
                     ),
-                    m.zeitpunkt(
-                        "Version 1.0",
-                        m.vorhaben("Import aus Bestandssystemen", produkt="session", status="Geplant",
-                                   text="Übernahme aus dem bisherigen System über OParl, damit der Wechsel ohne "
-                                        "Abtippen gelingt. Gremien, Fraktionen und Besetzungen lassen sich schon heute "
-                                        "per Tabelle übernehmen.",
-                                   link_label="Issue #42", link_url="https://github.com/mandariOSS/mandari/issues/42"),
-                        m.vorhaben("Service-Level-Vereinbarung", status="Geplant",
-                                   text="Verfügbarkeitszusage, Wartungsfenster, Störungsklassen, Reaktions- und "
-                                        "Wiederherstellungszeiten, Gutschriften.",
-                                   link_label="Issue #93", link_url="https://github.com/mandariOSS/mandari/issues/93"),
-                    ),
-                    m.zeitpunkt(
+                    m.gruppe(
                         "2027",
-                        m.vorhaben("Pilotbetrieb Sitzungsdienst", produkt="session", status="Zugesagt, 2027",
-                                   text="Sitzungsmanagement, Vorlagen, Protokolle und Beschlusskontrolle im "
-                                        "Verwaltungsalltag erster Kommunen. Pilotkonditionen auf der Preisseite.",
-                                   link_label="Pilot-Kommune werden", link_url="/kontakt/?subject=Pilot-Kommune"),
-                        m.vorhaben("Version 1.0", status="Geplant",
-                                   text="Externes Sicherheitsaudit, stabile Schnittstellen, SLA, Ende der Beta. Der "
-                                        "Meilenstein bündelt die offenen Punkte.",
-                                   link_label="Meilenstein 1.0", link_url="https://github.com/mandariOSS/mandari/milestone/4"),
-                        m.vorhaben("Single Sign-on (SAML, OpenID Connect)", produkt="session", status="Geplant",
-                                   text="Anmeldung über den Verzeichnisdienst der Verwaltung mit Rollenzuordnung aus Gruppen.",
-                                   link_label="Issue #95", link_url="https://github.com/mandariOSS/mandari/issues/95"),
-                        m.vorhaben("KI-Entwurf der Niederschrift", produkt="session", status="Geplant",
-                                   text="Entwurf je Tagesordnungspunkt aus der Audioaufzeichnung, Transkription ohne "
-                                        "Übermittlung in Drittländer, Nichtöffentliches nur mit selbst betriebenem "
-                                        "Sprachmodell. Der Sitzungsdienst prüft und übernimmt.",
-                                   link_label="Issue #180", link_url="https://github.com/mandariOSS/mandari/issues/180"),
-                        m.vorhaben("Hybride und digitale Gremiensitzungen", produkt="session", status="Geplant",
-                                   text="Sitzungsformat mit Landesprofil, Teilnahmeart und Live-Cockpit sind geliefert. Es "
-                                        "folgen Abstimmung am eigenen Gerät mit zertifizierungsfähigem Modul, Rednerliste, Saalanzeige, "
-                                        "Videokonferenz-Anbindung, Livestream mit Sprungmarken und automatische "
-                                        "Niederschriftsvermerke.",
-                                   link_label="Epic ansehen", link_url="https://github.com/mandariOSS/mandari/issues/156"),
-                        m.vorhaben("Vollständige Ratsarbeit", produkt="session", status="Geplant",
-                                   text="Vorlagenarten mit Nummernkreisen und Word-Import, Mitzeichnung mit parallelen "
-                                        "Stationen, Veröffentlichungsfassung mit Schwärzung, Räume und Ressourcen, Eingang von "
-                                        "Anfragen und Eingaben, Sitzungsgeld mit Fahrtkosten und Verdienstausfall, "
-                                        "elektronische Signatur, E-Akte-Übergabe.",
-                                   link_label="Vorhaben #496 ansehen", link_url="https://github.com/mandariOSS/mandari/issues/496"),
-                        m.vorhaben("Native App für Android und iOS", produkt="insight", status="Geplant",
-                                   text="Termine, Vorlagen, Suche und Benachrichtigungen aufs Smartphone; später "
-                                        "Mandatsträger-Modus mit Offline-Sitzungsmappen.",
-                                   link_label="Epic ansehen", link_url="https://github.com/mandariOSS/mandari/issues/113"),
-                        m.vorhaben("mandari Data: Open-Data-Plattform", produkt="insight", status="Geplant",
-                                   text="Offene Daten jeder Art (Tabellen, Geodaten, Dokumente, Dienste, Sensordaten) mit "
-                                        "Daten-APIs, Redaktionsworkflow, DCAT-AP.de und GovData-Anbindung. Ratsdaten "
-                                        "fließen automatisch ein.",
-                                   link_label="Epic ansehen", link_url="https://github.com/mandariOSS/mandari/issues/112"),
-                        m.vorhaben("Livestream und Video mit Sprungmarken", produkt="insight", status="Geplant",
-                                   text="Livestream und Aufzeichnungen je Tagesordnungspunkt im Bürgerportal, Teil des "
-                                        "Vorhabens „Hybride und digitale Gremiensitzungen“.",
-                                   link_label="Issue #146", link_url="https://github.com/mandariOSS/mandari/issues/146"),
-                        m.vorhaben("Externer Penetrationstest", status="Geplant",
-                                   text="Prüfung von Web, API, Anmeldung und Mandantentrennung, Zusammenfassung im Trust "
-                                        "Center, SBOM automatisiert je Release.",
-                                   link_label="Issue #97", link_url="https://github.com/mandariOSS/mandari/issues/97"),
+                        m.zeile("Pilotbetrieb Sitzungsdienst",
+                                "Erste Verwaltungen führen Sitzungen, Vorlagen, Niederschriften und Beschlusskontrolle "
+                                "mit mandari Session.",
+                                url="/kontakt/?subject=Pilot-Kommune", ort="mandari Session", stand="Zugesagt, 2027"),
+                        m.zeile("Pilotbetrieb mandari Voice",
+                                "Erste Kommunen übertragen ihre Sitzungen, untertiteln sie live und lassen die "
+                                "Niederschrift entwerfen. Pilotkommunen gesucht.",
+                                url="/voice/", ort="mandari Voice", stand="Geplant, 2027"),
+                        m.zeile("Single Sign-on (SAML, OpenID Connect)",
+                                "Anmeldung mit dem Konto aus dem Verzeichnis der Verwaltung. Die Rollen kommen aus den "
+                                "Gruppen dort.",
+                                url="https://github.com/mandariOSS/mandari/issues/95", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("KI-Entwurf der Niederschrift",
+                                "Aus der Aufnahme entsteht über mandari Voice ein Entwurf je Tagesordnungspunkt. Der "
+                                "Sitzungsdienst prüft und übernimmt ihn.",
+                                url="https://github.com/mandariOSS/mandari/issues/180", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("Hybride und digitale Gremiensitzungen",
+                                "Sitzungsformat und Live-Cockpit gibt es schon. Es folgen Abstimmung am eigenen Gerät, "
+                                "Rednerliste, Saalanzeige und die Anbindung von Videokonferenzen.",
+                                url="https://github.com/mandariOSS/mandari/issues/156", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("Livestream und Video mit Sprungmarken",
+                                "Livestream und Aufzeichnungen im Bürgerportal, mit einem Sprung zu jedem "
+                                "Tagesordnungspunkt.",
+                                url="https://github.com/mandariOSS/mandari/issues/146", ort="mandari Insight",
+                                stand="Geplant"),
+                        m.zeile("Vollständige Ratsarbeit",
+                                "Was der Sitzungsdienst sonst noch braucht: Vorlagenarten mit Nummernkreisen, "
+                                "Mitzeichnung, Schwärzung, Räume, Sitzungsgeld, elektronische Signatur und die Übergabe "
+                                "an die E-Akte.",
+                                url="https://github.com/mandariOSS/mandari/issues/496", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("Native App für Android und iOS",
+                                "Termine, Vorlagen und Benachrichtigungen auf dem Smartphone, später mit Sitzungsmappen "
+                                "auch ohne Netz.",
+                                url="https://github.com/mandariOSS/mandari/issues/113", ort="mandari Insight",
+                                stand="Geplant"),
+                        m.zeile("mandari Data: Open-Data-Plattform",
+                                "Offene Daten der Kommune an einem Ort, von Tabellen bis Geodaten, mit Anbindung an "
+                                "GovData. Die Ratsdaten fließen automatisch ein.",
+                                url="https://github.com/mandariOSS/mandari/issues/112", ort="mandari Insight",
+                                stand="Geplant"),
+                    ),
+                    m.gruppe(
+                        "Mit Version 1.0",
+                        m.zeile("Version 1.0",
+                                "Das Ende der Beta: stabile Schnittstellen, eine Service-Level-Vereinbarung und ein "
+                                "externes Sicherheitsaudit.",
+                                url="https://github.com/mandariOSS/mandari/milestone/4", ort="alle Produkte",
+                                stand="Geplant, 2027"),
+                        m.zeile("Import aus Bestandssystemen",
+                                "Daten aus dem bisherigen System über OParl übernehmen, damit niemand abtippen muss. "
+                                "Gremien, Fraktionen und Besetzungen lassen sich schon heute per Tabelle einlesen.",
+                                url="https://github.com/mandariOSS/mandari/issues/42", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("Service-Level-Vereinbarung",
+                                "Zugesagte Verfügbarkeit, Wartungsfenster, Reaktions- und Wiederherstellungszeiten und "
+                                "Gutschriften bei Ausfällen.",
+                                url="https://github.com/mandariOSS/mandari/issues/93", ort="alle Produkte",
+                                stand="Geplant"),
+                        m.zeile("Externer Penetrationstest",
+                                "Eine unabhängige Prüfung von Web, Schnittstellen, Anmeldung und Mandantentrennung. Die "
+                                "Zusammenfassung veröffentlichen wir im Trust Center.",
+                                url="https://github.com/mandariOSS/mandari/issues/97", ort="alle Produkte",
+                                stand="Geplant"),
                     ),
                 ],
-                subline="Session ist unser Kerngeschäft: Hier liegt der Fokus bis zur Version 1.0. Die Farbe zeigt das "
-                        "Modul, der Zusatz die Verbindlichkeit.",
+                spalten=["Vorhaben", "Worum es geht", "Stand"],
+                kopfart="ueber",
+                subline="Bis zur Version 1.0 liegt unser Schwerpunkt auf dem Sitzungsdienst mit mandari Session. "
+                        "Jede Zeile führt zum Vorhaben auf GitHub oder zur passenden Seite.",
                 anchor="plan",
             ),
-            *seeds_vergleich.roadmap_luecken(),
-            # Muster 5b: Datum in der Marginalie, Änderungen daneben
-            m.begriffe_aus_html(
-                "Was sich an der Roadmap geändert hat",
-                (
-                    "<h3>November 2026</h3>"
-                    "<ul>"
-                    "<li><strong>Kosten von Vorlagen und Kalender:</strong> neu geliefert mit mandari 0.13.1, außerhalb des Zwei-Wochen-Takts.</li>"
-                    "<li><strong>Vorlagen in einfacher Sprache:</strong> geliefert statt „In Prüfung, nach 1.0“. Seit mandari 0.13 zeigt das Bürgerportal oben auf dem Vorgang eine KI-Kurzfassung und auf Wunsch eine Fassung in Einfacher Sprache.</li>"
-                    "<li><strong>Release-Takt:</strong> Ab mandari 0.13 erscheint alle zwei Wochen eine neue Version; die erste Version jedes Quartals ist eine Pflegeversion mit sechs Monaten Sicherheitskorrekturen.</li>"
-                    "</ul>"
-                    "<h3>Oktober 2026</h3>"
-                    "<ul>"
-                    "<li><strong>Pilotbetrieb:</strong> präzisiert. mandari Work und das Bürgerportal laufen 2026 mit ersten Kommunen und Fraktionen; die Piloten des Sitzungsdienstes beginnen 2027 statt Q3–Q4/2026.</li>"
-                    "<li><strong>Marktvergleich:</strong> Funktionen, die etablierte Ratsinformationssysteme bieten und mandari noch nicht, sind jetzt der Roadmap zugeordnet: die zugesagten und geplanten in den Karten oben, acht neue in Prüfung im Abschnitt „Aus dem Marktvergleich“: eigener Bereich für Ratsmitglieder, Freigabe unterwegs, Umlaufverfahren mit Stimmabgabe online, Mitteilungen an das Finanzamt, Bekanntmachung und Amtsblatt, Einbindung in die Website der Kommune, Saaltechnik und KI-Schreibhilfe im Sitzungsdienst.</li>"
-                    "<li><strong>Barrierefreiheit Session:</strong> präzisiert. Zugesagt für Q4/2026 ist die Selbstbewertung nach BITV 2.0 mit veröffentlichtem Prüfbericht; eine Prüfung durch eine unabhängige Stelle ist in Prüfung.</li>"
-                    "<li><strong>KI-Entwurf der Niederschrift:</strong> von „In Prüfung, nach 1.0“ auf „Geplant 2027“, weil der Protokollentwurf (#180) zum Vorhaben „Vollständige Ratsarbeit“ (#496) gehört.</li>"
-                    "<li><strong>Livestream mit Sprungmarken:</strong> von „In Prüfung, nach 1.0“ auf „Geplant 2027“, gleichgezogen mit dem Vorhaben „Hybride und digitale Gremiensitzungen“.</li>"
-                    "<li><strong>Hybride Sitzungen:</strong> Sitzungsformat, Teilnahmeart und Live-Cockpit sind geliefert.</li>"
-                    "</ul>"
-                    "<h3>September 2026, gegenüber Juli 2026</h3>"
-                    "<ul>"
-                    "<li><strong>Anleitung für den Selbstbetrieb (Q3/2026):</strong> geliefert, in erweiterter Form als eigene Dokumentationsplattform docs.mandari.de.</li>"
-                    "<li><strong>OParl-Adapter erweitern:</strong> läuft weiter und wird zum Programm „Adapter für Ratsinformationssysteme ohne OParl“ mit eigenem Epic ausgebaut.</li>"
-                    "<li><strong>WCAG-AA-Audit (Q4/2026):</strong> unverändert, jetzt als Zusage für Session; Insight und Work folgen 2026/27.</li>"
-                    "<li><strong>i18n Englisch:</strong> zurückgestellt auf „In Prüfung“. Deutsche Kommunen sind unser Markt, Englisch bringt aktuell keinen Kundennutzen.</li>"
-                    "<li><strong>Neu aufgenommen:</strong> Vergabeunterlagen, SLA, Release-Politik, Single Sign-on, Penetrationstest, Open-Data-Plattform, native App, hybride Gremiensitzungen, vollständige Ratsarbeit, Code-Qualität.</li>"
-                    "<li><strong>Selbst-Abstimmung am eigenen Gerät:</strong> aus „In Prüfung“ in das Epic „Hybride Sitzungen“ überführt und dort mit hoher Priorität geplant.</li>"
-                    "<li><strong>Open-Data-Portal:</strong> präzisiert zur vollwertigen Plattform für alle Verwaltungsdaten, nicht nur Ratsdaten.</li>"
-                    "<li><strong>Version 1.0:</strong> bleibt bei 2027; ein konkretes Quartal nennen wir, sobald der Pilotbetrieb läuft.</li>"
-                    "</ul>"
-                    "<h3>Was wir bewusst nicht bauen</h3>"
-                    "<ul>"
-                    "<li>Kein Windows-Installer für den Selbstbetrieb; unterstützt wird Docker Compose auf Linux.</li>"
-                    "<li>Keine Bezahlschranken für Sicherheitsfunktionen wie Zwei-Faktor-Authentifizierung, Verschlüsselung oder Audit-Log.</li>"
-                    "<li>Kein Tracking und keine Werbung im Bürgerportal, auch nicht in der App.</li>"
-                    "<li>Keine geschlossene Ausgabe der Plattform: mandari Session, Work und Insight bleiben unter AGPL-3.0.</li>"
-                    "</ul>"
-                ),
+            # Muster 5b: Änderungen als Begriffe (nicht dreimal Register hintereinander)
+            m.begriffe(
+                "Was sich zuletzt geändert hat",
+                [
+                    m.begriff("Release-Politik vereinfacht",
+                              "Unterstützt wird immer die jüngste Version. Pflegeversionen und Langzeitversionen (LTS) "
+                              "gibt es nicht mehr, und eine neue Hauptversion kündigen wir mindestens drei Monate vorher "
+                              "an.",
+                              link_label="Release- und Support-Politik",
+                              link_url="https://docs.mandari.de/entwicklung/release-politik/"),
+                    m.begriff("mandari Voice",
+                              "Neu auf der Roadmap: Übertragung, Live-Untertitel und Niederschrift als eigenes Produkt, "
+                              "in der Pilotphase. Der KI-Entwurf der Niederschrift in Session kommt über Voice.",
+                              link_label="mandari Voice ansehen", link_url="/voice/"),
+                    m.begriff("Kosten von Vorlagen und Kalender",
+                              "Mit mandari 0.13.1 geliefert, außerhalb des Zwei-Wochen-Takts."),
+                    m.begriff("Vorlagen in Einfacher Sprache",
+                              "Stand früher unter „In Prüfung“ und ist jetzt geliefert: Seit mandari 0.13 zeigt das "
+                              "Bürgerportal zu jedem Vorgang eine KI-Kurzfassung und auf Wunsch eine Fassung in "
+                              "Einfacher Sprache."),
+                    m.begriff("Release-Takt",
+                              "Seit mandari 0.13 erscheint alle zwei Wochen eine neue Version."),
+                ],
+                subline="Stand November 2026.",
                 anchor="aenderungen",
+            ),
+            *seeds_vergleich.roadmap_luecken(),
+            # Muster 5a: kurze Absätze links, Verweise rechts
+            m.randspalte(
+                "Was wir bewusst nicht bauen",
+                "<p>Einen Windows-Installer gibt es nicht. Für den Selbstbetrieb unterstützen wir Docker Compose unter "
+                "Linux.</p>"
+                "<p>Sicherheit kostet nichts extra: Zwei-Faktor-Anmeldung, Verschlüsselung und Audit-Log gibt es in "
+                "jedem Paket.</p>"
+                "<p>Im Bürgerportal und in der App gibt es weder Tracking noch Werbung.</p>"
+                "<p>Eine geschlossene Ausgabe wird es nicht geben. mandari Session, Work und Insight bleiben unter "
+                "AGPL-3.0.</p>",
+                [m.rand_links("Mehr dazu", ("Offener Quellcode", "/open-source/"), ("Trust Center", "/trust/"))],
+                anchor="nicht",
             ),
             m.einladung(
                 "Fehlt etwas?",
-                "Kommunen und Fraktionen, die mandari einsetzen, gestalten die Roadmap mit. Erstellen Sie ein Issue, "
-                "kommentieren Sie bestehende Vorschläge oder schreiben Sie uns direkt.",
+                "Kommunen und Fraktionen, die mandari einsetzen, gestalten die Roadmap mit. Legen Sie ein Issue an, "
+                "kommentieren Sie bestehende Vorschläge oder schreiben Sie uns.",
                 "Issue erstellen", "https://github.com/mandariOSS/mandari/issues/new",
                 link_label="Direkt schreiben", link_url="/kontakt/?subject=Roadmap-Idee",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Nächste Aktualisierung", "Dezember 2026", ""),
@@ -1562,6 +1509,9 @@ def get_marketing_definitions() -> dict:
         # ════════════════════════════════════════════════════════════
         "vergleich": seeds_vergleich.uebersichtsseite(),
         **{slug: seeds_vergleich.anbieterseite(slug) for slug in seeds_vergleich.ANBIETER},
+        # /vergleich/mandari-voice/ + /vergleich/mandari-voice-vs-<anbieter>/ (marketing/seeds_vergleich_voice.py)
+        "mandari-voice": seeds_vergleich_voice.uebersichtsseite(),
+        **{slug: seeds_vergleich_voice.anbieterseite(slug) for slug in seeds_vergleich_voice.ANBIETER},
     }
 
 
@@ -1605,7 +1555,7 @@ def get_legal_definitions() -> dict:
             ("richtext_section", {
                 "header": hdr(title="KI-Komponenten"),
                 "background": "gray",
-                "body": "<p>Die KI-Funktionen nutzen Sprachmodelle mit offenen Gewichten (Open-Weight-LLMs) über <strong>Nebius Token Factory</strong> (Nebius B.V., Niederlande):</p><ul><li>Zusammenfassungen öffentlicher Ratsdokumente und KI-Recherche im Bürgerportal, als KI-erstellt gekennzeichnet</li><li>KI-Assistent in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Der Verarbeitungsort liegt je nach Modell innerhalb und außerhalb der EU, auch in den USA (Liste der Unterauftragsverarbeiter von Nebius). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
+                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente</li><li><strong>Scaleway Generative APIs</strong> (Scaleway SAS, Frankreich) mit Sprachmodellen mit offenen Gewichten (Open-Weight-LLMs: GLM 5.3, DeepSeek V4.1 Flash, gpt-oss-120b): KI-Recherche und Ortsangaben im Bürgerportal, KI-Funktionen in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; Scaleway in Rechenzentren in Paris (Frankreich, EU). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
             }),
             ("richtext_section", {
                 "header": hdr(title="Software-Lizenzen"),
@@ -1639,6 +1589,133 @@ def get_release_definitions() -> dict:
     """
 
     return {
+        # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14/ — mandari 0.14, 01.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14": {
+            "meta": {
+                "title": "mandari 0.14",
+                "version": "0.14.0",
+                "release_type": "minor",
+                "release_date": "2026-12-01",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.0",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14 vom 1. Dezember 2026: Dokumente in Work sehen aus wie das fertige PDF, KI-Credits "
+                    "statt Kontingent, und alles, was Session und Work können, geht auch über die offene Schnittstelle."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.14 bringt einen neuen Editor für Dokumente in Work: Sie schreiben auf echten "
+                    "Seiten, so wie das Dokument später gedruckt aussieht. Außerdem steht mandari jetzt anderen "
+                    "Programmen offen. Alles, was Sie in mandari Session und mandari Work tun, geht auch über die "
+                    "offene Schnittstelle.</p>"
+                    "<p>Vor der Veröffentlichung haben wir die Version auf unserer Testumgebung mit allen Rollen "
+                    "durchgeprüft.</p>"
+                )),
+                _release_section("Für Fraktionen: Dokumente wie gedruckt", (
+                    "<ul>"
+                    "<li>Der Editor zeigt Seiten mit Kopf- und Fußzeile und Seitenumbruch, genau wie im PDF.</li>"
+                    "<li>Einen Antrag als PDF, etwa mit Briefkopf, übernehmen Sie und schreiben darin weiter. Logo "
+                    "und Briefkopf bleiben, wo sie waren, und jede Zeile steht wie im Original.</li>"
+                    "<li>Fertige Dokumente laden Sie als PDF, Word, OpenDocument, Markdown oder Text herunter.</li>"
+                    "<li>Änderungsvorschläge gehen Sie der Reihe nach durch. Nach jedem Annehmen oder Ablehnen "
+                    "springt der Editor zum nächsten offenen Vorschlag.</li>"
+                    "<li>Die KI überarbeitet eine markierte Stelle als Änderungsvorschlag. Sie entscheiden, ob er "
+                    "übernommen wird.</li>"
+                    "<li>Entwürfe tragen auf Wunsch das Wasserzeichen „Entwurf“, und aus einem Dokument wird mit "
+                    "einem Klick eine Vorlage.</li>"
+                    "<li>Große Dokumente mit Bildern werden wieder zuverlässig gesichert.</li>"
+                    "</ul>"
+                )),
+                _release_section("KI-Credits statt Kontingent", (
+                    "<p>Die KI-Funktionen in Work rechnen jetzt in KI-Credits. Jede Organisation bekommt jeden Monat "
+                    "freie Credits. Reichen sie nicht, kaufen Sie im Kundenportal ein Paket mit 10.000 Credits für "
+                    "14,99 €. Gekaufte Credits verfallen nicht.</p>"
+                )),
+                _release_section("Für Verwaltungen: mandari Session", (
+                    "<ul>"
+                    "<li>Im Sitzungscockpit unterbrechen Sie eine Sitzung und setzen sie später fort. Beginn und "
+                    "Ende der Unterbrechung stehen im Protokoll.</li>"
+                    "<li>Einen Protokolldienst können Sie anbinden. Er erfährt, welcher Tagesordnungspunkt gerade "
+                    "läuft, und gibt seinen Entwurf der Niederschrift als Vorschlag zurück. Ob der Vorschlag "
+                    "übernommen wird, entscheidet die Schriftführung.</li>"
+                    "</ul>"
+                )),
+                _release_section("Offen für andere Programme", (
+                    "<p>Jede Änderung in mandari Session und mandari Work läuft jetzt über dieselbe Schnittstelle, "
+                    "auch die über unsere eigene Oberfläche. Ein Fachverfahren der Verwaltung oder ein Werkzeug der "
+                    "Fraktion legt damit Sitzungen, Vorlagen, Aufgaben oder Dokumente an, mit denselben Rechten und "
+                    "Prüfungen wie in mandari selbst.</p>"
+                    "<p>Programme melden sich dafür über mandari an (OpenID Connect), im Namen einer Person oder als "
+                    "Dienstkonto einer Kommune. Was ein Programm darf, legen Sie bei der Freigabe fest. Die "
+                    "Einzelheiten stehen in der <a href=\"https://docs.mandari.de/\">Dokumentation</a>.</p>"
+                )),
+                _release_section("Im Bürgerportal", (
+                    "<ul>"
+                    "<li>Die Karte zeigt genauere Orte. Briefköpfe und Absender gelten nicht mehr als Ort eines "
+                    "Vorgangs.</li>"
+                    "<li>Tagesordnungspunkte anstehender Sitzungen nennen ihre Vorlage jetzt auch bei Kommunen mit "
+                    "ALLRIS.</li>"
+                    "<li>Aufgeklappte Auswahllisten sind im dunklen Modus wieder lesbar.</li>"
+                    "</ul>"
+                )),
+                _release_section("Wenn Sie mandari selbst betreiben", (
+                    "<p>Session, Work und das Bürgerportal lassen sich je Installation einzeln abschalten. Wer nur "
+                    "das Bürgerportal betreibt, bekommt keine Adressen und Zeitpläne der anderen Module. Für Cache "
+                    "und Sperren nutzt mandari jetzt Valkey statt Redis, weil Redis nicht mehr unter einer offenen "
+                    "Lizenz steht. Unterstützt wird künftig immer die jüngste Version; Pflegeversionen gibt es nicht "
+                    "mehr.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.0\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-13-4/ — mandari 0.13.4, 21.11.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-13-4": {
+            "meta": {
+                "title": "mandari 0.13.4",
+                "version": "0.13.4",
+                "release_type": "patch",
+                "release_date": "2026-11-21",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.13.4",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.13.4 – Release-Notes",
+                "search_description": (
+                    "mandari 0.13.4 vom 21. November 2026: Das Bürgerportal zeigt Personen nur noch, solange sie "
+                    "ein Amt haben, und keine Fotos mehr."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.13.4 zeigt im Bürgerportal weniger persönliche Daten. Öffentlich erscheint nur "
+                    "noch, wer derzeit ein Amt hat, also in einem bestehenden Gremium Mitglied ist. Wer kein Amt "
+                    "mehr hat, bleibt im Bestand, wird aber nicht mehr angezeigt.</p>"
+                    "<ul>"
+                    "<li>Statt Fotos zeigt das Bürgerportal die Initialen.</li>"
+                    "<li>Kontaktdaten von Personen stehen nicht mehr auf den Seiten.</li>"
+                    "<li>Vorlagen mit sensiblen Angaben über Personen landen nicht mehr im Suchindex.</li>"
+                    "</ul>"
+                    "<p>mandari Session ändert sich dadurch nicht.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.13.4\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
         # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-13-3/ — mandari 0.13.3, 21.11.2026
         # ════════════════════════════════════════════════════════════
@@ -1900,10 +1977,10 @@ def get_release_definitions() -> dict:
                     "<a href=\"/releases/mandari-0-11-2/\">mandari 0.11.2</a> erschienen sind, und weitere "
                     "aus derselben internen Prüfung. Eine Ausnutzung ist uns nicht bekannt. Wenn Sie mandari "
                     "selbst betreiben, aktualisieren Sie bitte zügig.</p>"
-                    "<p>Ab jetzt erscheint alle zwei Wochen eine neue Version. Die erste Version jedes "
-                    "Quartals ist eine Pflegeversion mit sechs Monaten Sicherheitskorrekturen. Die Regeln "
-                    "stehen in der <a href=\"https://docs.mandari.de/entwicklung/release-politik/\">Release- "
-                    "und Support-Politik</a>.</p>"
+                    "<p>Ab jetzt erscheint alle zwei Wochen eine neue Version. Die Regeln stehen in der "
+                    "<a href=\"https://docs.mandari.de/entwicklung/release-politik/\">Release- und "
+                    "Support-Politik</a>. Nachtrag vom 26. November 2026: Pflegeversionen mit sechs Monaten "
+                    "Sicherheitskorrekturen gibt es nicht mehr. Unterstützt wird die jüngste Version.</p>"
                 )),
                 _release_section("Alle Änderungen im Detail", (
                     "<p>Die vollständige Liste steht im "

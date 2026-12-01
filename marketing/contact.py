@@ -64,7 +64,7 @@ FORMATS = [("video", "Per Video"), ("telefon", "Am Telefon"), ("vor-ort", "Pers�
 # Alte Verweise wie /kontakt/?subject=Session-Angebot wählen das passende Thema vor.
 _SUBJECT_TOPICS = [
     (re.compile(r"migration|umstieg|alt-ris", re.I), "umstieg"),
-    (re.compile(r"kommune|session|pilot|oparl|adapter|dms|verwaltung|trust|demo", re.I), "verwaltung"),
+    (re.compile(r"kommune|session|voice|pilot|oparl|adapter|dms|verwaltung|trust|demo", re.I), "verwaltung"),
     (re.compile(r"work|fraktion|beta", re.I), "fraktion"),
     (re.compile(r"preis|angebot|managed|sepa", re.I), "angebot"),
     (re.compile(r"partner|reseller|förder|foerder|ngo|beirat", re.I), "partnerschaft"),

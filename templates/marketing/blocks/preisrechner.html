@@ -1,0 +1,170 @@
+{% load wagtailcore_tags baender %}
+{% comment %}
+Preisrechner (marketing/preisrechner.py, static/js/preisrechner.js): links die Fragen, rechts das Ergebnis im Monat,
+im Jahr, einmalig und im ersten Jahr zusammen. Verwaltungen wählen mit Ja/Nein: mandari Session, mandari Voice und
+Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Fraktionen wählen ihre Größe (Stufe von
+mandari Work ab dem 01.01.2027) und die Zahlweise; bis zum 31.12.2026 steht der bisherige Preis dabei. Eine Ebene: die Fragen stehen direkt auf dem
+Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
+darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am unteren Rand.
+{% endcomment %}
+<section class="{% abschnitt band band_anfang band_ende %}">
+    <div class="wrap scroll-mt-24" id="{{ self.header.anchor_id|default:'rechner' }}">
+        <div class="m-kopf-zeile">
+            <h2 class="t-h2 m-tinte">{{ self.header.title|default:"Was kostet mandari für Sie?" }}</h2>
+            {% if self.header.subline %}<p class="t-lead m-text">{{ self.header.subline }}</p>{% endif %}
+        </div>
+        {{ rechner_daten|json_script:"preisrechner-daten" }}
+        <div x-data="preisrechner" x-cloak x-effect="merken()" class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start" :class="leisteZeigen && 'rechner-mit-leiste'">
+            <form class="rechner lg:col-span-7" @submit.prevent aria-label="Preisrechner">
+                <fieldset>
+                    <legend class="rechner-frage">Wer nutzt mandari?</legend>
+                    <div class="rechner-wahl">
+                        <label class="rechner-option"><input type="radio" name="fuer" value="verwaltung" x-model="fuer"><span><span class="rechner-titel">Verwaltung</span> <span class="rechner-hilfe">Kommune, Kreis oder Zweckverband</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="fraktion" x-model="fuer"><span><span class="rechner-titel">Fraktion oder Gruppe</span> <span class="rechner-hilfe">mandari Work, Preis nach Größe der Fraktion</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="buerger" x-model="fuer"><span><span class="rechner-titel">Bürgerin oder Bürger</span> <span class="rechner-hilfe">mandari Insight, das Bürgerportal</span></span></label>
+                    </div>
+                </fieldset>
+
+                <div x-show="fuer === 'verwaltung'" class="rechner-schritte">
+                    <div>
+                        <label for="rechner-einwohner" class="rechner-frage">Einwohnerzahl</label>
+                        <input id="rechner-einwohner" name="einwohner" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="z. B. 25.000…" class="rechner-feld" :value="ew" @input="eingabe($event)" aria-describedby="rechner-klasse">
+                        <p id="rechner-klasse" class="rechner-hilfe mt-2" x-text="klassenText"></p>
+                        <label class="rechner-haken mt-3"><input type="checkbox" name="kreis" x-model="kreis"><span>Landkreis oder Region (zählt eine Klasse niedriger)</span></label>
+                    </div>
+
+                    <fieldset>
+                        <legend class="rechner-frage">Was brauchen Sie?</legend>
+                        <div class="rechner-wahl">
+                            <label class="rechner-option"><input type="checkbox" name="session" x-model="session"><span><span class="rechner-titel">mandari Session <span class="rechner-preis" x-text="preisText('session')"></span></span> <span class="rechner-hilfe">Ratsinformationssystem und Sitzungsdienst, Bürgerportal und OParl inklusive</span></span></label>
+                            <label class="rechner-option"><input type="checkbox" name="voice" x-model="voiceAn"><span><span class="rechner-titel">mandari Voice <span class="rechner-preis" x-text="preisText(paket)"></span></span> <span class="rechner-hilfe">Niederschrift aus der Aufnahme, auf Wunsch mit Livestream und Untertiteln</span></span></label>
+                            <div x-show="voiceAn" class="rechner-unter">
+                                <fieldset>
+                                    <legend class="sr-only">Paket von mandari Voice</legend>
+                                    <label class="rechner-haken"><input type="radio" name="paket" value="minutes" x-model="paket"><span><strong>Voice Minutes</strong>: Niederschrift aus der Aufnahme</span></label>
+                                    <label class="rechner-haken mt-2"><input type="radio" name="paket" value="komplett" x-model="paket"><span><strong>Voice Komplett</strong>: dazu Livestream, Live-Untertitel und hybride Sitzungen</span></label>
+                                </fieldset>
+                                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <label for="rechner-saele" class="text-base m-tinte">Säle mit Voice Bridge</label>
+                                    <input id="rechner-saele" name="saele" type="number" min="0" max="20" step="1" inputmode="numeric" class="rechner-feld rechner-feld-kurz" x-model="saele">
+                                    <span class="rechner-hilfe w-full">Gerät für die Konferenzanlage im Saal, {{ rechner_bridge }} einmalig je Saal. Ohne Bridge nehmen Sie im Browser auf oder laden die Aufnahme hoch.</span>
+                                </div>
+                            </div>
+                            <label class="rechner-option"><input type="checkbox" name="flat" x-model="flat"><span><span class="rechner-titel">Work für alle Fraktionen <span class="rechner-preis" x-text="preisText(flatFeld)"></span></span> <span class="rechner-hilfe">mandari Work für jede Fraktion und Gruppe im Rat, ein Betrag für die Kommune</span></span></label>
+                        </div>
+                        <p class="rechner-hilfe mt-3">Mit mandari Session sinken die laufenden Kosten von mandari Voice um {{ rechner_daten.nachlass_session }} %, Einrichtung und Voice Bridge ausgenommen. Work für alle Fraktionen kostet mit mandari Session weniger.</p>
+                    </fieldset>
+                </div>
+
+                <div x-show="fuer === 'fraktion'" class="rechner-schritte">
+                    <fieldset>
+                        <legend class="rechner-frage">Wie groß ist Ihre Fraktion?</legend>
+                        <div class="rechner-wahl">
+                            <template x-for="s in d.work.stufen" :key="s.kuerzel">
+                                <label class="rechner-option"><input type="radio" name="stufe" :value="s.kuerzel" x-model="stufe"><span><span class="rechner-titel"><span x-text="s.name"></span> <span class="rechner-preis" x-text="eur(s.monat) + ' im Monat'"></span></span> <span class="rechner-hilfe" x-text="s.groesse"></span></span></label>
+                            </template>
+                        </div>
+                        <p class="rechner-hilfe mt-3">Gezählt werden die gewählten Mandatsträger:innen. Mitglieder ohne Mandat sind unbegrenzt dabei.</p>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="rechner-frage">Zahlweise</legend>
+                        <div class="rechner-wahl">
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workStufe.monat) + ' im Monat'"></span></span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workStufe.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
+                        </div>
+                    </fieldset>
+                    <label class="rechner-haken"><input type="checkbox" name="domain" x-model="domain"><span>Eigene Domain für Ihr Arbeitsportal, <span x-text="eur(d.work.domain)"></span> im Monat</span></label>
+                </div>
+            </form>
+
+            <aside x-ref="ergebnis" tabindex="-1" class="rechner-ergebnis lg:col-span-5 lg:sticky lg:top-28" aria-label="Ihr Preis">
+                <h3 class="t-h3 m-tinte">Ihr Preis</h3>
+
+                <p x-show="!fuer" class="mt-3 text-base m-text">Wählen Sie, wer mandari nutzt. Der Preis steht dann hier.</p>
+
+                <div x-show="fuer === 'verwaltung'" aria-live="polite">
+                    <p x-show="!einwohner" class="mt-3 text-base m-text">Geben Sie die Einwohnerzahl ein.</p>
+                    <p x-show="klasse === 'individuell'" class="mt-3 text-base m-text">Ab 500.000 Einwohner:innen erstellen wir ein Angebot.</p>
+                    <div x-show="hatKlasse">
+                        <p x-show="!gewaehlt" class="mt-3 text-base m-text">Wählen Sie mindestens ein Produkt.</p>
+                        <dl x-show="gewaehlt" class="rechner-zeilen">
+                            <div x-show="session"><dt>mandari Session</dt><dd x-text="eur(sessionMonat)"></dd></div>
+                            <div x-show="voiceAn"><dt x-text="voiceName"></dt><dd x-text="eur(voiceMonat)"></dd></div>
+                            <div x-show="voiceAn && session"><dt>Nachlass auf Voice mit Session</dt><dd x-text="'− ' + eur(nachlass)"></dd></div>
+                            <div x-show="flat"><dt>Work für alle Fraktionen</dt><dd x-text="eur(flatMonat)"></dd></div>
+                        </dl>
+                        <div x-show="gewaehlt" class="rechner-summe">
+                            <p><span class="rechner-betrag" x-text="eur(monat)"></span> <span class="m-text">im Monat</span></p>
+                            <p class="mt-1 text-base m-text"><span x-text="eur(jahr)"></span> im Jahr, Jahresvertrag</p>
+                            <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(monat))"></span> netto im Monat zzgl. 19 % USt</p>
+                        </div>
+                        <dl x-show="gewaehlt" class="rechner-zeilen">
+                            <div x-show="einrichtungSession"><dt>Einrichtung Session, einmalig</dt><dd x-text="(hatKlasse && klasse.session_einrichtung_ab ? 'ab ' : '') + eur(einrichtungSession)"></dd></div>
+                            <div x-show="einrichtungVoice"><dt>Einrichtung Voice, einmalig</dt><dd x-text="(hatKlasse && klasse.einrichtung_ab ? 'ab ' : '') + eur(einrichtungVoice)"></dd></div>
+                            <div x-show="anzahlSaele > 0 && voiceAn"><dt x-text="anzahlSaele + ' × Voice Bridge, einmalig'"></dt><dd x-text="eur(bridge)"></dd></div>
+                            <div class="rechner-gesamt"><dt>Im ersten Jahr zusammen</dt><dd x-text="ab(eur(erstesJahr))"></dd></div>
+                        </dl>
+                    </div>
+                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <a class="btn-primary" :href="anfrage">Angebot anfragen</a>
+                        <a x-show="voiceAn && paket === 'minutes'" class="textlink" :href="d.links.probephase">Voice drei Monate testen für <span x-text="eur(d.probephase)"></span></a>
+                    </div>
+                </div>
+
+                <div x-show="fuer === 'fraktion'" aria-live="polite">
+                    <dl class="rechner-zeilen">
+                        <div><dt x-text="'mandari Work, ' + workStufe.name"></dt><dd x-text="eur(workPreis)"></dd></div>
+                        <div x-show="domain"><dt>Eigene Domain</dt><dd x-text="eur(zahlung === 'jahr' ? d.work.domain * 12 : d.work.domain)"></dd></div>
+                    </dl>
+                    <div class="rechner-summe">
+                        <p><span class="rechner-betrag" x-text="eur(workBetrag)"></span> <span class="m-text" x-text="workEinheit"></span></p>
+                        <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(workBetrag))"></span> netto zzgl. 19 % USt</p>
+                        <p class="mt-3 text-base m-text">Unbegrenzt viele Mitglieder, 25 Gäste inklusive.</p>
+                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Bei einer Buchung bis zum 31. Dezember 2026 berechnen wir noch <span x-text="d.work.bisher ? eur(d.work.bisher.monat) : ''"></span> im Monat oder <span x-text="d.work.bisher ? eur(d.work.bisher.jahr) : ''"></span> im Jahr, gleich für jede Größe. Danach gelten die Stufen; laufende Abos wechseln mit dem nächsten Abrechnungszeitraum, wenn Sie im Kundenportal zustimmen.</p>
+                    </div>
+                    <div class="mt-6"><a class="btn-primary" :href="d.links.work" x-text="d.work.aufruf">{{ rechner_daten.work.aufruf }}</a></div>
+                </div>
+
+                <div x-show="fuer === 'buerger'">
+                    <div class="rechner-summe">
+                        <p><span class="rechner-betrag">0 €</span> <span class="m-text">für immer</span></p>
+                        <p class="mt-3 text-base m-text">Das Bürgerportal ist kostenlos. Sie brauchen kein Konto, und wir setzen kein Tracking ein.</p>
+                    </div>
+                    <div class="mt-6"><a class="btn-primary" :href="d.links.insight">Bürgerportal öffnen</a></div>
+                </div>
+            </aside>
+
+            {% comment %}Nur am Handy: der Preis bleibt am unteren Rand stehen, solange der Rechner im Bild ist und das
+            Ergebnis nicht. Ein Tipp auf den Preis springt zum Ergebnis mit allen Posten.{% endcomment %}
+            <div class="rechner-leiste" x-show="leisteZeigen"
+                 x-transition:enter="transition-opacity duration-150 motion-reduce:transition-none" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition-opacity duration-100 motion-reduce:transition-none" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                <button type="button" class="rechner-leiste-preis" @click="zumErgebnis()" :aria-label="'Ihr Preis: ' + leisteBetrag + ' ' + leisteEinheit + '. Alle Posten anzeigen'">
+                    <span class="block"><span class="rechner-leiste-betrag" x-text="leisteBetrag"></span> <span class="m-text" x-text="leisteEinheit"></span></span>
+                    <span class="rechner-leiste-zusatz" x-text="leisteZusatz"></span>
+                </button>
+                <a class="btn-primary rechner-leiste-knopf" :href="leisteZiel" x-text="leisteAufruf"></a>
+            </div>
+        </div>
+
+        <details class="rechner-tabelle" id="preistabelle">
+            <summary>Alle Preise für Verwaltungen nach Einwohnerzahl</summary>
+            <table class="reg mt-4">
+                <caption class="sr-only">Preise für Verwaltungen nach Einwohnerzahl, im Monat bei Jahresvertrag und einmalig, inklusive 19 % MwSt.</caption>
+                <thead><tr><th scope="col">Einwohner:innen</th><th scope="col">mandari Session</th><th scope="col">Voice Minutes</th><th scope="col">Voice Komplett</th><th scope="col">Work für alle Fraktionen</th></tr></thead>
+                <tbody>
+                    {% for z in rechner_tabelle %}
+                    <tr>
+                        <td><span class="reg-titel">{{ z.einwohner }}</span><span class="reg-ort">Klasse {{ z.klasse }}</span></td>
+                        <td data-spalte="mandari Session"><strong>{{ z.session }}</strong> im Monat<br><span class="m-leise">Einrichtung {{ z.session_einrichtung }}</span></td>
+                        <td data-spalte="Voice Minutes"><strong>{{ z.minutes }}</strong> im Monat<br><span class="m-leise">Einrichtung {{ z.minutes_einrichtung }}</span></td>
+                        <td data-spalte="Voice Komplett"><strong>{{ z.komplett }}</strong> im Monat<br><span class="m-leise">Einrichtung {{ z.komplett_einrichtung }}</span></td>
+                        <td data-spalte="Work für alle Fraktionen"><strong>{{ z.flat }}</strong> im Monat<br><span class="m-leise">ohne Session {{ z.flat_ohne }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if self.note %}<div class="mt-6 max-w-[45rem] text-base m-text richtext">{{ self.note|richtext }}</div>{% endif %}
+        </details>
+    </div>
+</section>

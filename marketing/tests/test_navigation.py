@@ -14,7 +14,9 @@ def kopfzeile(pfad):
 
 
 def linktexte(html, href):
-    return [" ".join(text.split()) for text in re.findall(rf'<a href="{re.escape(href)}"[^>]*>(.*?)</a>', html, re.S)]
+    """Sichtbarer Text der Links auf ``href`` (innere Spans aufgelöst, Leerraum zusammengefasst)."""
+    return [" ".join(re.sub(r"<[^>]+>", " ", text).split())
+            for text in re.findall(rf'<a href="{re.escape(href)}"[^>]*>(.*?)</a>', html, re.S)]
 
 
 class AktuellerBereichTests(SimpleTestCase):
@@ -37,11 +39,23 @@ class KopfzeileTests(SimpleTestCase):
         self.assertEqual(linktexte(html, "/insight/"), ["Bürgerportal"])
         self.assertEqual(html.count("Bürgerportal"), 1)
 
-    def test_produkte_menue_nennt_buerger_innen(self):
+    def test_produkte_menue_nennt_produkte_mit_zweck(self):
+        # Desktop-Menü und Slide-Menü: vier Produkte gleich gebaut, Name und Zweck (Sven 25.11.2026)
         html = kopfzeile("/preise/")
-        # Desktop-Menü und Slide-Menü
-        self.assertEqual(linktexte(html, "/produkte/#insight"), ["Für Bürger:innen", "Für Bürger:innen"])
+        for href, text in (("/kommunen/", "mandari Session Sitzungsdienst für Verwaltungen"),
+                           ("/fraktionen/", "mandari Work Ratsarbeit für Fraktionen"),
+                           ("/produkte/#insight", "mandari Insight Ratsinformationen für Bürger:innen"),
+                           ("/produkte/", "Alle Produkte")):
+            self.assertEqual(linktexte(html, href), [text, text], href)
         self.assertEqual(linktexte(html, "/accounts/login/?next=/work/"), ["Anmelden", "Anmelden"])
+
+    def test_produkte_menue_nennt_mandari_voice(self):
+        # Eigenständiges Produkt: wie die anderen mit Name und Zweck (Desktop und Slide-Menü), als Bereich markiert
+        html = kopfzeile("/preise/")
+        self.assertEqual(linktexte(html, "/voice/"), ["mandari Voice Übertragung und Niederschrift"] * 2)
+        knopf = re.compile(r'<button[^>]*aria-controls="produkte-menue"[^>]*>', re.S)
+        self.assertIn('data-aktiv="true"', knopf.search(kopfzeile("/voice/")).group(0))
+        self.assertEqual(kopfzeile("/voice/").count('href="/voice/" aria-current="page"'), 2)
 
     def test_produkte_knopf_zeigt_aktuellen_bereich(self):
         knopf = re.compile(r'<button[^>]*aria-controls="produkte-menue"[^>]*>', re.S)

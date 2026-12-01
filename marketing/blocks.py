@@ -502,7 +502,8 @@ class SplitRowsBlock(StructBlock):
 # ── Randspalte (Muster 5a), auch in Häufigen Fragen und Dokumentseiten ──
 
 LINK_FEATURES = ["bold", "italic", "link"]
-PRODUKT_CHOICES = [("session", "mandari Session"), ("work", "mandari Work"), ("insight", "mandari Insight")]
+PRODUKT_CHOICES = [("session", "mandari Session"), ("work", "mandari Work"), ("insight", "mandari Insight"),
+                   ("voice", "mandari Voice")]
 
 
 class LinkBlock(StructBlock):
@@ -775,6 +776,8 @@ class ComparisonTableBlock(StructBlock):
     header = SectionHeaderBlock(required=False)
     competitor_label = CharBlock(required=True, help_text="Spaltentitel des Anbieters, z. B. 'ALLRIS (CC e-gov)'")
     groups = ListBlock(ComparisonGroupBlock(), min_num=1)
+    aufklappbar = BooleanBlock(required=False, default=False,
+                               help_text="Tabelle eingeklappt zeigen (Inhalt bleibt im HTML)")
     footnote = RichTextBlock(
         required=False,
         features=["bold", "italic", "link"],
@@ -840,6 +843,8 @@ class FeatureMatrixBlock(StructBlock):
     groups = ListBlock(FeatureGroupBlock(), min_num=1)
     show_legend = BooleanBlock(required=False, default=True, help_text="Legende der Symbole anzeigen")
     footnote = RichTextBlock(required=False, features=["bold", "italic", "link"])
+    aufklappbar = BooleanBlock(required=False, default=False,
+                               help_text="Tabelle eingeklappt zeigen (Inhalt bleibt im HTML)")
 
     class Meta:
         template = "marketing/blocks/feature_matrix.html"
@@ -1246,7 +1251,7 @@ class ProduktbilderBlock(StructBlock):
     """M7: Text im Raster, echter Bildschirm bis an den Fensterrand, im Wechsel rechts und links."""
 
     header = SectionHeaderBlock(required=False)
-    eintraege = ListBlock(ProduktbildBlock(), min_num=1, max_num=3)
+    eintraege = ListBlock(ProduktbildBlock(), min_num=1, max_num=4)
     note = RichTextBlock(required=False, features=LINK_FEATURES)
 
     class Meta:
@@ -1487,6 +1492,31 @@ class KetteBlock(StructBlock):
         label = "Kette: Bildschirm und Schritte mit Ergebnis (M11c)"
 
 
+# ── Preisrechner ─────────────────────────────────────────────────────────
+
+
+class PreisrechnerBlock(StructBlock):
+    """Preisrechner auf /preise/: wer mandari nutzt, Einwohnerzahl und Produkte, dazu der Preis im Monat, im Jahr und
+    einmalig. Die Zahlen kommen aus marketing/preisrechner.py (eine Quelle für Rechner und Tabelle)."""
+
+    header = SectionHeaderBlock(required=False)
+    note = RichTextBlock(required=False, features=LINK_FEATURES)
+
+    def get_context(self, value, parent_context=None):
+        from marketing import preisrechner, seeds_voice
+
+        context = super().get_context(value, parent_context=parent_context)
+        context["rechner_daten"] = preisrechner.daten()
+        context["rechner_tabelle"] = preisrechner.tabelle()
+        context["rechner_bridge"] = seeds_voice.BRIDGE_PREIS
+        return context
+
+    class Meta:
+        template = "marketing/blocks/preisrechner.html"
+        icon = "table"
+        label = "Preisrechner"
+
+
 # ── M12 Entscheidungsbaum ─────────────────────────────────────────────────
 
 
@@ -1628,6 +1658,7 @@ class MarketingStreamBlock(StreamBlock):
     downloads = DownloadsBlock()
     tagesfolge = TagesfolgeBlock()
     kette = KetteBlock()
+    preisrechner = PreisrechnerBlock()
 
     class Meta:
         block_counts = {}  # No max-restrictions

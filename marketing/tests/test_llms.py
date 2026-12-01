@@ -72,6 +72,7 @@ class LlmsTxtTests(TestCase):
         self.assertIn("https://oparl.mandari.de/oparl/ (JSON, Feld bodyIndex)", text)
         self.assertIn("https://mandari.de/offene-daten/ ", text)
         self.assertIn("https://oparl.mandari.de/oparl/v1/body/muenster/papers", text)
+        self.assertIn("MCP-Server für KI-Assistenten (lesend, ohne Anmeldung): https://mandari.de/insight/mcp", text)
         self.assertIn("https://docs.mandari.de/llms.txt", text)
         self.assertIn("https://github.com/mandariOSS", text)
 
@@ -85,8 +86,8 @@ class LlmsTxtTests(TestCase):
         self.assertIn("heißt nicht, dass sie mandari einsetzt oder Kundin von mandari ist", hinweise)
         # Angaben über mandari nur aus den verlinkten Seiten, Stand wie in SPRACHE.md
         self.assertIn("statt zu schätzen", hinweise)
-        self.assertIn("mandari Session in der Pilotphase", hinweise)
-        for pfad in ("/produkte/", "/preise/", "/roadmap/", "/kontakt/", "/fraktionen/", "/kommunen/"):
+        self.assertIn("mandari Session und mandari Voice in der Pilotphase", hinweise)
+        for pfad in ("/produkte/", "/preise/", "/roadmap/", "/kontakt/", "/fraktionen/", "/kommunen/", "/voice/"):
             self.assertIn(f"https://mandari.de{pfad}", hinweise)
             self.assertEqual(self.client.get(pfad, HTTP_HOST="mandari.de").status_code, 200, pfad)
         self.assertIn("https://mandari.de/insight/k/muenster/", self._text())

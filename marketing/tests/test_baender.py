@@ -7,7 +7,14 @@ from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 from django.utils.safestring import mark_safe
 
-from marketing.templatetags.baender import abschnitt, band_folge, kernsatz_html, produkt_aus, produkt_ordnung
+from marketing.templatetags.baender import (
+    abschnitt,
+    band_folge,
+    bild_da,
+    kernsatz_html,
+    produkt_aus,
+    produkt_ordnung,
+)
 
 BAND = re.compile(r'<(?:section|div|nav|article)[^>]*class="[^"]*\bband-([a-z]+)\b')
 
@@ -87,6 +94,8 @@ class ProduktTests(SimpleTestCase):
         self.assertEqual(produkt_aus("Bürgerportal mandari Insight"), "insight")
         self.assertEqual(produkt_aus("Verwaltungs-RIS mandari Session"), "session")
         self.assertEqual(produkt_aus("Work (Fraktionen)"), "work")
+        self.assertEqual(produkt_aus("mandari Voice"), "voice")
+        self.assertEqual(produkt_aus("Voice Minutes"), "voice")
 
     def test_mehrere_oder_keins(self):
         self.assertEqual(produkt_aus("Session · Work · Insight"), "")
@@ -115,18 +124,18 @@ class SeitenTests(TestCase):
 
     def test_benachbarte_baender_unterscheiden_sich(self):
         for url in ["/", "/produkte/", "/fraktionen/", "/kommunen/", "/preise/", "/unternehmen/", "/presse/",
-                    "/roadmap/", "/vergabe/", "/open-source/", "/karriere/"]:
+                    "/roadmap/", "/vergabe/", "/open-source/", "/karriere/", "/voice/"]:
             baender = baender_der_seite(self.seite(url))
             self.assertGreater(len(baender), 2, url)
             for links, rechts in zip(baender, baender[1:]):
                 self.assertNotEqual(links, rechts, f"{url}: zweimal {links} nebeneinander ({baender})")
 
-    def test_startseite_zeigt_drei_halte_in_der_kennfarbe(self):
+    def test_startseite_zeigt_vier_halte_in_der_kennfarbe(self):
         # Muster 11a: je Produkt ein Halt auf dem Weg einer Ratssitzung, in fester Reihenfolge und gleich gebaut
         # (Zeitpunkt, Aussage, ein Bildschirm)
         html = self.seite("/")
         halte = re.findall(r'<li class="weg-halt produkt-(\w+)">(.*?)</li>', html, re.S)
-        self.assertEqual([produkt for produkt, _ in halte], ["session", "work", "insight"])
+        self.assertEqual([produkt for produkt, _ in halte], ["session", "work", "voice", "insight"])
         for produkt, halt in halte:
             self.assertEqual(halt.count('<p class="wann">'), 1, produkt)
             self.assertEqual(halt.count("<img"), 1, produkt)
@@ -143,28 +152,46 @@ class SeitenTests(TestCase):
         self.assertNotIn(" links scroll-mt-24", html)
         self.assertLess(html.find("bleed produkt-session"), html.find("bleed produkt-work"))
         self.assertLess(html.find("bleed produkt-work"), html.find("bleed produkt-insight"))
+        # mandari Voice: Solange sein Bildschirm fehlt, stehen die Eckdaten in der Kennfläche, ohne kaputtes Bild;
+        # liegen die Dateien vor (scripts/hero_avif.py), steht dort der Bildschirm wie bei den übrigen Produkten
+        voice = html[html.find('class="wrap bleed produkt-voice scroll-mt-24"'):]
+        voice = voice[:voice.find("</article>")]
+        self.assertGreater(html.find("bleed produkt-voice"), html.find("bleed produkt-insight"))
+        self.assertIn("Pilotphase", voice)
+        if bild_da("voice"):
+            self.assertIn("hero-voice-1600", voice)
+        else:
+            self.assertIn('class="bildfeld bildfeld-fakten"', voice)
+            self.assertNotIn("<img", voice)
+            self.assertNotIn("hero-voice", html)
 
-    def test_trust_center_als_dokumentseite(self):
-        # Muster 4: Inhaltsleiste links, Text in Lesebreite, Randspalte mit Eckdaten; danach die Einladung
+    def test_trust_center_aus_mustern(self):
+        # Seit 25.11.2026 keine Dokumentseite mehr: Zusagen, Unterauftragsverarbeiter, Betrieb mit Randspalte,
+        # Unterlagen und Nachweise, Einladung; Bänder im Wechsel
         html = self.seite("/trust/")
-        self.assertEqual(baender_der_seite(html), ["hell", "tinte"])
-        self.assertIn('aria-label="Inhalt"', html)
-        for anker in ["dpa", "subprocessors", "hosting", "backup", "availability", "audits"]:
-            self.assertIn(f'href="#{anker}"', html)
+        self.assertEqual(baender_der_seite(html), ["hell", "grau", "hell", "grau", "hell", "tinte"])
+        self.assertNotIn('aria-label="Zum Dokument"', html)
+        # Sprungmarken, auf die andere Seiten verweisen, bleiben
+        for anker in ["ueberblick", "subprocessors", "backup", "audits"]:
             self.assertIn(f'id="{anker}"', html)
-        rand = html[html.find('aria-label="Zum Dokument"'):]
-        rand = rand[:rand.find("</aside>")]
-        self.assertIn("Betrieb in Deutschland", rand)
-        self.assertIn("in Deutschland und Finnland (EU)", rand)
-        self.assertIn('class="reg"', html)
-        self.assertIn('class="mt-4 zahlensatz"', html)
+        dienstleister = html[html.find('id="subprocessors"'):html.find('id="backup"')]
+        for name in ("Hetzner Online GmbH", "Scaleway SAS", "Anthropic, PBC", "Qonto SA", "Haufe-Lexware GmbH"):
+            self.assertIn(name, dienstleister)
+        self.assertNotIn("Nebius", html)
+        self.assertNotIn("Regolo", html)
+        # Verarbeitung außerhalb der EU steht offen in der Zeile des Anbieters
+        self.assertIn("Verarbeitung weltweit, auch in den USA.", dienstleister)
+        nachweise = html[html.find('id="audits"'):]
+        self.assertIn("status-da", nachweise)
+        self.assertIn("status-offen", nachweise)
 
     def test_ein_seitenkopf_fuer_alle_seiten(self):
         # Weiß, dieselbe Schriftstufe; Produktseiten zeigen rechts ein echtes Bild ihres Produkts
         bilder = {"/produkte/": ["hero-session-800", "hero-work-800", "hero-insight-muenster-800"],
-                  "/kommunen/": ["hero-session-800"], "/fraktionen/": ["hero-work-800"]}
+                  "/kommunen/": ["hero-session-800"], "/fraktionen/": ["hero-work-800"],
+                  "/voice/": ["hero-voice-800"]}
         for url in ["/produkte/", "/kommunen/", "/fraktionen/", "/preise/", "/unternehmen/", "/presse/",
-                    "/trust/", "/vergleich/", "/kontakt/", "/quellen/", "/impressum/", "/releases/"]:
+                    "/trust/", "/vergleich/", "/kontakt/", "/quellen/", "/impressum/", "/releases/", "/voice/"]:
             html = self.seite(url)
             self.assertEqual(baender_der_seite(html)[0], "hell", url)
             kopf = html[html.find('role="main"'):]
@@ -211,11 +238,13 @@ class SeitenTests(TestCase):
         self.assertLess(tabelle.find("Session (Verwaltung)"), tabelle.find("Work (Fraktionen)"))
         self.assertLess(tabelle.find("Work (Fraktionen)"), tabelle.find("Insight (Bürgerportal)"))
         preise = self.seite("/preise/")
-        self.assertLess(preise.find(">mandari Session</h3>"), preise.find(">mandari Work</h3>"))
-        self.assertLess(preise.find(">mandari Work</h3>"), preise.find(">mandari Insight</h3>"))
+        uebersicht = preise[preise.find('id="produkte"'):]
+        stellen = [uebersicht.find(f">mandari {name}</a>") for name in ("Session", "Work", "Insight", "Voice")]
+        self.assertNotIn(-1, stellen)
+        self.assertEqual(stellen, sorted(stellen))
 
     def test_einladung_am_ende_dunkel(self):
-        for url in ["/produkte/", "/preise/", "/unternehmen/"]:
+        for url in ["/produkte/", "/preise/", "/unternehmen/", "/voice/"]:
             self.assertEqual(baender_der_seite(self.seite(url))[-1], "tinte", url)
 
     def test_kontakt_hat_ueberschrift(self):

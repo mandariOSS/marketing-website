@@ -124,7 +124,7 @@ class SeitenTests(TestCase):
             self.assertTrue(s["url"].startswith("https://mandari.de/"))
             self.assertIn("AGPL-3.0-or-later", s["license"])
             self.assertNotIn("offers", s)
-            self.assertEqual(len(s["hasPart"]), 3)
+            self.assertEqual(len(s["hasPart"]), 4)
         for url in ["/", "/preise/", "/vergleich/"]:
             self.assertEqual(self.knoten(url, "SoftwareApplication"), [], url)
 
@@ -133,8 +133,10 @@ class SeitenTests(TestCase):
             return {k["name"]: k for k in self.knoten(url, "SoftwareApplication") if k["name"] != "mandari"}
 
         alle = produkte("/produkte/")
-        self.assertEqual(set(alle), {"mandari Session", "mandari Work", "mandari Insight"})
-        self.assertEqual(set(produkte("/ratsinformationssystem/")), set(alle))
+        self.assertEqual(set(alle), {"mandari Session", "mandari Work", "mandari Insight", "mandari Voice"})
+        # mandari Voice ist eigenständig: auf /produkte/, nicht auf der Sachseite zum Ratsinformationssystem
+        self.assertEqual(set(produkte("/ratsinformationssystem/")), set(alle) - {"mandari Voice"})
+        self.assertEqual(set(produkte("/voice/")), {"mandari Voice"})
         # Auf der eigenen Seite nur das eigene Produkt
         self.assertEqual(set(produkte("/kommunen/")), {"mandari Session"})
         self.assertEqual(set(produkte("/fraktionen/")), {"mandari Work"})
@@ -142,7 +144,7 @@ class SeitenTests(TestCase):
         # Stand wie in SPRACHE.md, damit KI-Suchen ihn nicht raten
         self.assertEqual({n: k["creativeWorkStatus"] for n, k in alle.items()},
                          {"mandari Session": "Pilotphase", "mandari Work": "Offene Beta",
-                          "mandari Insight": "Im Einsatz"})
+                          "mandari Insight": "Im Einsatz", "mandari Voice": "Pilotphase"})
         for name, knoten in alle.items():
             self.assertEqual(knoten["isPartOf"], {"@id": "https://mandari.de/#software"}, name)
             self.assertEqual(knoten["publisher"], {"@id": "https://mandari.de/#organisation"}, name)
@@ -163,7 +165,7 @@ class SeitenTests(TestCase):
 
     def test_faq_aus_jedem_akkordeon(self):
         definitionen = get_marketing_definitions()
-        for slug in ["preise", "ratsinformationssystem"]:
+        for slug in ["preise", "ratsinformationssystem", "voice"]:
             fragen = [item for typ, wert in definitionen[slug] if typ == "accordion_faq" for item in wert["items"]]
             faq = self.knoten(f"/{slug}/", "FAQPage")
             self.assertEqual(len(faq), 1, slug)

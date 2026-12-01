@@ -18,7 +18,8 @@ separat gehostet und entwickelt werden.
   Inhalt in `marketing/seeds_ris.py`), die Sachseiten Sitzungsmanagement, Bürgerinformationssystem und
   OParl-Schnittstelle (ebenso ohne Preise; `marketing/seeds_sitzungsmanagement.py`,
   `seeds_buergerinformationssystem.py`, `seeds_oparl.py`; die Adresse ist `/oparl-schnittstelle/`, weil `/oparl/`
-  in jeder Installation die OParl-API der Anwendung bedient), Für Fraktionen, Preise, Kommunen, Migration,
+  in jeder Installation die OParl-API der Anwendung bedient), die Produktseite mandari Voice (`/voice/`, Inhalt und
+  Preise von Voice in `marketing/seeds_voice.py`), Für Fraktionen, Preise, Kommunen, Migration,
   Roadmap, Trust Center, Transparenzbericht, Barrierefreiheit, Abuse,
   Open Source, Mitmachen, Partner, Über uns, Presse, Kontakt, Releases
   (der Blog ruht, siehe [Blog reaktivieren](#blog-reaktivieren))
@@ -314,6 +315,9 @@ marketing-website/
   `curl -sI -H 'Accept-Encoding: br' https://mandari.de/wstatic/css/styles.<hash>.css` zeigt `content-encoding: br`.
 - **Hero-Bilder** liegen je Breite als AVIF und WebP vor; vorgeladen wird das AVIF. Neue oder geänderte Bilder:
   WebP wie bisher ablegen, dann `python scripts/hero_avif.py` (Pillow mit AVIF, Vorlagen siehe Skript).
+  Das Bild von mandari Voice (`hero-voice`, Eintrag mit `folgt` in `PRODUKTE`) fehlt noch: Bis alle Breiten als WebP
+  und AVIF liegen, zeigen `/voice/` einen kompakten Kopf und `/produkte/` die Eckdaten in der Kennfläche
+  (`bild_da`). Ausliefern mit `python scripts/hero_avif.py --nur hero-voice --quelle hero-voice=pfad.png`.
 - **Bildschirme** in den Abschnitten (`static/images/bildschirme`, Liste in `marketing/bildschirme.py`,
   Vorlage `marketing/muster/_bildschirm.html`) sind Ausschnitte aus der öffentlichen Demo oder dem Bürgerportal:
   nur der Inhaltsbereich ohne Seitenleiste, doppelte Pixeldichte, heller Modus. Unter jedem Bild steht, woher
@@ -447,10 +451,10 @@ Gestaltungssystem (Kopfkommentar in `static/css/input.css`), damit Seitenwechsel
   aus `marketing/muster_daten.py`.
 - **Produktfarben:** Session Petrol `#0F5E8C` (vom Blau in Session abgeleitet,
   bewusst vom Indigo abgesetzt), Work Indigo `#4F46E5` (Standardfarbe in Work),
-  Insight Grün `#17703F`. Die Kennfarbe trägt Punkt, Zeitpunkt und Bildfläche eines Produkts (Weg auf der
+  Insight Grün `#17703F`, Voice Bernstein `#8A5300` (die eine warme Kennfarbe, dunkel `#F0B86E`). Die Kennfarbe trägt Punkt, Zeitpunkt und Bildfläche eines Produkts (Weg auf der
   Startseite, Tagesfolge, Kette); Flächen je Produkt (`_produkt.html`) sind hell zart getönt, dunkel neutral
   mit Namen und Link in der Kennfarbe.
-  Überall dieselbe Reihenfolge: Session, Work, Insight (auch Funktionsübersicht und Preise).
+  Überall dieselbe Reihenfolge: Session, Work, Insight, Voice (auch Funktionsübersicht und Preise).
 - **Formulare** (`/kontakt/`): ein Umschalter „Termin | Nachricht“, beide Formulare im selben
   Raster, alle Felder 48 px (Klasse `feld`), ein gefüllter Aufruf je Formular.
 - **Links:** eine Gestalt für Textlinks und Links im Fließtext; Aufrufe im Rich Text

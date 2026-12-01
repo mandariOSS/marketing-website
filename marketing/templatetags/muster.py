@@ -263,12 +263,13 @@ def dokument_stand(html):
 @register.simple_tag
 def produkt_ausschnitt(key):
     """Bildschirm eines Produkts für den angeschnittenen Ausschnitt (M7): ``url``, ``srcset`` (Querformate wie im
-    Hero) und der Alternativtext. Angezeigt wird er 58 rem breit (Handy 34 rem)."""
-    from .baender import BILD_ORDNER, PRODUKTE, QUER_BREITEN, _srcset
+    Hero) und der Alternativtext. Angezeigt wird er 58 rem breit (Handy 34 rem). ``None``, solange das Bild fehlt
+    (``bild_da``, mandari Voice): Dann stehen die Eckdaten in der Kennfläche."""
+    from .baender import BILD_ORDNER, PRODUKTE, QUER_BREITEN, _srcset, bild_da
 
-    bild = (PRODUKTE.get(key) or {}).get("bild")
-    if not bild:
+    if not bild_da(key):
         return None
+    bild = PRODUKTE[key]["bild"]
     return {"url": static(f"{BILD_ORDNER}/{bild['datei']}-1200.webp"), "srcset": _srcset(bild["datei"], QUER_BREITEN),
             "alt": bild["alt"]}
 

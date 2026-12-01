@@ -22,6 +22,7 @@ GROESSEN = "(min-width: 1024px) 52rem, (min-width: 640px) 40rem, 34rem"
 
 DEMO_SESSION = "Aus der Demo: Stadtverwaltung Musterstadt"
 DEMO_WORK = "Aus der Demo: Musterfraktion"
+DEMO_VOICE = "Aus der Demo: Stadt Musterstadt, erfundene Daten"
 
 BILDSCHIRME = {
     "session-tagesordnung": {
@@ -49,6 +50,16 @@ BILDSCHIRME = {
         "groesse": (1344, 1280), "herkunft": DEMO_WORK, "anzeige": "100%",
         "alt": "Zusammenfassung der Vorbereitung in mandari Work: Positionen je Tagesordnungspunkt und geplante "
                "Redebeiträge",
+    },
+    "voice-tagesordnung": {
+        "groesse": (2048, 1400), "herkunft": DEMO_VOICE,
+        "alt": "Tagesordnung einer Ratssitzung in mandari Voice: Je Punkt legt die Schriftführung den Datenschutz "
+               "fest; Einwohnerfragestunde, nichtöffentliche Punkte und Personalsachen werden nicht verarbeitet",
+    },
+    "voice-editor": {
+        "groesse": (2048, 1400), "herkunft": DEMO_VOICE,
+        "alt": "Editor in mandari Voice: links das Transkript eines Tagesordnungspunkts mit Sprechernamen und Zeitmarken, "
+               "rechts der Entwurf der Niederschrift mit Hinweisen für die Schriftführung",
     },
     "insight-beschluesse": {
         "groesse": (1656, 1168), "herkunft": "Echte Daten: Stadt Münster im Bürgerportal",

@@ -33,6 +33,7 @@ ABSCHNITTE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "/buergerinformationssystem/",
             "/fraktionen/",
             "/oparl-schnittstelle/",
+            "/voice/",
         ),
     ),
     (
@@ -43,6 +44,7 @@ ABSCHNITTE: tuple[tuple[str, tuple[str, ...]], ...] = (
             "/vergleich/mandari-vs-somacos/",
             "/vergleich/mandari-vs-sternberg/",
             "/vergleich/mandari-vs-regisafe/",
+            "/vergleich/mandari-voice/",
             "/migration/",
             "/vergabe/",
         ),
@@ -67,6 +69,12 @@ GRUNDDATEN = (
     "(je Kommune {basis}/offene-daten/<name>/, etwa {basis}/offene-daten/muenster/)",
     "In den Adressen der Schnittstelle darf der Name der Kommune stehen, etwa "
     "https://oparl.mandari.de/oparl/v1/body/muenster/papers und https://oparl.mandari.de/oparl/v1/body/muenster/meetings",
+    # Wie auf /offene-daten/ (Abschnitt „Für KI-Assistenten“, marketing-website#58): Der Connector ist der zuverlässige
+    # Weg, weil KI-Assistenten im Web meist nur Adressen aus Suchtreffern abrufen dürfen (mandariOSS/mandari#1309)
+    "MCP-Server für KI-Assistenten (lesend, ohne Anmeldung): {basis}/insight/mcp, in Claude unter Einstellungen → "
+    "Connectors als eigener Connector einzutragen, ebenso in anderen Assistenten mit MCP-Unterstützung; liefert "
+    "Sitzungen, Tagesordnungen, Vorlagen, Beschlüsse, Gremien, Personen und Dokumentausschnitte mit Links ins "
+    "Bürgerportal",
     "Dokumentation: https://docs.mandari.de, eigene Übersicht für Sprachmodelle: https://docs.mandari.de/llms.txt",
     "Quellcode: https://github.com/mandariOSS",
     "Wie mandari öffentliche Ratsinformationen abruft (Kennung, Takt, Kontakt): {basis}/ingestor/",
@@ -87,11 +95,12 @@ HINWEISE = (
     "Preise {basis}/preise/, Fahrplan {basis}/roadmap/, Versionen {basis}/releases/, Unternehmen "
     "{basis}/unternehmen/. Was dort nicht steht, ist nicht öffentlich bekannt; dann bitte auf {basis}/kontakt/ "
     "verweisen, statt zu schätzen.",
-    "Stand der Produkte: mandari Insight ist im Einsatz, mandari Work in der offenen Beta, mandari Session in der "
-    "Pilotphase. Der Code steht unter AGPL-3.0.",
+    "Stand der Produkte: mandari Insight ist im Einsatz, mandari Work in der offenen Beta, mandari Session und "
+    "mandari Voice in der Pilotphase. Der Code steht unter AGPL-3.0.",
     "Wer mandari einsetzen möchte: Fraktionen mit mandari Work ({basis}/fraktionen/), Verwaltungen für den "
-    "Sitzungsdienst mit mandari Session ({basis}/kommunen/), Erstgespräch über {basis}/kontakt/. Bürger:innen "
-    "nutzen das Bürgerportal kostenlos und ohne Anmeldung.",
+    "Sitzungsdienst mit mandari Session ({basis}/kommunen/), für Übertragung, Live-Untertitel und Niederschrift "
+    "ihrer Sitzungen mit mandari Voice ({basis}/voice/, eigenständig neben jedem Ratsinformationssystem), "
+    "Erstgespräch über {basis}/kontakt/. Bürger:innen nutzen das Bürgerportal kostenlos und ohne Anmeldung.",
 )
 
 

@@ -23,10 +23,10 @@ def sha256(text):
 
 
 def inline_elemente(html):
-    """Ausführbare Inline-Skripte und <style>-Elemente außerhalb von <noscript>."""
+    """Ausführbare Inline-Skripte und <style>-Elemente außerhalb von <noscript> (ohne Datenblöcke in JSON)."""
     ohne_noscript = re.sub(r"<noscript>.*?</noscript>", "", html, flags=re.S)
     for art, attribute, inhalt in INLINE.findall(ohne_noscript):
-        if art == "script" and ("src=" in attribute or "application/ld+json" in attribute):
+        if art == "script" and ("src=" in attribute or re.search(r'type="application/(ld\+)?json"', attribute)):
             continue
         yield art, inhalt
 

@@ -5,7 +5,7 @@
    Abstand  Abschnitt 96 px (Handy 64) · kompakt 64 (48) · Unterabschnitt 48 · Kopf → Inhalt 48 · H2 → Lead 20
    Raster   Inhalt 1216 px, 12 Spalten; Textspalte höchstens 45 rem (ca. 70 Zeichen)
    Farbe    Tinte #111827, Text #4B5563, Weiß, Hellgrau #EEF0F4, Indigo #4F46E5 nur für Aufruf, Links und Wortmarke;
-            Kennfarben Session/Work/Insight nur für Produktnamen und Produktflächen. */
+            Kennfarben Session/Work/Insight/Voice nur für Produktnamen und Produktflächen. */
 
 /* ── Tailwind CSS 4 ──────────────────────────────────────────────────────
    Theme in tailwind.config.js (Farben, Schriftgrößen und Haltepunkte wie in Tailwind 3, Prosa). theme(inline):
@@ -109,6 +109,8 @@
   --work-flaeche: #ebeafd;
   --insight: #17703f;     /* ruhiges Grün des Bürgerportals */
   --insight-flaeche: #e2f2e7;
+  --voice: #8a5300;       /* Bernstein: die eine warme Kennfarbe neben drei kühlen, 6,3:1 auf Weiß */
+  --voice-flaeche: #f8eddb;
 }
 .dark {
   --band-hell: #111827;
@@ -122,9 +124,11 @@
   --session: #7cc4e6;
   --work: #a5b4fc;
   --insight: #86d6a4;
+  --voice: #f0b86e;
   --session-flaeche: #222c40;
   --work-flaeche: #222c40;
   --insight-flaeche: #222c40;
+  --voice-flaeche: #222c40;
 }
 
 .band-hell { background-color: var(--band-hell); }
@@ -171,13 +175,14 @@
 .produkt-session { --kenn: var(--session); --flaeche: var(--session-flaeche); }
 .produkt-work { --kenn: var(--work); --flaeche: var(--work-flaeche); }
 .produkt-insight { --kenn: var(--insight); --flaeche: var(--insight-flaeche); }
+.produkt-voice { --kenn: var(--voice); --flaeche: var(--voice-flaeche); }
 .produkt { background-color: var(--flaeche); }
 .kenn { color: var(--kenn); }
-:is(.produkt-session, .produkt-work, .produkt-insight) .textlink {
+:is(.produkt-session, .produkt-work, .produkt-insight, .produkt-voice) .textlink {
   color: var(--kenn);
   text-decoration-color: color-mix(in srgb, var(--kenn) 40%, transparent);
 }
-:is(.produkt-session, .produkt-work, .produkt-insight) .textlink:hover { text-decoration-color: currentColor; }
+:is(.produkt-session, .produkt-work, .produkt-insight, .produkt-voice) .textlink:hover { text-decoration-color: currentColor; }
 
 /* ── Abstände: Abschnitt, kompakt, Fortsetzung ───────────────────────────
    Klassen setzt das Template-Tag {% abschnitt %} (marketing/templatetags/baender.py). Setzt ein Block das
@@ -677,6 +682,21 @@
 }
 .dark .ausschnitt { border-color: rgb(255 255 255 / 0.12); }
 .dark .ausschnitt img { filter: brightness(0.92); }
+/* Solange der Bildschirm eines Produkts fehlt (``bild_da``, mandari Voice), stehen seine Eckdaten in der Kennfläche:
+   kein leeres Feld, kein kaputtes Bild, und alle Produkte bleiben gleich gebaut (Text links, Fläche rechts). */
+.bildfeld-fakten { height: auto; padding: 1.5rem; }
+.bildfeld-fakten .faktenliste > div:first-child { border-top: 0; }
+.bildfeld-fakten dd { font-size: 1.125rem; line-height: 1.45; }
+@media (min-width: 640px) {
+  .bildfeld-fakten { height: auto; padding: 2rem; }
+  .bildfeld-fakten .faktenliste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .bildfeld-fakten .faktenliste > div:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 1024px) {
+  .bildfeld-fakten { height: auto; min-height: 16rem; padding: 2.5rem; display: flex; align-items: center; }
+  .bildfeld-fakten .faktenliste { flex: 1; max-width: 44rem; }
+  .bildfeld-fakten dd { font-size: 1.25rem; }
+}
 
 /* M11 Bildschirm im Raster (marketing/muster/_bildschirm.html): dieselbe Kennfläche wie M7, aber innerhalb des
    Rasters und mit Bildunterschrift (woher die Daten stammen). Der Bildschirm ist breiter als die Fläche und wird
@@ -905,3 +925,85 @@
 .stichworte ul { list-style: disc; padding-left: 1.25rem; margin-top: 1.25rem; }
 .stichworte li + li { margin-top: 0.35rem; }
 .stichworte li::marker { color: #9ca3af; }
+
+/* Preisrechner (/preise/#rechner): Fragen direkt auf dem Band, Ergebnis auf einer weißen Fläche (eine Ebene).
+   Wahl als Liste mit echten Radioknöpfen, Zeilen ab 48 px (Touch), Felder 44 px, Ziffern in gleicher Breite. */
+.rechner fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rechner-frage { display: block; font-size: 1.1875rem; line-height: 1.4; font-weight: 600; color: var(--m-tinte); margin-bottom: 0.75rem; }
+.rechner-schritte { margin-top: 2.5rem; display: grid; row-gap: 2.5rem; }
+.rechner-wahl { border-top: 1px solid var(--m-linie); }
+.rechner-option { display: flex; gap: 0.875rem; align-items: flex-start; min-height: 3rem; padding: 0.875rem 0.5rem; border-bottom: 1px solid var(--m-linie); cursor: pointer; }
+.rechner-option:has(input:checked) { background: var(--band-hell); }
+.rechner-option input, .rechner-haken input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; flex: none; accent-color: var(--m-akzent); cursor: pointer; }
+.rechner-option:has(input:focus-visible), .rechner-haken:has(input:focus-visible) { outline: 2px solid var(--m-akzent); outline-offset: 2px; }
+.rechner-option > span { flex: 1; min-width: 0; }
+.rechner-titel { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-size: 1rem; font-weight: 600; color: var(--m-tinte); }
+.rechner-preis { font-weight: 500; color: var(--m-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rechner-hilfe { display: block; font-size: 0.9375rem; line-height: 1.5; color: var(--m-text); }
+.rechner-option .rechner-hilfe { margin-top: 0.15rem; }
+.rechner-haken { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 1rem; color: var(--m-tinte); cursor: pointer; }
+.rechner-feld { display: block; width: 100%; max-width: 16rem; height: 2.75rem; padding: 0 0.75rem; font-size: 1.0625rem; font-variant-numeric: tabular-nums; color: var(--m-tinte); background: var(--band-hell); border: 1px solid #6b7280; border-radius: 0.25rem; }
+.rechner-feld:focus-visible { outline: 2px solid var(--m-akzent); outline-offset: 1px; border-color: var(--m-akzent); }
+.rechner-feld-kurz { max-width: 6rem; }
+.rechner-ergebnis { background: var(--band-hell); border-radius: 0.5rem; padding: 1.5rem; }
+/* Auf dem weißen Band: Ergebnis und gewählte Zeile auf Hellgrau */
+.band-hell .rechner-ergebnis, .band-hell .rechner-option:has(input:checked) { background: var(--band-grau); }
+@media (min-width: 640px) { .rechner-ergebnis { padding: 2rem; } }
+.rechner-zeilen { margin-top: 1rem; }
+.rechner-zeilen > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--m-linie); font-size: 1rem; }
+.rechner-zeilen dt { color: var(--m-text); }
+.rechner-zeilen dd { color: var(--m-tinte); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rechner-summe { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--m-linie-stark); }
+.rechner-betrag { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
+.rechner-gesamt { font-weight: 600; }
+.rechner-gesamt dt { color: var(--m-tinte); }
+/* Preisleiste am Handy: fest am unteren Rand, eine Zeile Preis und ein Knopf (wie eine App); verdeckt keine Felder */
+.rechner-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center;
+  gap: 0.75rem; padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom, 0px)); background: var(--band-hell);
+  border-top: 1px solid var(--m-linie); box-shadow: 0 -4px 16px rgb(17 24 39 / 0.08); }
+.rechner-leiste-preis { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0.25rem 0; cursor: pointer; }
+.rechner-leiste-preis:focus-visible { outline: 2px solid var(--m-akzent); outline-offset: 2px; border-radius: 0.25rem; }
+.rechner-leiste-betrag { font-size: 1.375rem; line-height: 1.2; font-weight: 700; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
+.rechner-leiste-zusatz { display: block; margin-top: 0.1rem; font-size: 0.8125rem; color: var(--m-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rechner-leiste-knopf { flex: none; white-space: nowrap; }
+/* Die Leiste gibt es nur am Handy; am Desktop läuft das Ergebnis rechts mit (die Regel steht nach den Utilities,
+   deshalb hier und nicht als lg:hidden) */
+@media (min-width: 1024px) { .rechner-leiste { display: none !important; } }
+/* Paket und Säle unter „mandari Voice“, eingerückt auf Höhe des Textes */
+.rechner-unter { padding: 0.25rem 0.5rem 1rem 2.625rem; border-bottom: 1px solid var(--m-linie); }
+.rechner-unter fieldset { border: 0; margin: 0; padding: 0; }
+@media (max-width: 1023px) {
+  .rechner-mit-leiste { padding-bottom: 5rem; }
+  .rechner input, .rechner select { scroll-margin-bottom: 6rem; }
+}
+.rechner-tabelle { margin-top: 3rem; }
+.rechner-tabelle summary { cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--m-tinte); text-decoration: underline; text-decoration-color: var(--m-akzent-hell); text-underline-offset: 0.3em; }
+.rechner-tabelle summary:hover { text-decoration-color: currentColor; }
+@media (max-width: 639px) {
+  .rechner-tabelle .reg thead { display: none; }
+  .rechner-tabelle .reg tr { display: block; padding: 1rem 0; }
+  .rechner-tabelle .reg td { display: block; padding: 0.25rem 0; }
+  .rechner-tabelle .reg td[data-spalte]::before { content: attr(data-spalte); display: block; margin-top: 0.4rem; font-size: 0.8125rem; color: var(--m-leise); }
+}
+
+/* Produkte-Menü in der Kopfzeile (templates/components/navbar.html): kurze Klassen statt langer Utility-Ketten, damit
+   das HTML jeder Seite klein bleibt (Grenze für /kontakt/ in scripts/check_kritisches_css.py). pm = Aufklappmenü am
+   Desktop, mm = Slide-Menü am Handy. Je Produkt Name und Zweck in zwei Zeilen. */
+.pm-link { @apply block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-primary-50 hover:text-gray-900 focus-visible:bg-primary-50 focus-visible:rounded-lg dark:hover:bg-primary-400/10 dark:hover:text-white dark:focus-visible:bg-primary-400/10 aria-[current=page]:text-primary-700 dark:aria-[current=page]:text-primary-300 transition-colors; }
+.pm-name { @apply block font-semibold text-gray-900 dark:text-white; }
+.pm-zweck { @apply block text-[0.8125rem] font-normal text-gray-600 dark:text-gray-400; }
+.pm-einfach { @apply aria-[current=page]:font-semibold; }
+.pm-trenner { @apply mt-1 pt-1 border-t border-gray-200 dark:border-gray-700; }
+.mm-link { @apply block min-h-12 px-3 py-2.5 rounded-lg text-gray-900 dark:text-gray-100 hover:bg-primary-50 focus-visible:bg-primary-50 focus-visible:rounded-lg dark:hover:bg-primary-400/10 dark:focus-visible:bg-primary-400/10 aria-[current=page]:text-primary-700 dark:aria-[current=page]:text-primary-300; }
+.mm-name { @apply block font-semibold; }
+.mm-zweck { @apply block text-[0.875rem] font-normal text-gray-600 dark:text-gray-400; }
+.mm-einfach { @apply flex items-center aria-[current=page]:font-semibold; }
+.mm-trenner { @apply mt-2 pt-2 border-t border-gray-200 dark:border-gray-800; }
+/* Aufklappbare Tabellen (Funktionsübersicht auf /produkte/, Detailvergleich der Einzelvergleiche): eingeklappt
+   bleibt die Seite kurz, der Inhalt steht trotzdem im HTML (Suche, Vergabestellen). */
+.aufklapp > summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer;
+  font-size: 1rem; font-weight: 600; color: var(--m-tinte); text-decoration: underline;
+  text-decoration-color: var(--m-akzent-hell); text-underline-offset: 0.3em; }
+.aufklapp > summary:hover { text-decoration-color: currentColor; }
+.aufklapp > summary:focus-visible { outline: 2px solid var(--m-akzent); outline-offset: 2px; border-radius: 0.25rem; }
+.aufklapp[open] > summary { margin-bottom: 1rem; }

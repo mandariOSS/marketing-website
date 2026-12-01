@@ -51,8 +51,8 @@ HOME_PAGE_META = {
     "subtitle": "Software für die offene Verwaltung",
     "seo_title": "mandari – Ratsinformationssystem und Software für die offene Verwaltung",
     "search_description": (
-        "mandari ist das offene Ratsinformationssystem: Sitzungsdienst, Fraktionsarbeit und "
-        "Bürgerportal auf einer Plattform. Open Source, Betrieb in Deutschland."
+        "mandari, das offene Ratsinformationssystem: Sitzungsdienst, Fraktionsarbeit, Übertragung und "
+        "Bürgerportal auf einer Plattform. Open Source aus Deutschland."
     ),
 }
 
@@ -117,6 +117,17 @@ MARKETING_PAGE_META = [
             "Daten nachnutzen und aus dem bisherigen RIS einlesen."
         ),
     },
+    # mandari Voice: eigenständiges Produkt für Übertragung, Live-Untertitel und Niederschrift (Inhalt in
+    # marketing/seeds_voice.py); im Produkte-Menü und in der Fußzeile verlinkt, keine Preise in Titel und Description.
+    {
+        "title": "mandari Voice",
+        "slug": "voice",
+        "seo_title": "mandari Voice: Livestream und Niederschrift",
+        "search_description": (
+            "mandari Voice überträgt Ratssitzungen, untertitelt sie live und entwirft die Niederschrift mit "
+            "Sprechernamen. Neben jedem RIS, ohne Stimmbiometrie."
+        ),
+    },
     # Suchbegriff „Fraktionssoftware“ (#939); keine Preise in Titel und Description
     {
         "title": "Für Fraktionen",
@@ -132,7 +143,8 @@ MARKETING_PAGE_META = [
         "slug": "preise",
         "seo_title": "Preise",
         "search_description": (
-            "Was mandari kostet: Das Bürgerportal ist kostenlos, mandari Work gibt es ab 39,90 € im Monat, "
+            "Was mandari kostet: Das Bürgerportal ist kostenlos, mandari Work gibt es ab 49,90 € im Monat nach Größe "
+            "der Fraktion (bei Buchung bis 31.12.2026 noch 39,90 €), "
             "mandari Session kalkulieren wir je Kommune."
         ),
     },
@@ -216,6 +228,51 @@ MARKETING_PAGE_META = [
             "von Sitzungsdienst bis KI, und was mandari anders macht. Stand Oktober 2026."
         ),
     },
+    # Voice-Vergleich (marketing/seeds_vergleich_voice.py), Sven 26.11.2026
+    {
+        "title": "mandari Voice im Vergleich",
+        "slug": "mandari-voice",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "KI-Protokoll und Livestream für Gremien im Vergleich",
+        "search_description": (
+            "mandari Voice im sachlichen Vergleich mit SpeechMind, VIDEO.TAXI und Tucan.ai: 24 Funktionen von "
+            "Livestream bis Niederschrift, jede Angabe mit Quelle. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. SpeechMind",
+        "slug": "mandari-voice-vs-speechmind",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "SpeechMind-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und SpeechMind im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. VIDEO.TAXI",
+        "slug": "mandari-voice-vs-video-taxi",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "VIDEO.TAXI-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und VIDEO.TAXI im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
+    {
+        "title": "mandari Voice vs. Tucan.ai",
+        "slug": "mandari-voice-vs-tucan-ai",
+        "parent": "vergleich",
+        "show_in_menus": False,
+        "seo_title": "Tucan.ai-Alternative? mandari Voice im Vergleich",
+        "search_description": (
+            "mandari Voice und Tucan.ai im Vergleich: 24 Funktionen mit Quellen, von Livestream und Live-"
+            "Untertiteln bis zur Niederschrift. Stand November 2026."
+        ),
+    },
 
     # ── Vertrauen ─────────────────────────────────────────────────────
     # /sicherheit/ wurde in /trust/ integriert (komplette Doppelung)
@@ -230,8 +287,7 @@ MARKETING_PAGE_META = [
         "slug": "trust",
         "seo_title": "Trust Center: Datenschutz, Betrieb und Sicherheit",
         "search_description": "Trust Center von mandari: Auftragsverarbeitung nach Art. 28 DSGVO, Unterauftragsverarbeiter, Betrieb in Deutschland, Sicherung und Fahrplan der Nachweise.",
-        # Dokumentseite (Musterkatalog M4): Inhaltsleiste, Text, Randspalte mit Eckdaten
-        "custom_template": "marketing/dokument.html",
+        # Seit 25.11.2026 aus den Mustern (Zusagen, Register, Randspalte) statt Dokumentseite
     },
     {
         "title": "Transparenzbericht",
@@ -369,9 +425,9 @@ RELEASE_INDEX_META = {
         "<p>Was sich in mandari ändert: jede Version mit den wichtigsten Neuerungen für Verwaltung, "
         "Fraktionen und Bürgerportal. Den vollständigen Änderungsverlauf finden Sie im "
         '<a href="https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md">Changelog auf GitHub</a>.</p>'
-        "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Die erste "
-        "Version jedes Quartals ist eine Pflegeversion und erhält sechs Monate lang Sicherheitskorrekturen; "
-        "so können Verwaltungen seltener aktualisieren. Die Regeln stehen in der "
+        "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Unterstützt "
+        "wird immer die jüngste Version, und jede Aktualisierung lässt sich ohne Handarbeit einspielen. Die "
+        "Regeln stehen in der "
         '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>'
     ),
 }
@@ -393,6 +449,14 @@ RELEASE_INDEX_LEGACY = {
         '<a href="https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md">Changelog auf GitHub</a>.</p>'
         "<p>Alle zwei Monate erscheint eine neue Version, die Nummern folgen Semantic Versioning. Die "
         "vorherige Version erhält noch sechs Monate lang Sicherheitskorrekturen. Die Regeln stehen in der "
+        '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>',
+        # bis 26.11.2026: Pflegeversion je Quartal mit sechs Monaten (Sven: „Viel zu lang! Keine LTS!“)
+        "<p>Was sich in mandari ändert: jede Version mit den wichtigsten Neuerungen für Verwaltung, "
+        "Fraktionen und Bürgerportal. Den vollständigen Änderungsverlauf finden Sie im "
+        '<a href="https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md">Changelog auf GitHub</a>.</p>'
+        "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Die erste "
+        "Version jedes Quartals ist eine Pflegeversion und erhält sechs Monate lang Sicherheitskorrekturen; "
+        "so können Verwaltungen seltener aktualisieren. Die Regeln stehen in der "
         '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>',
     },
 }

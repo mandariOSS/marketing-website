@@ -81,6 +81,9 @@
     {# Kopfzeile (Produkte-Menü, Slide-Menü) – registriert sich vor dem Start von Alpine #}
     <script defer src="{% static 'js/kopfzeile.js' %}"></script>
 
+    {# Preisrechner (/preise/#rechner) – registriert sich wie die Kopfzeile vor dem Start von Alpine #}
+    {% if page.slug == "preise" %}<script defer src="{% static 'js/preisrechner.js' %}"></script>{% endif %}
+
     {# Alpine.js (lokal) #}
     <script defer src="{% static 'vendor/alpine/alpine.min.js' %}"></script>
 

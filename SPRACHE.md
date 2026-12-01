@@ -16,7 +16,9 @@ Gilt für alle Texte dieser Website außer den Rechtstexten in `.legal-content/`
 - Gedankenstrich ist der Halbgeviertstrich mit Leerzeichen ( – ), sparsam. Nie der Geviertstrich (—).
 - „und“ statt „&“.
 - Deutsch vor Englisch, wo es ein gängiges deutsches Wort gibt (siehe Glossar).
-- Produktnamen: mandari Session, mandari Work, mandari Insight. „mandari“ immer klein, die Produktnamen groß.
+- Produktnamen: mandari Session, mandari Work, mandari Insight, mandari Voice. „mandari“ immer klein, die Produktnamen
+  groß. Die Pakete von mandari Voice heißen Voice Minutes und Voice Komplett, die Bausteine Voice Stream, Voice Live,
+  Voice Connect und Voice Bridge.
 
 ## Glossar
 
@@ -34,6 +36,7 @@ Gilt für alle Texte dieser Website außer den Rechtstexten in `.legal-content/`
 | Datensicherung | Sicherung | Backup (außer in festen Produktnamen) |
 | Menschen in der Kommune | Bürger:innen | Bürgerinnen und Bürger |
 | Preis von mandari Work | Tarif, Preis | Lizenz (nur für die AGPL) |
+| Umfang von mandari Voice | unbegrenzt für alle Gremiensitzungen (Rat, Ausschüsse, Beiräte, Bezirksvertretungen, Ortsräte) | Sitzungsstunden, Stundenkontingent |
 
 ## Stand der Produkte
 
@@ -42,12 +45,14 @@ Gilt für alle Texte dieser Website außer den Rechtstexten in `.legal-content/`
 | mandari Session | Pilotphase (mit Zeitangabe: Pilotbetrieb ab 2027) |
 | mandari Work | Offene Beta |
 | mandari Insight | Im Einsatz |
+| mandari Voice | Pilotphase (Einladung: „Pilotkommunen gesucht“, Konditionen nur im Gespräch) |
 
 Nicht: Beta-Phase, Pilot-Phase, General Availability.
 
 ## Aufrufe
 
-- Verwaltungen: **Erstgespräch vereinbaren** (`/kontakt/#termin`).
+- Verwaltungen: **Erstgespräch vereinbaren** (`/kontakt/#termin`). Für mandari Voice daneben **Probephase anfragen**
+  (`/kontakt/?subject=mandari-Voice-Probephase#termin`).
 - Fraktionen: der Aufruf aus `WORK_AUFRUF` in `marketing/management/commands/migrate_pages_to_streamfield.py`.
 - Schriftliche Anfrage: **Nachricht schreiben** (`/kontakt/#nachricht`).
 - Presse: **Presseanfrage stellen**. Partner: **Partnergespräch vereinbaren**.
@@ -63,6 +68,6 @@ Nicht: Beta-Phase, Pilot-Phase, General Availability.
 
 ## Geschäftsmodell in einem Satz
 
-Der Code der Plattform (mandari Session, Work, Insight) steht unter AGPL-3.0. Bezahlt wird Leistung: Betrieb,
+Der Code der Plattform (mandari Session, Work, Insight) steht unter AGPL-3.0, ebenso mandari Voice. Bezahlt wird Leistung: Betrieb,
 Betreuung, Einführung und Schulung. Aussagen wie „jede Zeile“, „alles, was wir bauen“ oder „nie“ vermeiden wir,
 wenn sie über die Plattform hinausgreifen.
