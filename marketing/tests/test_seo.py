@@ -132,7 +132,8 @@ class ReleaseUndSitemapTests(TestCase):
         body = self.client.get("/releases/mandari-0-14-1/").content.decode()
         self.assertIn("v0.14.1", body)
         self.assertIn("Vorherige Version", body)
-        self.assertIn("mandari 0.14", body)
+        # Der Titel „mandari 0.14.1“ enthält „mandari 0.14“: Ziel und Text des Links selbst prüfen
+        self.assertIn('href="/releases/mandari-0-14/" class="textlink">mandari 0.14</a>', body)
         self.assertNotIn("Neuere Version", body)
         body = self.client.get("/releases/mandari-0-14/").content.decode()
         self.assertIn("v0.14.0", body)
