@@ -1590,6 +1590,51 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-1/ — mandari 0.14.1, 01.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-1": {
+            "meta": {
+                "title": "mandari 0.14.1",
+                "version": "0.14.1",
+                "release_type": "patch",
+                "release_date": "2026-12-01",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.1",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.1 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.1 vom 1. Dezember 2026: Die Anmeldung anderer Programme über mandari ist sicherer "
+                    "und jetzt eingeschaltet. Vertagte Tagesordnungspunkte gelten nicht mehr als Beschluss."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.14.1 macht die Anmeldung anderer Programme über mandari sicherer. Seit dieser "
+                    "Version ist sie in unserem Betrieb eingeschaltet.</p>"
+                    "<ul>"
+                    "<li>Zugänge, Rollen und Rechte, Einladungen und Sicherheitseinstellungen ändern Sie nur selbst "
+                    "in mandari. Ein Programm, dem Sie den Zugriff erlaubt haben, kann das nicht, auch wenn Sie es "
+                    "dürften.</li>"
+                    "<li>Ein Programm, das in Work in Ihrem Namen handelt, braucht dafür Ihre Anmeldung mit zweitem "
+                    "Faktor.</li>"
+                    "<li>Spätestens nach 90 Tagen meldet sich jedes Programm neu bei Ihnen an.</li>"
+                    "</ul>"
+                )),
+                _release_section("Für Verwaltungen: mandari Session", (
+                    "<p>Ein vertagter Tagesordnungspunkt ist kein Beschluss. Er bekommt keine Beschlussnummer und "
+                    "steht weder im Beschlussregister noch in der Beschlusskontrolle. Mit „Erneut terminieren“ setzen "
+                    "Sie die Beratung auf eine spätere Sitzung desselben Gremiums. Die Niederschrift der Sitzung, in "
+                    "der vertagt wurde, bleibt, wie sie ist.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.1\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14/ — mandari 0.14, 01.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14": {
