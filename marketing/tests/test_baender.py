@@ -175,9 +175,10 @@ class SeitenTests(TestCase):
         for anker in ["ueberblick", "subprocessors", "backup", "audits"]:
             self.assertIn(f'id="{anker}"', html)
         dienstleister = html[html.find('id="subprocessors"'):html.find('id="backup"')]
-        for name in ("Hetzner Online GmbH", "Seeweb S.r.l. (Regolo)", "Anthropic, PBC", "Mollie B.V."):
+        for name in ("Hetzner Online GmbH", "Scaleway SAS", "Anthropic, PBC", "Qonto SA", "Haufe-Lexware GmbH"):
             self.assertIn(name, dienstleister)
         self.assertNotIn("Nebius", html)
+        self.assertNotIn("Regolo", html)
         # Verarbeitung außerhalb der EU steht offen in der Zeile des Anbieters
         self.assertIn("Verarbeitung weltweit, auch in den USA.", dienstleister)
         nachweise = html[html.find('id="audits"'):]
