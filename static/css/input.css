@@ -954,6 +954,8 @@
 .rechner-zeilen dt { color: var(--m-text); }
 .rechner-zeilen dd { color: var(--m-tinte); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rechner-summe { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--m-linie-stark); }
+/* Bis zum Stichtag: Frist über dem Preis in der Akzentfarbe, damit der bisherige Preis als Angebot erkennbar ist */
+.rechner-frist { margin-bottom: 0.25rem; font-size: 0.9375rem; font-weight: 600; color: var(--m-akzent); }
 .rechner-betrag { font-size: 2rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--m-tinte); font-variant-numeric: tabular-nums; }
 .rechner-gesamt { font-weight: 600; }
 .rechner-gesamt dt { color: var(--m-tinte); }
