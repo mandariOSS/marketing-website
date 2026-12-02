@@ -1590,6 +1590,46 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-3/ — mandari 0.14.3, 02.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-3": {
+            "meta": {
+                "title": "mandari 0.14.3",
+                "version": "0.14.3",
+                "release_type": "patch",
+                "release_date": "2026-12-02",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.3",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.3 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.3 vom 2. Dezember 2026: eigene Positionen in der Sitzungsvorbereitung, das "
+                    "Hauptdokument einer Vorlage zuerst und ein genauerer Import aus PDF."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>mandari 0.14.3 verbessert vor allem die Sitzungsvorbereitung in mandari Work. Ihre "
+                    "Position zu einem Tagesordnungspunkt tippen Sie jetzt auch frei ein, etwa „Zustimmung mit "
+                    "Maßgabe“. Unterlagen flackern nicht mehr, und das Hauptdokument einer Vorlage steht immer "
+                    "zuerst, die Anlagen der Reihe nach. Diese Reihenfolge gilt auch im Bürgerportal.</p>"
+                    "<p>Der Import aus PDF hält sich genauer an das Original: Titelblätter bleiben eigene Seiten, "
+                    "gestaltete PDFs behalten Farben und Hintergründe.</p>"
+                    "<p>Die Parteizugehörigkeit einer Fraktion legt jetzt allein der mandari-Support fest. In "
+                    "den Einstellungen sieht jede Fraktion nur noch ihre eigenen Parteien. Außerdem geht der "
+                    "Quellcode von mandari ab dieser Version automatisch auch nach "
+                    "<a href=\"https://gitlab.opencode.de/mandari/mandari\">openCode</a>, die Plattform der "
+                    "öffentlichen Verwaltung für offenen Quellcode.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.3\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-2/ — mandari 0.14.2, 01.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-2": {
