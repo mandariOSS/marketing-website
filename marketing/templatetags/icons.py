@@ -54,9 +54,9 @@ def icon(name, css=""):
 
 
 # Marken der Orte, an denen der Quellcode liegt (GitHub, openCode), als Symbole aus static/images/quellcode.svg. Per
-# <use> statt inline: Sie stehen in der Fußzeile jeder Seite, und ihre Pfade machten das HTML um rund 0,8 KB (gzip)
-# größer (Grenze in scripts/check_kritisches_css.py). Farbe aus dem Text (currentColor), 20 × 20 px wie die
-# Symbole der Kopfzeile.
+# <use> statt inline: Die Pfade kosteten im HTML rund 0,4 KB gzip je Vorkommen, und das HTML soll in die ersten
+# TCP-Pakete passen (scripts/check_kritisches_css.py). Farbe aus dem Text (currentColor), 20 × 20 px wie die Symbole
+# der Kopfzeile.
 MARKEN = {"github", "opencode"}
 
 
