@@ -45,14 +45,14 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                                     <label class="rechner-haken mt-2"><input type="radio" name="paket" value="komplett" x-model="paket"><span><strong>Voice Komplett</strong>: dazu Livestream, Live-Untertitel und hybride Sitzungen</span></label>
                                 </fieldset>
                                 <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-                                    <label for="rechner-saele" class="text-base m-tinte">Säle mit Voice Bridge</label>
+                                    <label for="rechner-saele" class="text-base m-tinte">Säle mit Gerät für Voice Bridge</label>
                                     <input id="rechner-saele" name="saele" type="number" min="0" max="20" step="1" inputmode="numeric" class="rechner-feld rechner-feld-kurz" x-model="saele">
-                                    <span class="rechner-hilfe w-full">Gerät für die Konferenzanlage im Saal, {{ rechner_bridge }} einmalig je Saal. Ohne Bridge nehmen Sie im Browser auf oder laden die Aufnahme hoch.</span>
+                                    <span class="rechner-hilfe w-full">Voice Bridge ist im Paket enthalten und läuft auf dem Laptop Ihrer Schriftführung. Soll sie fest im Saal laufen, kostet das Gerät {{ rechner_bridge }} einmalig je Saal.</span>
                                 </div>
                             </div>
                             <label class="rechner-option"><input type="checkbox" name="flat" x-model="flat"><span><span class="rechner-titel">Work für alle Fraktionen <span class="rechner-preis" x-text="preisText(flatFeld)"></span></span> <span class="rechner-hilfe">mandari Work für jede Fraktion und Gruppe im Rat, ein Betrag für die Kommune</span></span></label>
                         </div>
-                        <p class="rechner-hilfe mt-3">Mit mandari Session sinken die laufenden Kosten von mandari Voice um {{ rechner_daten.nachlass_session }} %, Einrichtung und Voice Bridge ausgenommen. Work für alle Fraktionen kostet mit mandari Session weniger.</p>
+                        <p class="rechner-hilfe mt-3">Mit mandari Session sinken die laufenden Kosten von mandari Voice um {{ rechner_daten.nachlass_session }} %, Einrichtung und Gerät für Voice Bridge ausgenommen. Work für alle Fraktionen kostet mit mandari Session weniger.</p>
                     </fieldset>
                 </div>
 
@@ -101,7 +101,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <dl x-show="gewaehlt" class="rechner-zeilen">
                             <div x-show="einrichtungSession"><dt>Einrichtung Session, einmalig</dt><dd x-text="(hatKlasse && klasse.session_einrichtung_ab ? 'ab ' : '') + eur(einrichtungSession)"></dd></div>
                             <div x-show="einrichtungVoice"><dt>Einrichtung Voice, einmalig</dt><dd x-text="(hatKlasse && klasse.einrichtung_ab ? 'ab ' : '') + eur(einrichtungVoice)"></dd></div>
-                            <div x-show="anzahlSaele > 0 && voiceAn"><dt x-text="anzahlSaele + ' × Voice Bridge, einmalig'"></dt><dd x-text="eur(bridge)"></dd></div>
+                            <div x-show="anzahlSaele > 0 && voiceAn"><dt x-text="anzahlSaele + ' × Gerät für Voice Bridge, einmalig'"></dt><dd x-text="eur(bridge)"></dd></div>
                             <div class="rechner-gesamt"><dt>Im ersten Jahr zusammen</dt><dd x-text="ab(eur(erstesJahr))"></dd></div>
                         </dl>
                     </div>

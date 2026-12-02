@@ -176,8 +176,13 @@ class SeitenTests(TestCase):
         ablauf = html[html.find('id="ablauf"'):html.find('id="bausteine"')]
         self.assertIn("voice-tagesordnung-960.avif", ablauf)
         self.assertIn("Daraus entsteht", ablauf)
-        for gruppe in ("In beiden Paketen", "Nur in Voice Komplett", "Zu beiden Paketen dazu"):
+        for gruppe in ("In beiden Paketen", "Nur in Voice Komplett", "Auf Wunsch dazu"):
             self.assertIn(gruppe, html)
+        # Voice Bridge ist Software in beiden Paketen, das Gerät gibt es auf Wunsch (Sven 02.12.2026)
+        bausteine = html[html.find('id="bausteine"'):html.find('id="grundsaetze"')]
+        beide = bausteine[bausteine.find("In beiden Paketen"):bausteine.find("Nur in Voice Komplett")]
+        self.assertIn("Voice Bridge", beide)
+        self.assertIn("Gerät für den Saal", bausteine[bausteine.find("Auf Wunsch dazu"):])
         self.assertNotIn("gehört allen", html)
         hero = html[html.find('role="main"'):]
         hero = hero[:hero.find("</section>")]

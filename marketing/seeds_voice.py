@@ -10,7 +10,7 @@ mandari Voice macht aus der Aufnahme einer Gremiensitzung einen Entwurf der Nied
   mit eigenem Zugang, mandari Session ist keine Voraussetzung,
 * Ablauf einer Sitzung als Kette wie auf /kommunen/: ein echter Bildschirm aus der Demo (Tagesordnung mit Datenschutz
   je Punkt) und je Schritt, was daraus entsteht,
-* die fünf Bausteine nach Paket gegliedert (beide Pakete, nur Komplett, Gerät dazu), Grundsätze als Zusagen,
+* die fünf Bausteine nach Paket gegliedert (beide Pakete, nur Komplett, Gerät auf Wunsch), Grundsätze als Zusagen,
   Betrieb, Preis-Teaser, häufige Fragen, Einladung.
 
 Überarbeitung 25.11.2026 (Prüfung mit den Skills impeccable und web-design-guidelines): Der Leitsatz „Was im Rat
@@ -27,6 +27,10 @@ Vorgaben (Abstimmung mit Sven, 24.11.2026):
   Infrastruktur, keine internen Preise,
 * Preise brutto inklusive 19 % MwSt., Monatspreis bei Jahresvertrag, der Jahrespreis entspricht zehn Monatspreisen;
   „unbegrenzt für alle Gremiensitzungen“ statt Sitzungsstunden, interne Besprechungen der Verwaltung auf Anfrage.
+
+Voice Bridge (Sven, 02.12.2026): Die Software ist Teil beider Pakete und läuft auf dem Laptop der Schriftführung, der
+an die Konferenzanlage kommt. Wer einen festen Rechner im Saal will, zahlt das Gerät einmalig je Saal; Updates laufen
+über das Abo, eine eigene Gebühr für die Fernwartung gibt es nicht.
 
 Nach Änderungen: ``refresh_seeded_page voice --force`` und, wenn die Preise betroffen sind,
 ``refresh_seeded_page preise --force``.
@@ -91,7 +95,7 @@ PROBEPHASE_NETTO = "300 €"
 BRIDGE = 1_990
 BRIDGE_PREIS = euro(BRIDGE)
 #: Nachlass auf die laufenden Kosten von mandari Voice (Monats- und Jahrespreise), wenn die Kommune mandari Session
-#: nutzt; Einrichtung, Voice Bridge und Einbau sind ausgenommen (Sven 25.11.2026)
+#: nutzt; Einrichtung, das Gerät für Voice Bridge und Einbau sind ausgenommen (Sven 25.11.2026)
 NACHLASS_SESSION_PROZENT = 20
 NACHLASS_SESSION = f"{NACHLASS_SESSION_PROZENT} %"
 
@@ -116,9 +120,10 @@ def zusatz_gruppe():
                 "Online-Einführung. Schließen Sie danach ab, rechnen wir den Betrag auf die Einrichtung an.",
                 url=PROBEPHASE_URL, ort=f"drei Monate, {PROBEPHASE_NETTO} netto",
                 stand=PROBEPHASE_PREIS, status="zahl"),
-        m.zeile("Voice Bridge", "Vorkonfiguriertes Gerät für einen Sitzungssaal: liest die Mikrofon-Ereignisse der "
-                "Konferenzanlage, nimmt Einzelspuren auf und sendet den Stream. Die Fernwartung ist in Voice "
-                "Komplett enthalten.", ort="einmalig", stand=f"{BRIDGE_PREIS} je Saal", status="zahl"),
+        m.zeile("Voice Bridge als Gerät", "Voice Bridge ist in beiden Paketen enthalten und läuft auf dem Laptop "
+                "Ihrer Schriftführung. Soll sie fest im Saal laufen, liefern wir ein vorkonfiguriertes Gerät. Es "
+                "nimmt zusätzlich jedes Mikrofon als eigene Spur auf. Updates kommen über Ihr Abo.",
+                ort="einmalig", stand=f"{BRIDGE_PREIS} je Saal", status="zahl"),
         m.zeile("Einbau vor Ort", "Anschluss an Konferenzanlage, Audionetz und Kamera im Saal.",
                 stand="nach Aufwand", status="zahl"),
         m.zeile("Eigene GPU", "Rechenleistung für die KI nur für Ihre Kommune.", stand="auf Anfrage", status="zahl"),
@@ -232,7 +237,13 @@ def seite():
                         "Wiedervorlagen fallen auf. Im Editor hören Sie jeden Satz nach. Die fertige Niederschrift "
                         "exportieren Sie als Word-Datei, PDF oder Untertitel und geben sie an Ihr "
                         "Ratsinformationssystem weiter.",
-                        ort="die Niederschrift")),
+                        ort="die Niederschrift"),
+                m.zeile("Voice Bridge", "Ein Programm für den Laptop Ihrer Schriftführung. Sie schließen ihn an die "
+                        "Konferenzanlage an, zum Beispiel von Bosch (DICENTIS), Televic, Shure oder Sennheiser. Dann "
+                        "weiß Voice, welches Mikrofon gerade an ist, und die Namen im Protokoll stimmen. Mit Voice "
+                        "Komplett sendet die Bridge auch den Stream und richtet eine schwenkbare Kamera auf den Platz, "
+                        "an dem gerade gesprochen wird. Von außen muss niemand auf den Laptop zugreifen.",
+                        ort="die Namen im Protokoll")),
              m.gruppe(
                 "Nur in Voice Komplett",
                 m.zeile("Voice Stream", "Sie übertragen die Sitzung live, Ihre Technik sendet per SRT, RTMP oder WHIP. "
@@ -248,18 +259,17 @@ def seite():
                         "BigBlueButton oder Jitsi dabei. Voice übernimmt die Namen direkt von der Plattform.",
                         ort="die hybride Sitzung")),
              m.gruppe(
-                "Zu beiden Paketen dazu",
-                m.zeile("Voice Bridge", "Ein Gerät für Ihren Sitzungssaal. Es hängt an der Konferenzanlage, zum "
-                        "Beispiel von Bosch (DICENTIS), Televic, Shure oder Sennheiser, und weiß, welches Mikrofon "
-                        "gerade an ist. So stimmen die Namen im Protokoll. Die Bridge nimmt jede Spur einzeln auf "
-                        "(AES67), sendet den Stream per SRT und ruft gespeicherte Kameraeinstellungen ab. Sie baut "
-                        "nur ausgehende Verbindungen auf, Sie müssen also keinen Port öffnen.",
-                        ort="das Gerät im Saal, je Saal"),
+                "Auf Wunsch dazu",
+                m.zeile("Gerät für den Saal", "Soll Voice Bridge fest im Saal laufen, liefern wir ein "
+                        "vorkonfiguriertes Gerät. Es startet mit der Sitzung von selbst, niemand muss einen Laptop "
+                        "anschließen. Zusätzlich nimmt es jedes Mikrofon als eigene Spur auf (AES67). Das hilft, wenn "
+                        "zwei gleichzeitig reden.",
+                        ort=f"{BRIDGE_PREIS} einmalig je Saal"),
              )],
             spalten=["Baustein", "Was Sie damit machen"],
-            subline="Mit Voice Minutes entsteht die Niederschrift. Voice Komplett bringt Livestream, Untertitel und "
-                    "hybride Sitzungen dazu. Voice Bridge ist das Gerät für Ihren Sitzungssaal und passt zu beiden "
-                    "Paketen.",
+            subline="Mit Voice Minutes entsteht die Niederschrift, Voice Bridge holt dafür die Namen aus der "
+                    "Konferenzanlage. Voice Komplett bringt Livestream, Untertitel und hybride Sitzungen dazu. Soll "
+                    "die Bridge fest im Saal laufen, liefern wir ein Gerät dafür.",
             anchor="bausteine",
         ),
         # Muster 5b: Grundsätze, als Antworten auf die Fragen, die Datenschutz und Gremium stellen

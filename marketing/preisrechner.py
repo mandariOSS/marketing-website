@@ -4,7 +4,7 @@ static/js/preisrechner.js).
 
 Der Rechner fragt, wer mandari nutzt (Verwaltung, Fraktion, Bürger:in). Verwaltungen geben die Einwohnerzahl an und
 wählen mit Ja/Nein: mandari Session (Ratsinformationssystem), mandari Voice (Paket Minutes oder Komplett, Säle mit
-Voice Bridge) und als Zusatz Work für alle Fraktionen (Fraktions-Flat). Angezeigt wird der Preis im Monat, im Jahr,
+Gerät für Voice Bridge) und als Zusatz Work für alle Fraktionen (Fraktions-Flat). Angezeigt wird der Preis im Monat, im Jahr,
 einmalig und im ersten Jahr zusammen. Die Zahlen kommen aus einer Quelle: mandari Voice aus
 ``marketing/seeds_voice.py``, mandari Session, Fraktions-Flat und mandari Work von hier.
 
