@@ -10,6 +10,7 @@ Alpine-Attributen (``x-show``, ``:class``) stehen als ``<svg>`` direkt im Templa
 """
 
 from django import template
+from django.templatetags.static import static
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
@@ -50,3 +51,22 @@ def icon(name, css=""):
     except KeyError as fehler:
         raise template.TemplateSyntaxError(f"Unbekanntes Symbol: {name!r}") from fehler
     return format_html(_SVG, css, mark_safe(pfade))
+
+
+# Marken der Orte, an denen der Quellcode liegt (GitHub, openCode), als Symbole aus static/images/quellcode.svg. Per
+# <use> statt inline: Sie stehen in der Fußzeile jeder Seite, und ihre Pfade machten das HTML um rund 0,8 KB (gzip)
+# größer (Grenze in scripts/check_kritisches_css.py). Farbe aus dem Text (currentColor), 20 × 20 px wie die
+# Symbole der Kopfzeile.
+MARKEN = {"github", "opencode"}
+
+
+@register.simple_tag
+def marke(name):
+    """Inline-SVG mit Verweis auf eine Marke aus static/images/quellcode.svg."""
+    if name not in MARKEN:
+        raise template.TemplateSyntaxError(f"Unbekannte Marke: {name!r}")
+    return format_html(
+        '<svg width="20" height="20" aria-hidden="true"><use href="{}#{}"/></svg>',
+        static("images/quellcode.svg"),
+        name,
+    )
