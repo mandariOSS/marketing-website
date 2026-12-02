@@ -2,7 +2,7 @@
 //
 // Preisrechner auf /preise/ (templates/marketing/blocks/preisrechner.html, Daten aus marketing/preisrechner.py als
 // JSON im Element #preisrechner-daten). Fragt, wer mandari nutzt. Verwaltungen geben die Einwohnerzahl an und
-// wählen mit Ja/Nein: mandari Session, mandari Voice (Paket, Säle mit Voice Bridge) und Work für alle Fraktionen.
+// wählen mit Ja/Nein: mandari Session, mandari Voice (Paket, Säle mit Gerät für Voice Bridge) und Work für alle Fraktionen.
 // Fraktionen wählen ihre Größe (Stufe von mandari Work) und die Zahlweise.
 // Ergebnis: Preis im Monat, im Jahr, einmalig und im ersten Jahr zusammen. Die Auswahl steht in der Adresse
 // (?fuer=…&ew=…), damit sich ein Ergebnis teilen und von anderen Seiten aus vorbelegen lässt.
