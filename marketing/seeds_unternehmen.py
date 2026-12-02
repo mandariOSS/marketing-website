@@ -610,8 +610,9 @@ def get_company_page_definitions() -> dict:
                              m.zeile("Derselbe Code für alle", "Was wir für Session, Work und Insight betreiben, liegt im "
                                      "Repository. Ein Betreuungsvertrag bringt zusätzliche Leistung, keinen anderen Code.",
                                      zusatz="<a href=\"https://github.com/mandariOSS/mandari\">Repository</a>"),
-                             m.zeile("Öffentliche Releases", "Jede Version erscheint mit Änderungsprotokoll auf GitHub "
-                                     "und in verständlicher Form auf dieser Website.",
+                             m.zeile("Öffentliche Releases", "Jede Version erscheint mit Änderungsprotokoll auf GitHub, "
+                                     "zugleich auf openCode, der Plattform der öffentlichen Verwaltung für offenen "
+                                     "Quellcode, und in verständlicher Form auf dieser Website.",
                                      zusatz="<a href=\"/releases/\">Releases ansehen</a>"),
                              m.zeile("Nachvollziehbare Lieferkette", "Festgeschriebene Abhängigkeiten, eine "
                                      "Schwachstellenprüfung, die den Bau bei Befund stoppt, und eine Stückliste (SBOM) je "
@@ -622,6 +623,9 @@ def get_company_page_definitions() -> dict:
                     m.gruppe("Unsere Repositories",
                              m.zeile("mandari", "die Plattform: Insight, Work, Session und die OParl-Anbindung",
                                      url="https://github.com/mandariOSS/mandari", zusatz="AGPL-3.0"),
+                             m.zeile("mandari auf openCode", "jede Version der Plattform mit ihren Versionszweigen, "
+                                     "automatisch übertragen",
+                                     url="https://gitlab.opencode.de/mandari/mandari", zusatz="AGPL-3.0"),
                              m.zeile("marketing-website", "diese Website",
                                      url="https://github.com/mandariOSS/marketing-website", zusatz="AGPL-3.0"),
                              m.zeile("docs", "die Dokumentation unter docs.mandari.de",

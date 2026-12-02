@@ -76,7 +76,8 @@ GRUNDDATEN = (
     "Sitzungen, Tagesordnungen, Vorlagen, Beschlüsse, Gremien, Personen und Dokumentausschnitte mit Links ins "
     "Bürgerportal",
     "Dokumentation: https://docs.mandari.de, eigene Übersicht für Sprachmodelle: https://docs.mandari.de/llms.txt",
-    "Quellcode: https://github.com/mandariOSS",
+    "Quellcode: https://github.com/mandariOSS, jede Version von mandari auch auf openCode: "
+    "https://gitlab.opencode.de/mandari/mandari",
     "Wie mandari öffentliche Ratsinformationen abruft (Kennung, Takt, Kontakt): {basis}/ingestor/",
 )
 
