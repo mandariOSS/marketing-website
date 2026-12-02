@@ -34,6 +34,20 @@ class SymbolTests(SimpleTestCase):
         with self.assertRaises(TemplateSyntaxError):
             Template('{% load icons %}{% icon "gibt-es-nicht" %}').render(Context())
 
+    def test_marken_verweisen_auf_symbole_der_datei(self):
+        from django.contrib.staticfiles import finders
+
+        from marketing.templatetags.icons import MARKEN
+
+        with open(finders.find("images/quellcode.svg"), encoding="utf-8") as datei:
+            symbole = set(re.findall(r'<symbol id="([\w-]+)"', datei.read()))
+        self.assertEqual(symbole, MARKEN)
+        html = Template('{% load icons %}{% marke "opencode" %}').render(Context())
+        self.assertRegex(html, r'^<svg width="20" height="20" aria-hidden="true"><use href="[^"]*images/quellcode[^"]*'
+                               r'\.svg#opencode"/></svg>$')
+        with self.assertRaises(TemplateSyntaxError):
+            Template('{% load icons %}{% marke "gibt-es-nicht" %}').render(Context())
+
 
 class StileTests(SimpleTestCase):
     def render(self, **kontext):

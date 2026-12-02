@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load baender muster kennzahlen %}
+{% load baender muster kennzahlen icons %}
 
 {# Titel und Meta-Description kommen aus den Seitenfeldern seo_title und search_description (Quelle: HOME_PAGE_META, base.html) #}
 
 {% block bild_vorladen %}{% hero_vorladen "stapel" %}{% endblock %}
 
 {% block content %}
-{# Hero wie auf allen Seiten (marketing/blocks/hero.html): Überschrift, ein Satz, ein Aufruf und der Weg zum Bürgerportal als Textlink; rechts die Produkte als echte Bilder #}
+{# Hero wie auf allen Seiten (marketing/blocks/hero.html): Überschrift, ein Satz, ein Aufruf und der Weg zum Bürgerportal als Textlink, darunter leise der Quellcode auf GitHub und openCode; rechts die Produkte als echte Bilder #}
 <section class="band-hell hero">
     <div class="wrap grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:items-center">
         <div class="lg:col-span-6">
@@ -18,6 +18,11 @@
                 <a class="btn-primary" href="/kontakt/#termin">Erstgespräch vereinbaren</a>
                 <a class="textlink" href="/insight/">Ratsinformationen im Bürgerportal ansehen</a>
             </div>
+            {# Nur Klassen, die das kritische CSS schon hat: Es steht in jeder Seite, /kontakt/ liegt an der Grenze #}
+            <p class="mt-6 flex flex-wrap items-center gap-x-6 text-gray-600 dark:text-gray-300">Offener Quellcode:
+                <a href="https://github.com/mandariOSS/mandari" class="inline-flex items-center gap-2 py-3 font-medium text-gray-900 dark:text-white hover:underline underline-offset-[6px] decoration-[1.5px] decoration-primary-400">{% marke "github" %}GitHub</a>
+                <a href="https://gitlab.opencode.de/mandari/mandari" class="inline-flex items-center gap-2 py-3 font-medium text-gray-900 dark:text-white hover:underline underline-offset-[6px] decoration-[1.5px] decoration-primary-400">{% marke "opencode" %}openCode</a>
+            </p>
         </div>
         {% include "marketing/_hero_stapel.html" %}
     </div>
