@@ -3,8 +3,8 @@
 Preisrechner (marketing/preisrechner.py, static/js/preisrechner.js): links die Fragen, rechts das Ergebnis im Monat,
 im Jahr, einmalig und im ersten Jahr zusammen. Verwaltungen wählen mit Ja/Nein: mandari Session, mandari Voice und
 Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Fraktionen wählen ihre Größe (Stufe von
-mandari Work ab dem 01.01.2027) und die Zahlweise; bis zum 31.12.2026 steht der bisherige Preis dabei. Eine Ebene: die Fragen stehen direkt auf dem
-Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
+mandari Work ab dem 01.01.2027) und die Zahlweise; bis zum 31.12.2026 ist der bisherige Preis (399 € im Jahr) der große Preis im Ergebnis und der Preis
+der Stufe steht darunter (Sven 02.12.2026: „399 € sollte deutlicher sein“). Eine Ebene: die Fragen stehen direkt auf dem Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
 darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am unteren Rand.
 {% endcomment %}
 <section class="{% abschnitt band band_anfang band_ende %}">
@@ -64,13 +64,13 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                                 <label class="rechner-option"><input type="radio" name="stufe" :value="s.kuerzel" x-model="stufe"><span><span class="rechner-titel"><span x-text="s.name"></span> <span class="rechner-preis" x-text="eur(s.monat) + ' im Monat'"></span></span> <span class="rechner-hilfe" x-text="s.groesse"></span></span></label>
                             </template>
                         </div>
-                        <p class="rechner-hilfe mt-3">Gezählt werden die gewählten Mandatsträger:innen. Mitglieder ohne Mandat sind unbegrenzt dabei.</p>
+                        <p class="rechner-hilfe mt-3"><span x-show="d.work.bisher">Die Stufen gelten ab dem 1. Januar 2027. </span>Gezählt werden die gewählten Mandatsträger:innen. Mitglieder ohne Mandat sind unbegrenzt dabei.</p>
                     </fieldset>
                     <fieldset>
                         <legend class="rechner-frage">Zahlweise</legend>
                         <div class="rechner-wahl">
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workStufe.monat) + ' im Monat'"></span></span></span></label>
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workStufe.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workGrund.monat) + ' im Monat'"></span></span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workGrund.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
                         </div>
                     </fieldset>
                     <label class="rechner-haken"><input type="checkbox" name="domain" x-model="domain"><span>Eigene Domain für Ihr Arbeitsportal, <span x-text="eur(d.work.domain)"></span> im Monat</span></label>
@@ -117,10 +117,11 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <div x-show="domain"><dt>Eigene Domain</dt><dd x-text="eur(zahlung === 'jahr' ? d.work.domain * 12 : d.work.domain)"></dd></div>
                     </dl>
                     <div class="rechner-summe">
+                        <p x-show="d.work.bisher" class="rechner-frist">Bei Buchung bis zum 31. Dezember 2026</p>
                         <p><span class="rechner-betrag" x-text="eur(workBetrag)"></span> <span class="m-text" x-text="workEinheit"></span></p>
                         <p class="mt-1 text-sm m-leise"><span x-text="eur(netto(workBetrag))"></span> netto zzgl. 19 % USt</p>
+                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Gleich für jede Größe. Ab dem 1. Januar 2027 gilt die Stufe <span x-text="workStufe.name"></span> mit <span x-text="eur(workStufenPreis) + ' ' + workEinheit"></span>; laufende Abos wechseln mit dem nächsten Abrechnungszeitraum, wenn Sie im Kundenportal zustimmen.</p>
                         <p class="mt-3 text-base m-text">Unbegrenzt viele Mitglieder, 25 Gäste inklusive.</p>
-                        <p x-show="d.work.bisher" class="mt-3 text-base m-text">Bei einer Buchung bis zum 31. Dezember 2026 berechnen wir noch <span x-text="d.work.bisher ? eur(d.work.bisher.monat) : ''"></span> im Monat oder <span x-text="d.work.bisher ? eur(d.work.bisher.jahr) : ''"></span> im Jahr, gleich für jede Größe. Danach gelten die Stufen; laufende Abos wechseln mit dem nächsten Abrechnungszeitraum, wenn Sie im Kundenportal zustimmen.</p>
                     </div>
                     <div class="mt-6"><a class="btn-primary" :href="d.links.work" x-text="d.work.aufruf">{{ rechner_daten.work.aufruf }}</a></div>
                 </div>

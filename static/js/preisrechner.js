@@ -200,17 +200,24 @@ document.addEventListener("alpine:init", () => {
       return this.d.links.voice;
     },
 
-    // mandari Work: Preis der gewählten Stufe (Größe der Fraktion)
+    // mandari Work: Stufe nach Größe der Fraktion. Bis zum 31.12.2026 gilt bei Buchung noch der bisherige Preis,
+    // gleich für jede Größe: er ist dann der Preis im Ergebnis, der Preis der Stufe steht darunter.
     get workStufe() {
       const stufen = this.d.work.stufen;
       return stufen.find((s) => s.kuerzel === this.stufe) || stufen[0] || { name: "", monat: 0, jahr: 0 };
     },
+    get workGrund() {
+      return this.d.work.bisher || this.workStufe;
+    },
     get workPreis() {
+      return this.zahlung === "jahr" ? this.workGrund.jahr : this.workGrund.monat;
+    },
+    get workStufenPreis() {
       return this.zahlung === "jahr" ? this.workStufe.jahr : this.workStufe.monat;
     },
     get workBetrag() {
-      if (this.zahlung === "jahr") return this.workStufe.jahr + (this.domain ? this.d.work.domain * 12 : 0);
-      return RUNDEN(this.workStufe.monat + (this.domain ? this.d.work.domain : 0));
+      if (this.zahlung === "jahr") return this.workGrund.jahr + (this.domain ? this.d.work.domain * 12 : 0);
+      return RUNDEN(this.workGrund.monat + (this.domain ? this.d.work.domain : 0));
     },
     get workEinheit() {
       return this.zahlung === "jahr" ? "im Jahr" : "im Monat";
@@ -234,6 +241,7 @@ document.addEventListener("alpine:init", () => {
     },
     get leisteZusatz() {
       if (this.fuer === "verwaltung") return `${this.ab(ZAHL(this.erstesJahr))} im ersten Jahr`;
+      if (this.fuer === "fraktion" && this.d.work.bisher) return "bei Buchung bis zum 31.12.2026";
       if (this.fuer === "fraktion") return `mandari Work, ${this.workStufe.name}`;
       return "mandari Insight, das Bürgerportal";
     },
