@@ -1590,6 +1590,49 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-4/ — mandari 0.14.4, 03.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-4": {
+            "meta": {
+                "title": "mandari 0.14.4",
+                "version": "0.14.4",
+                "release_type": "patch",
+                "release_date": "2026-12-03",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.4",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.4 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.4 vom 3. Dezember 2026: KI-Funktionen bei Hetzner in Rechenzentren der "
+                    "Europäischen Union, und der KI-Assistent im Bürgerportal speichert keine Fragen mehr."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Ab mandari 0.14.4 laufen die KI-Funktionen auf mandari.de bei Hetzner, in "
+                    "Rechenzentren in der Europäischen Union. Hetzner speichert die Anfragen und Antworten nicht "
+                    "und nutzt sie nicht zum Training. Damit liegen Ihre Daten auch für die KI bei dem Partner, "
+                    "bei dem mandari ohnehin zu Hause ist. Jede Aufgabe bekommt das passende offene Modell: "
+                    "GLM&nbsp;5.3 für anspruchsvolle Aufgaben wie Antwortentwürfe, Kolibri von Aleph Alpha aus "
+                    "Heidelberg für kurze wie Titelvorschläge. Wer mandari selbst betreibt, richtet Hetzner mit "
+                    "einer fertigen Vorlage ein.</p>"
+                    "<p>Der KI-Assistent im Bürgerportal speichert Ihre Fragen nicht mehr. Für die "
+                    "Nutzungsgrenze bleiben nur wenige Angaben, und zwar acht Tage lang. Wer mandari betreibt, "
+                    "kann den Assistenten eigens abschalten; Zusammenfassungen und die Ortsangaben auf der "
+                    "Karte laufen dann weiter.</p>"
+                    "<p>Außerdem bremsen Wartungsaufgaben am frühen Morgen den Betrieb nicht mehr. Die "
+                    "Rückmeldung zu einer Ladung und die Bestätigung einer Einreichung per E-Mail klappen "
+                    "wieder in jedem Browser.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.4\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-3/ — mandari 0.14.3, 02.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-3": {
