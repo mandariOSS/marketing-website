@@ -773,12 +773,14 @@ def get_marketing_definitions() -> dict:
                                      "Storage Boxen in Falkenstein und Helsinki (Finnland, EU).",
                                      ort="Gunzenhausen", stand="Deutschland")),
                     m.gruppe("KI-Funktionen",
-                             m.zeile("Scaleway SAS", "KI-Funktionen in mandari Work, KI-Recherche im Bürgerportal und "
-                                     "Ortsangaben aus öffentlichen Vorlagen für die Karte. Nur auf Aufruf der "
-                                     "Nutzer:innen, je Organisation abschaltbar. Verarbeitung in Rechenzentren in "
-                                     "Paris (EU). Anfragen und Antworten werden nicht gespeichert, außer bei "
-                                     "seltenen technischen Fehlern bis zu zwei Wochen.", ort="Paris",
-                                     stand="Frankreich (EU)"),
+                             m.zeile("Hetzner Online GmbH", "Hetzner Inference API: KI-Funktionen in mandari Work, "
+                                     "KI-Recherche im Bürgerportal und Ortsangaben aus öffentlichen Vorlagen für die "
+                                     "Karte. In mandari Work nur auf Aufruf der Nutzer:innen und je Organisation "
+                                     "abschaltbar. Sprachmodelle GLM 5.3, GLM 5.3 Flash und Kolibri 1 in eigenen "
+                                     "Rechenzentren von Hetzner, Verarbeitung nur in der EU. Anfragen und Antworten "
+                                     "werden nicht gespeichert und nicht zum Training genutzt; Metadaten ohne Inhalt "
+                                     "(etwa IP-Adresse, Modell und Zahl der Token) bleiben 90 Tage.", ort="Gunzenhausen",
+                                     stand="Deutschland"),
                              m.zeile("Anthropic, PBC", "Zusammenfassungen und Kostenangaben öffentlicher "
                                      "Ratsdokumente im Bürgerportal und Prüfung ihrer Ortsangaben über die Claude "
                                      "API. Übermittelt werden nur Texte "
@@ -1555,7 +1557,7 @@ def get_legal_definitions() -> dict:
             ("richtext_section", {
                 "header": hdr(title="KI-Komponenten"),
                 "background": "gray",
-                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente</li><li><strong>Scaleway Generative APIs</strong> (Scaleway SAS, Frankreich) mit Sprachmodellen mit offenen Gewichten (Open-Weight-LLMs: GLM 5.3, DeepSeek V4.1 Flash, gpt-oss-120b): KI-Recherche und Ortsangaben im Bürgerportal, KI-Funktionen in mandari Work, nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; Scaleway in Rechenzentren in Paris (Frankreich, EU). Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
+                "body": "<p>Die KI-Funktionen nutzen zwei Dienste:</p><ul><li><strong>Claude API</strong> (Anthropic, PBC, USA): Zusammenfassungen und Kostenangaben öffentlicher Ratsdokumente im Bürgerportal, als KI-erstellt gekennzeichnet; übermittelt werden nur Texte öffentlicher Dokumente</li><li><strong>Hetzner Inference API</strong> (Hetzner Online GmbH, Deutschland) mit den Sprachmodellen GLM 5.3 (Z.AI, GLM-5.3 License), GLM 5.3 Flash (Z.AI, MIT-Lizenz) und Kolibri 1 (Aleph Alpha, Apache-Lizenz 2.0): KI-Recherche und Ortsangaben im Bürgerportal, KI-Funktionen in mandari Work, dort nur auf Aufruf der Nutzer:innen</li></ul><p>Anthropic verarbeitet weltweit, auch in den USA; Hetzner nur in der EU, in eigenen Rechenzentren, ohne Anfragen und Antworten zu speichern. Die Texterkennung (OCR) läuft auf unseren eigenen Systemen. Ein selbst betriebenes Sprachmodell ist für die geplanten KI-Funktionen im Sitzungsdienst vorgesehen (2027). Alle Unterauftragsverarbeiter mit Zweck und Sitz stehen im <a href=\"/trust/#subprocessors\">Trust Center</a>.</p>",
             }),
             ("richtext_section", {
                 "header": hdr(title="Software-Lizenzen"),
@@ -1564,7 +1566,7 @@ def get_legal_definitions() -> dict:
             }),
             ("disclaimer_box", {
                 "icon": "info", "color": "gray",
-                "body": "<p>Stand: <strong>5. November 2026</strong>. Bei Fehlern oder fehlenden Nachweisen: <a href=\"mailto:hello@mandari.de\">hello@mandari.de</a>.</p>",
+                "body": "<p>Stand: <strong>Dezember 2026</strong>. Bei Fehlern oder fehlenden Nachweisen: <a href=\"mailto:hello@mandari.de\">hello@mandari.de</a>.</p>",
             }),
         ],
     }

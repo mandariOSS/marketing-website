@@ -64,6 +64,56 @@ class AnschriftInDenRechtstextenTests(SimpleTestCase):
         self.assertIn(f"{PRE_FOUNDING.street} {PRE_FOUNDING.postal_city}", ohne_tags(load_legal_content()["impressum"]))
 
 
+#: KI-Anbieter, die nicht (mehr) eingesetzt werden: KI läuft seit Dezember 2026 über die Hetzner Inference API
+ALTE_KI_ANBIETER = ("Scaleway", "Nebius", "Regolo")
+
+
+class KiAnbieterInDenRechtstextenTests(SimpleTestCase):
+    def test_keine_alten_ki_anbieter(self):
+        for slug, html in load_legal_content().items():
+            for alt in ALTE_KI_ANBIETER:
+                with self.subTest(slug=slug, anbieter=alt):
+                    self.assertNotIn(alt, html)
+
+    def test_hetzner_fuer_ki_in_avv_und_datenschutz(self):
+        texte = load_legal_content()
+        for slug in ("avv", "datenschutz"):
+            with self.subTest(slug=slug):
+                text = ohne_tags(texte[slug])
+                self.assertIn("Hetzner Inference API", text)
+                self.assertIn("90 Tage", text)
+        # Drittlandübermittlung nur noch bei Anthropic
+        self.assertIn("In ein Drittland gehen Daten nur an Anthropic", ohne_tags(texte["avv"]))
+
+    def test_ki_credits_paket_in_den_agb(self):
+        agb = ohne_tags(abschnitt(load_legal_content()["agb"], "5. Preise und Zahlung"))
+        self.assertIn("derzeit 20.000 Credits für 14,99 € inklusive Umsatzsteuer", agb)
+        self.assertNotIn("10.000 Credits", agb)
+
+
+class AvvFuersKundenportalTests(SimpleTestCase):
+    """Das Kundenportal im ERP liest .legal-content/avv.html unverändert als neue Fassung ein
+    (mandari_erp/kundenportal/avv_regeln.py): nur einfache Blöcke, Platzhalter, Vorbemerkung und Stand."""
+
+    #: Tags, die der Leser im ERP kennt; eine nummerierte Liste (ol) ginge dort verloren
+    TAGS = {"h2", "h3", "p", "ul", "li", "strong", "b", "em", "i", "a"}
+
+    def setUp(self):
+        self.html = load_legal_content()["avv"]
+
+    def test_nur_einfache_bloecke(self):
+        self.assertEqual(set(re.findall(r"<([a-zA-Z0-9]+)", self.html)) - self.TAGS, set())
+
+    def test_platzhalter_genau_einmal_im_vertragspartner(self):
+        self.assertEqual(self.html.count("der buchenden Organisation"), 1)
+        self.assertIn("<p>zwischen der buchenden Organisation (nachfolgend „Verantwortlicher“)</p>", self.html)
+
+    def test_vorbemerkung_zuerst_und_stand_zuletzt(self):
+        bloecke = [b.strip() for b in re.split(r"\n\s*\n", self.html) if b.strip()]
+        self.assertRegex(bloecke[0], r"^<p><em>Muster-Auftragsverarbeitungsvertrag .*</em></p>$")
+        self.assertRegex(bloecke[-1], r"^<p><em>Stand: [A-Z][a-zä]+ 20\d\d</em></p>$")
+
+
 class LizenzangabeImImpressumTests(SimpleTestCase):
     def setUp(self):
         self.html = load_legal_content()["impressum"]
@@ -108,6 +158,14 @@ class RechtsseitenTests(TestCase):
                 self.assertIn(ORT, html)
                 self.assertIsNone(ALTE_ANSCHRIFT_SEITE.search(html))
         self.assertIn(f"{STRASSE}, {ORT}", self.seite("/unternehmen/"))
+
+    def test_ki_anbieter_auf_den_seiten(self):
+        for url in ("/datenschutz/", "/avv/", "/quellen/", "/trust/"):
+            with self.subTest(url=url):
+                html = self.seite(url)
+                self.assertIn("Hetzner Inference API", html)
+                for alt in ALTE_KI_ANBIETER:
+                    self.assertNotIn(alt, html)
 
     def test_impressum_zeigt_lizenzsatz_mit_link(self):
         html = self.seite("/impressum/")
