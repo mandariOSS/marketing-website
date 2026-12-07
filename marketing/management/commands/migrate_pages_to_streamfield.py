@@ -327,7 +327,7 @@ def get_marketing_definitions() -> dict:
                     {"question": "Gibt es Nachlass für Schulen, Hochschulen oder gemeinnützige Initiativen?",
                      "answer": "<p>Ja. Schulen, Hochschulen, Forschung und gemeinnützige Initiativen erhalten vergünstigte Konditionen, bis hin zur kostenfreien Nutzung für die Lehre. Für Fraktionen und Parteien gelten die öffentlichen Preise, für alle gleich. Schicken Sie uns kurz Ihr Anliegen mit Nachweis.</p>"},
                     {"question": "Was passiert mit meinen Daten bei Kündigung?",
-                     "answer": "<p>Sie bekommen vor der Kündigung einen vollständigen Export Ihrer Daten als JSON oder CSV, wahlweise auch im OParl-Format.</p><p>Nach Vertragsende halten wir die Daten 30 Tage als Sicherung vor, danach werden sie unwiderruflich gelöscht. Auf Wunsch sofort.</p>"},
+                     "answer": "<p>Sie bekommen jederzeit einen vollständigen Export Ihrer Daten als JSON oder CSV, wahlweise auch im OParl-Format. Der Export ist kostenlos, auch wenn Sie ihn mehrmals anfordern.</p><p>Nach Vertragsende halten wir die Daten 30 Tage als Sicherung vor, danach werden sie unwiderruflich gelöscht. Auf Wunsch sofort.</p>"},
                     {"question": "Was kostet mandari Session und wann ist es verfügbar?",
                      "answer": "<p>mandari Session richtet sich an Verwaltungen und wird je Kommune kalkuliert. Der Pilotbetrieb mit ersten Kommunen beginnt 2027; Pilotkommunen erhalten Sonderkonditionen. Sprechen Sie uns früh an.</p>"},
                 ],
@@ -753,7 +753,8 @@ def get_marketing_definitions() -> dict:
                               "Freigabe, bleibt die Funktion aus. Die Texterkennung läuft auf unseren eigenen "
                               "Systemen."),
                     m.begriff("Nach dem Vertragsende",
-                              "Auf Anfrage exportieren wir Ihre Daten innerhalb von 30 Tagen. Danach löschen wir sie "
+                              "Auf Anfrage exportieren wir Ihre Daten noch 30 Tage lang, kostenlos wie jeder Export. "
+                              "Danach löschen wir sie "
                               "unwiderruflich und vernichten den Schlüssel Ihrer Organisation."),
                     m.begriff("Selbst nachprüfen",
                               "Der Code ist öffentlich und steht unter AGPL-3.0. Zu jeder Version gibt es eine "
@@ -814,7 +815,8 @@ def get_marketing_definitions() -> dict:
                 "<p>Alle Datenbanken sichern wir täglich. Jede Sicherung bleibt 30 Tage erhalten, verschlüsselt und "
                 "getrennt vom laufenden System, und ob die Wiederherstellung klappt, testen wir regelmäßig. Betreiben "
                 "wir für Ihre Verwaltung eine eigene Instanz, sichern wir auf Wunsch nur in Deutschland.</p>"
-                "<p>Endet der Vertrag, exportieren wir Ihre Daten auf Anfrage innerhalb von 30 Tagen. Danach löschen "
+                "<p>Einen vollständigen Export Ihrer Daten bekommen Sie jederzeit und kostenlos. Endet der Vertrag, "
+                "geht das noch 30 Tage lang. Danach löschen "
                 "wir sie unwiderruflich, zusammen mit dem Schlüssel Ihrer Organisation. Fristen und Löschläufe stehen "
                 "im <a href=\"https://docs.mandari.de/datenschutz/loeschkonzept/\">Löschkonzept</a>.</p>"
                 "<p>Ob gerade alles läuft, sehen Sie auf der Statusseite. Wartungen kündigen wir vorher an, Vorfälle "
@@ -1303,7 +1305,8 @@ def get_marketing_definitions() -> dict:
                 "<a href=\"/avv/\">AVV</a>. Vertragsschluss auf Basis Ihrer Vertragsmuster, etwa EVB-IT Cloud, "
                 "prüfen wir gern im Einzelfall.</p>"
                 "<p><strong>Ausstieg.</strong> Sie erhalten jederzeit einen vollständigen Export Ihrer Daten über OParl, "
-                "CSV und JSON. Nach Vertragsende halten wir die Daten 30 Tage als Sicherung vor und löschen sie danach "
+                "CSV und JSON, kostenlos und so oft Sie wollen. Nach Vertragsende halten wir die Daten 30 Tage "
+                "als Sicherung vor und löschen sie danach "
                 "unwiderruflich, einschließlich des mandantenspezifischen Verschlüsselungsschlüssels.</p>"
                 "<p><strong>Rechnungen.</strong> Rechnungen erhalten Sie elektronisch; die Angabe einer Leitweg-ID für "
                 "XRechnung ist möglich.</p>",
