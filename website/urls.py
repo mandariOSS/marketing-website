@@ -14,7 +14,8 @@ from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
 
-from marketing import indexnow, llms
+from blog.feeds import ReleaseFeed
+from marketing import agenten, indexnow, llms
 from marketing.docs_redirects import docs_redirect
 from marketing.sitemaps import FesteSeitenSitemap, MandariSitemap
 from marketing.views import (
@@ -49,13 +50,19 @@ urlpatterns = [
     path("robots.txt", robots_txt, name="robots_txt"),
     # llms.txt (llmstxt.org): Übersicht für Sprachmodelle und KI-Suchen aus Titeln und Beschreibungen des CMS
     path("llms.txt", llms.llms_txt, name="llms_txt"),
+    # Alle Seiten aus /llms.txt als Markdown in einer Datei; jede Seite einzeln unter <pfad>.md (marketing/agenten.py)
+    path("llms-full.txt", agenten.llms_full_txt, name="llms_full_txt"),
+    # Speculation Rules (Vorab-Laden der nächsten Seite), Verweis per Kopfzeile Speculation-Rules
+    path("speculationrules.json", agenten.speculation_rules, name="speculation_rules"),
+    # Neue Versionen als Atom-Feed (blog/feeds.py)
+    path("releases/feed.xml", ReleaseFeed(), name="release_feed"),
     # IndexNow (marketing/indexnow.py): Schlüsseldatei /<schlüssel>.txt, nur mit INDEXNOW_KEY, sonst 404
     re_path(r"^(?P<name>[A-Za-z0-9-]{8,128})\.txt$", indexnow.schluesseldatei, name="indexnow_schluessel"),
     # Statusseite: eigene Instanz unter status.mandari.de, /status/ leitet dauerhaft dorthin.
     path("status/", RedirectView.as_view(url=settings.STATUS_PAGE_URL, permanent=True), name="status"),
     # Blog ruht (keine Beiträge): Index und Feed leiten auf die Releases. Reaktivieren: siehe README.
     path("blog/", RedirectView.as_view(url="/releases/", permanent=True), name="blog_index"),
-    path("blog/feed/", RedirectView.as_view(url="/releases/", permanent=True), name="blog_feed"),
+    path("blog/feed/", RedirectView.as_view(url="/releases/feed.xml", permanent=True), name="blog_feed"),
     # Altcha (DSGVO-konformer Captcha-Ersatz) — Challenge-Endpoint für das
     # JS-Widget. Form-Handler verifizieren mit verify_altcha_payload().
     path("altcha/challenge/", altcha_challenge, name="altcha_challenge"),

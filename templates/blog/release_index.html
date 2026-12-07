@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags %}
 
+{% block extra_head %}<link rel="alternate" type="application/atom+xml" title="mandari – Releases" href="/releases/feed.xml">{% endblock %}
+
 {% block content %}
 {# Seitenkopf wie überall (weiß), die Liste der Versionen direkt darunter auf demselben Band #}
 <section class="band-hell hero fortgesetzt">

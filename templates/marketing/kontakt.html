@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% load static company_tags sicherheit %}
 
+{% block skripte_vor_alpine %}{% if contact_ready %}<script defer src="{% static 'js/kontakt.js' %}" data-altcha="{% static 'vendor/altcha/altcha.min.js' %}"></script>{% endif %}{% endblock %}
 {% block extra_head %}
-{% if contact_ready %}{% csp_altcha %}<script defer src="{% static 'js/kontakt.js' %}" data-altcha="{% static 'vendor/altcha/altcha.min.js' %}"></script>
+{% if contact_ready %}{% csp_altcha %}
 <noscript>{% csp_inline %}<style>[data-ohne-js] { display: block !important; }</style>{% endcsp_inline %}</noscript>{% endif %}
 {% endblock %}
 
@@ -16,20 +17,19 @@
 <section class="band-grau abschnitt">
     <div class="wrap grid lg:grid-cols-12 gap-x-8 gap-y-14">
 
-        <div class="lg:col-span-7"{% if contact_ready %} x-data="{ ansicht: '{% if contact_status.kind == 'nachricht' %}nachricht{% else %}termin{% endif %}' }"
-             x-init="const wahl = () => { if (location.hash === '#nachricht') { ansicht = 'nachricht' } else if (location.hash.startsWith('#termin')) { ansicht = 'termin' } }; wahl(); if (location.hash === '#nachricht' || location.hash.startsWith('#termin')) { const zeigen = () => $refs.umschalter.scrollIntoView(); document.documentElement.classList.contains('vorab') ? document.addEventListener('stile:fertig', zeigen, { once: true }) : $nextTick(zeigen) }; window.addEventListener('hashchange', () => { wahl(); $nextTick(() => $refs.umschalter.scrollIntoView()) })"{% endif %}>
+        <div class="lg:col-span-7"{% if contact_ready %} x-data="kontaktWahl('{% if contact_status.kind == 'nachricht' %}nachricht{% else %}termin{% endif %}')"{% endif %}>
 
             {% if contact_ready %}
             <div role="tablist" aria-label="Art der Anfrage" x-ref="umschalter" x-cloak
                  class="flex gap-x-5 sm:gap-x-8 border-b border-gray-300 dark:border-gray-600 mb-8">
                 <button type="button" role="tab" id="tab-termin" aria-controls="termin" x-ref="tabTermin"
                         :aria-selected="(ansicht === 'termin').toString()" :tabindex="ansicht === 'termin' ? 0 : -1"
-                        @click="ansicht = 'termin'" @keydown.arrow-right.prevent="ansicht = 'nachricht'; $refs.tabNachricht.focus()" @keydown.arrow-left.prevent="ansicht = 'nachricht'; $refs.tabNachricht.focus()"
+                        @click="ansicht = 'termin'" @keydown.arrow-right.prevent="wechseln()" @keydown.arrow-left.prevent="wechseln()"
                         class="-mb-px border-b-2 pb-3 text-base sm:t-body font-semibold whitespace-nowrap transition-colors"
                         :class="ansicht === 'termin' ? 'border-primary-600 text-gray-900 dark:border-primary-400 dark:text-white' : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"><span class="sm:hidden">Termin anfragen</span><span class="hidden sm:inline">Erstgespräch vereinbaren</span></button>
                 <button type="button" role="tab" id="tab-nachricht" aria-controls="nachricht" x-ref="tabNachricht"
                         :aria-selected="(ansicht === 'nachricht').toString()" :tabindex="ansicht === 'nachricht' ? 0 : -1"
-                        @click="ansicht = 'nachricht'" @keydown.arrow-right.prevent="ansicht = 'termin'; $refs.tabTermin.focus()" @keydown.arrow-left.prevent="ansicht = 'termin'; $refs.tabTermin.focus()"
+                        @click="ansicht = 'nachricht'" @keydown.arrow-right.prevent="wechseln()" @keydown.arrow-left.prevent="wechseln()"
                         class="-mb-px border-b-2 pb-3 text-base sm:t-body font-semibold whitespace-nowrap transition-colors"
                         :class="ansicht === 'nachricht' ? 'border-primary-600 text-gray-900 dark:border-primary-400 dark:text-white' : 'border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'">Nachricht schreiben</button>
             </div>
@@ -45,12 +45,12 @@
                 {% if contact_status.kind == "termin" %}{% include "marketing/_kontakt_status.html" with status=contact_status %}{% endif %}
 
                 {% with f=termin_form %}
-                <form method="post" action="{{ page.url }}#termin" class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-6" novalidate>
+                <form method="post" action="{{ page.url }}#termin" toolname="erstgespraech_anfragen" tooldescription="Füllt die Anfrage für ein Erstgespräch mit mandari aus (30 Minuten, unverbindlich). Einwilligung und Absenden übernimmt die Person selbst." class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-6" novalidate>
                     {% csrf_token %}
                     <input type="hidden" name="art" value="termin">
                     <input type="hidden" name="anlass" value="{{ f.anlass.value|default_if_none:'' }}">
 
-                    {% include "marketing/_kontakt_feld.html" with field=f.datum id="t-datum" label="Wunschtermin" type="date" hint="Montag bis Freitag" min=contact_min_date required=True %}
+                    {% include "marketing/_kontakt_feld.html" with field=f.datum id="t-datum" label="Wunschtermin" type="date" hint="Montag bis Freitag" min=contact_min_date required=True werkzeug="Datum JJJJ-MM-TT, Montag bis Freitag" %}
                     {% include "marketing/_kontakt_auswahl.html" with field=f.zeitfenster id="t-zeit" label="Uhrzeit" choices=contact_time_slots placeholder="Bitte wählen" %}
                     {% include "marketing/_kontakt_auswahl.html" with field=f.format id="t-format" label="Gesprächsform" choices=contact_formats %}
                     {% include "marketing/_kontakt_auswahl.html" with field=f.thema id="t-thema" label="Worum geht es?" choices=contact_topics placeholder="Bitte wählen" %}
@@ -80,7 +80,7 @@
                 {% if contact_status.kind == "nachricht" %}{% include "marketing/_kontakt_status.html" with status=contact_status %}{% endif %}
 
                 {% with f=nachricht_form %}
-                <form method="post" action="{{ page.url }}#nachricht" class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-6" novalidate>
+                <form method="post" action="{{ page.url }}#nachricht" toolname="nachricht_senden" tooldescription="Füllt eine Nachricht an das Team von mandari aus. Einwilligung und Absenden übernimmt die Person selbst." class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-6" novalidate>
                     {% csrf_token %}
                     <input type="hidden" name="art" value="nachricht">
                     <input type="hidden" name="anlass" value="{{ f.anlass.value|default_if_none:'' }}">

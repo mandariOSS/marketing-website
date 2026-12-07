@@ -108,10 +108,11 @@ class WeiterleitungenTests(TestCase):
         self.assertEqual(response["Location"], "https://status.mandari.de/")
 
     def test_blog_und_feed_leiten_auf_releases(self):
-        for path in ("/blog/", "/blog/feed/"):
+        """Der Blog ruht: die Übersicht auf die Releases, sein Feed auf den Feed der Releases."""
+        for path, ziel in (("/blog/", "/releases/"), ("/blog/feed/", "/releases/feed.xml")):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 301, path)
-            self.assertEqual(response["Location"], "/releases/", path)
+            self.assertEqual(response["Location"], ziel, path)
 
 
 @override_settings(SITE_URL="https://mandari.de", ALLOWED_HOSTS=["mandari.de", "testserver"])

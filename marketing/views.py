@@ -173,6 +173,10 @@ Disallow: /*?subject=
 Disallow: /insight/?body=
 Disallow: /insight/kommunen/?
 
+# Inhalte dürfen in Suchen und als Grundlage für Antworten von KI-Assistenten erscheinen
+# (Content Signals, https://contentsignals.org/)
+Content-Signal: search=yes, ai-input=yes
+
 # Unser eigener Abruf: Die Demo-Quelle liegt auf diesem Host, ihre Dateien tragen ?download=1
 User-agent: mandari-ingestor
 Allow: /
@@ -180,6 +184,10 @@ Allow: /
 # Sitemaps (sitemaps.org)
 Sitemap: {site_url}/sitemap.xml
 Sitemap: {site_url}/sitemap-insight-index.xml
+
+# Für KI-Agenten: Katalog (Agentic Resource Discovery) mit MCP-Server und Schnittstelle
+Agentmap: {site_url}/.well-known/ard.json
+# Übersicht für Sprachmodelle: {site_url}/llms.txt, alle Seiten als Markdown: {site_url}/llms-full.txt
 """
     return HttpResponse(body, content_type="text/plain; charset=utf-8")
 

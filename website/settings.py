@@ -67,6 +67,10 @@ ALTCHA_MAX_NUMBER = int(os.environ.get("ALTCHA_MAX_NUMBER", "100000"))
 CSP_MODUS = os.environ.get("CSP_MODUS", "report").strip().lower()
 CSP_REPORT_URI = os.environ.get("CSP_REPORT_URI", "/csp-report/").strip()
 
+# WebMCP (Chrome, Origin-Trial): Token für die Domain, geht als Kopfzeile Origin-Trial mit jeder HTML-Seite
+# (marketing/agenten.py). Derselbe Token wie für das Bürgerportal (gilt für mandari.de mit Subdomains). Leer = aus.
+WEBMCP_ORIGIN_TRIAL_TOKEN = os.environ.get("WEBMCP_ORIGIN_TRIAL_TOKEN", "").strip()
+
 # IndexNow (marketing/indexnow.py): meldet veröffentlichte und zurückgezogene Seiten an Bing, Yandex & Co.
 # Ohne Schlüssel aus. Derselbe Wert gilt für die mandari-Anwendung unter derselben Domain.
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
@@ -131,6 +135,9 @@ MIDDLEWARE = [
     # ETag für HTML: Seiten ohne Formular sind bytegleich (CSP über Hashes, ohne Nonce); bei unveränderter Seite
     # antwortet die Website auf If-None-Match mit 304. Vor allen Middlewares, die den Inhalt ändern könnten.
     "django.middleware.http.ConditionalGetMiddleware",
+    # Für KI-Agenten: Seiten als Markdown (.md, Accept: text/markdown), Origin-Trial für WebMCP, Speculation Rules
+    # (marketing/agenten.py). Nach ConditionalGet: Der ETag gilt für die ausgelieferte Fassung.
+    "marketing.agenten.AgentenMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

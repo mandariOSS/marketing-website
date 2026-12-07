@@ -39,3 +39,12 @@ class RobotsTests(SimpleTestCase):
         zeilen = self._zeilen()
         self.assertIn("Sitemap: https://mandari.de/sitemap.xml", zeilen)
         self.assertIn("Sitemap: https://mandari.de/sitemap-insight-index.xml", zeilen)
+
+    def test_ki_signale_und_agentenkatalog(self):
+        """Content Signals im Block für alle; Agentmap verweist wie der Link-Header auf den Katalog für KI-Agenten."""
+        zeilen = self._zeilen()
+        alle = zeilen.index("User-agent: *")
+        ingestor = zeilen.index("User-agent: mandari-ingestor")
+        signal = zeilen.index("Content-Signal: search=yes, ai-input=yes")
+        self.assertTrue(alle < signal < ingestor, "Content-Signal gehört in die Gruppe User-agent: *")
+        self.assertIn("Agentmap: https://mandari.de/.well-known/ard.json", zeilen)

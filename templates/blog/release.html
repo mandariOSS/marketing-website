@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags muster %}
 
+{% block extra_head %}<link rel="alternate" type="application/atom+xml" title="mandari – Releases" href="/releases/feed.xml">{% endblock %}
+
 {% block content %}
 {# Release-Notes als Dokumentseite (Musterkatalog M4): Inhaltsleiste links, Text in Lesebreite, Randspalte mit Version, Datum, Release auf GitHub und den Nachbarversionen #}
 <article class="band-hell hero">

@@ -6,6 +6,8 @@ Work für alle Fraktionen (Sven 25.11.2026: „wirklich ziemlich leicht“). Fra
 mandari Work ab dem 01.01.2027) und die Zahlweise; bis zum 31.12.2026 ist der bisherige Preis (399 € im Jahr) der große Preis im Ergebnis und der Preis
 der Stufe steht darunter (Sven 02.12.2026: „399 € sollte deutlicher sein“). Eine Ebene: die Fragen stehen direkt auf dem Band, das Ergebnis auf einer eigenen Fläche. Ohne JavaScript bleibt der Rechner verborgen (x-cloak), die Preistabelle
 darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am unteren Rand.
+WebMCP: Das Formular ist das Werkzeug preis_berechnen für KI-Agenten im Browser (toolname, toolparamdescription an den
+Feldern); die Antwort an den Agenten baut static/js/preisrechner.js.
 {% endcomment %}
 <section class="{% abschnitt band band_anfang band_ende %}">
     <div class="wrap scroll-mt-24" id="{{ self.header.anchor_id|default:'rechner' }}">
@@ -15,42 +17,42 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
         </div>
         {{ rechner_daten|json_script:"preisrechner-daten" }}
         <div x-data="preisrechner" x-cloak x-effect="merken()" class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-12 lg:items-start" :class="leisteZeigen && 'rechner-mit-leiste'">
-            <form class="rechner lg:col-span-7" @submit.prevent aria-label="Preisrechner">
+            <form class="rechner lg:col-span-7" @submit.prevent aria-label="Preisrechner" toolname="preis_berechnen" tooldescription="Berechnet den Preis von mandari inklusive 19 % USt: für Verwaltungen nach Einwohnerzahl und Produkten (mandari Session, mandari Voice, Work für alle Fraktionen), für Fraktionen nach Größe und Zahlweise (mandari Work). Liefert Preis im Monat, im Jahr, einmalige Kosten und einen Link auf das Ergebnis." toolautosubmit>
                 <fieldset>
                     <legend class="rechner-frage">Wer nutzt mandari?</legend>
                     <div class="rechner-wahl">
-                        <label class="rechner-option"><input type="radio" name="fuer" value="verwaltung" x-model="fuer"><span><span class="rechner-titel">Verwaltung</span> <span class="rechner-hilfe">Kommune, Kreis oder Zweckverband</span></span></label>
-                        <label class="rechner-option"><input type="radio" name="fuer" value="fraktion" x-model="fuer"><span><span class="rechner-titel">Fraktion oder Gruppe</span> <span class="rechner-hilfe">mandari Work, Preis nach Größe der Fraktion</span></span></label>
-                        <label class="rechner-option"><input type="radio" name="fuer" value="buerger" x-model="fuer"><span><span class="rechner-titel">Bürgerin oder Bürger</span> <span class="rechner-hilfe">mandari Insight, das Bürgerportal</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="verwaltung" x-model="fuer" toolparamdescription="Wer mandari nutzt: verwaltung (Kommune, Kreis, Zweckverband), fraktion (Fraktion oder Gruppe im Rat) oder buerger (Bürgerportal, kostenlos)"><span><span class="rechner-titel">Verwaltung</span> <span class="rechner-hilfe">Kommune, Kreis oder Zweckverband</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="fraktion" x-model="fuer" toolparamdescription="Wer mandari nutzt: verwaltung (Kommune, Kreis, Zweckverband), fraktion (Fraktion oder Gruppe im Rat) oder buerger (Bürgerportal, kostenlos)"><span><span class="rechner-titel">Fraktion oder Gruppe</span> <span class="rechner-hilfe">mandari Work, Preis nach Größe der Fraktion</span></span></label>
+                        <label class="rechner-option"><input type="radio" name="fuer" value="buerger" x-model="fuer" toolparamdescription="Wer mandari nutzt: verwaltung (Kommune, Kreis, Zweckverband), fraktion (Fraktion oder Gruppe im Rat) oder buerger (Bürgerportal, kostenlos)"><span><span class="rechner-titel">Bürgerin oder Bürger</span> <span class="rechner-hilfe">mandari Insight, das Bürgerportal</span></span></label>
                     </div>
                 </fieldset>
 
                 <div x-show="fuer === 'verwaltung'" class="rechner-schritte">
                     <div>
                         <label for="rechner-einwohner" class="rechner-frage">Einwohnerzahl</label>
-                        <input id="rechner-einwohner" name="einwohner" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="z. B. 25.000…" class="rechner-feld" :value="ew" @input="eingabe($event)" aria-describedby="rechner-klasse">
+                        <input id="rechner-einwohner" name="einwohner" toolparamdescription="Nur für verwaltung: Einwohnerzahl, etwa 25000" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="z. B. 25.000…" class="rechner-feld" :value="ew" @input="eingabe($event)" aria-describedby="rechner-klasse">
                         <p id="rechner-klasse" class="rechner-hilfe mt-2" x-text="klassenText"></p>
-                        <label class="rechner-haken mt-3"><input type="checkbox" name="kreis" x-model="kreis"><span>Landkreis oder Region (zählt eine Klasse niedriger)</span></label>
+                        <label class="rechner-haken mt-3"><input type="checkbox" name="kreis" x-model="kreis" toolparamdescription="Nur für verwaltung: Landkreis oder Region (eine Preisklasse niedriger)"><span>Landkreis oder Region (zählt eine Klasse niedriger)</span></label>
                     </div>
 
                     <fieldset>
                         <legend class="rechner-frage">Was brauchen Sie?</legend>
                         <div class="rechner-wahl">
-                            <label class="rechner-option"><input type="checkbox" name="session" x-model="session"><span><span class="rechner-titel">mandari Session <span class="rechner-preis" x-text="preisText('session')"></span></span> <span class="rechner-hilfe">Ratsinformationssystem und Sitzungsdienst, Bürgerportal und OParl inklusive</span></span></label>
-                            <label class="rechner-option"><input type="checkbox" name="voice" x-model="voiceAn"><span><span class="rechner-titel">mandari Voice <span class="rechner-preis" x-text="preisText(paket)"></span></span> <span class="rechner-hilfe">Niederschrift aus der Aufnahme, auf Wunsch mit Livestream und Untertiteln</span></span></label>
+                            <label class="rechner-option"><input type="checkbox" name="session" x-model="session" toolparamdescription="Nur für verwaltung: mandari Session (Ratsinformationssystem und Sitzungsdienst)"><span><span class="rechner-titel">mandari Session <span class="rechner-preis" x-text="preisText('session')"></span></span> <span class="rechner-hilfe">Ratsinformationssystem und Sitzungsdienst, Bürgerportal und OParl inklusive</span></span></label>
+                            <label class="rechner-option"><input type="checkbox" name="voice" x-model="voiceAn" toolparamdescription="Nur für verwaltung: mandari Voice (Niederschrift aus der Aufnahme)"><span><span class="rechner-titel">mandari Voice <span class="rechner-preis" x-text="preisText(paket)"></span></span> <span class="rechner-hilfe">Niederschrift aus der Aufnahme, auf Wunsch mit Livestream und Untertiteln</span></span></label>
                             <div x-show="voiceAn" class="rechner-unter">
                                 <fieldset>
                                     <legend class="sr-only">Paket von mandari Voice</legend>
-                                    <label class="rechner-haken"><input type="radio" name="paket" value="minutes" x-model="paket"><span><strong>Voice Minutes</strong>: Niederschrift aus der Aufnahme</span></label>
-                                    <label class="rechner-haken mt-2"><input type="radio" name="paket" value="komplett" x-model="paket"><span><strong>Voice Komplett</strong>: dazu Livestream, Live-Untertitel und hybride Sitzungen</span></label>
+                                    <label class="rechner-haken"><input type="radio" name="paket" value="minutes" x-model="paket" toolparamdescription="Nur mit voice: minutes (Niederschrift) oder komplett (dazu Livestream, Live-Untertitel, hybride Sitzungen)"><span><strong>Voice Minutes</strong>: Niederschrift aus der Aufnahme</span></label>
+                                    <label class="rechner-haken mt-2"><input type="radio" name="paket" value="komplett" x-model="paket" toolparamdescription="Nur mit voice: minutes (Niederschrift) oder komplett (dazu Livestream, Live-Untertitel, hybride Sitzungen)"><span><strong>Voice Komplett</strong>: dazu Livestream, Live-Untertitel und hybride Sitzungen</span></label>
                                 </fieldset>
                                 <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                                     <label for="rechner-saele" class="text-base m-tinte">Säle mit Gerät für Voice Bridge</label>
-                                    <input id="rechner-saele" name="saele" type="number" min="0" max="20" step="1" inputmode="numeric" class="rechner-feld rechner-feld-kurz" x-model="saele">
+                                    <input id="rechner-saele" name="saele" toolparamdescription="Nur mit voice: Säle mit eigenem Gerät für Voice Bridge, 0 bis 20" type="number" min="0" max="20" step="1" inputmode="numeric" class="rechner-feld rechner-feld-kurz" x-model="saele">
                                     <span class="rechner-hilfe w-full">Voice Bridge ist im Paket enthalten und läuft auf dem Laptop Ihrer Schriftführung. Soll sie fest im Saal laufen, kostet das Gerät {{ rechner_bridge }} einmalig je Saal.</span>
                                 </div>
                             </div>
-                            <label class="rechner-option"><input type="checkbox" name="flat" x-model="flat"><span><span class="rechner-titel">Work für alle Fraktionen <span class="rechner-preis" x-text="preisText(flatFeld)"></span></span> <span class="rechner-hilfe">mandari Work für jede Fraktion und Gruppe im Rat, ein Betrag für die Kommune</span></span></label>
+                            <label class="rechner-option"><input type="checkbox" name="flat" x-model="flat" toolparamdescription="Nur für verwaltung: mandari Work für alle Fraktionen im Rat"><span><span class="rechner-titel">Work für alle Fraktionen <span class="rechner-preis" x-text="preisText(flatFeld)"></span></span> <span class="rechner-hilfe">mandari Work für jede Fraktion und Gruppe im Rat, ein Betrag für die Kommune</span></span></label>
                         </div>
                         <p class="rechner-hilfe mt-3">Mit mandari Session sinken die laufenden Kosten von mandari Voice um {{ rechner_daten.nachlass_session }} %, Einrichtung und Gerät für Voice Bridge ausgenommen. Work für alle Fraktionen kostet mit mandari Session weniger.</p>
                     </fieldset>
@@ -61,7 +63,7 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                         <legend class="rechner-frage">Wie groß ist Ihre Fraktion?</legend>
                         <div class="rechner-wahl">
                             <template x-for="s in d.work.stufen" :key="s.kuerzel">
-                                <label class="rechner-option"><input type="radio" name="stufe" :value="s.kuerzel" x-model="stufe"><span><span class="rechner-titel"><span x-text="s.name"></span> <span class="rechner-preis" x-text="eur(s.monat) + ' im Monat'"></span></span> <span class="rechner-hilfe" x-text="s.groesse"></span></span></label>
+                                <label class="rechner-option"><input type="radio" name="stufe" :value="s.kuerzel" x-model="stufe" toolparamdescription="Nur für fraktion: Größe der Fraktion (Stufe von mandari Work)"><span><span class="rechner-titel"><span x-text="s.name"></span> <span class="rechner-preis" x-text="eur(s.monat) + ' im Monat'"></span></span> <span class="rechner-hilfe" x-text="s.groesse"></span></span></label>
                             </template>
                         </div>
                         <p class="rechner-hilfe mt-3"><span x-show="d.work.bisher">Die Stufen gelten ab dem 1. Januar 2027. </span>Gezählt werden die gewählten Mandatsträger:innen. Mitglieder ohne Mandat sind unbegrenzt dabei.</p>
@@ -69,11 +71,11 @@ darunter ist immer da. Am Handy steht der Preis zusätzlich in einer Leiste am u
                     <fieldset>
                         <legend class="rechner-frage">Zahlweise</legend>
                         <div class="rechner-wahl">
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workGrund.monat) + ' im Monat'"></span></span></span></label>
-                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workGrund.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="monat" x-model="zahlung" toolparamdescription="Nur für fraktion: monat (monatlich) oder jahr (jährlich, zwei Monate gespart)"><span><span class="rechner-titel">Monatlich <span class="rechner-preis" x-text="eur(workGrund.monat) + ' im Monat'"></span></span></span></label>
+                            <label class="rechner-option"><input type="radio" name="zahlung" value="jahr" x-model="zahlung" toolparamdescription="Nur für fraktion: monat (monatlich) oder jahr (jährlich, zwei Monate gespart)"><span><span class="rechner-titel">Jährlich <span class="rechner-preis" x-text="eur(workGrund.jahr) + ' im Jahr'"></span></span> <span class="rechner-hilfe">zwei Monate gespart</span></span></label>
                         </div>
                     </fieldset>
-                    <label class="rechner-haken"><input type="checkbox" name="domain" x-model="domain"><span>Eigene Domain für Ihr Arbeitsportal, <span x-text="eur(d.work.domain)"></span> im Monat</span></label>
+                    <label class="rechner-haken"><input type="checkbox" name="domain" x-model="domain" toolparamdescription="Nur für fraktion: eigene Domain für das Arbeitsportal"><span>Eigene Domain für Ihr Arbeitsportal, <span x-text="eur(d.work.domain)"></span> im Monat</span></label>
                 </div>
             </form>
 

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from django.conf import settings
 
+from marketing import agenten
+
 
 class LinkHeaderMiddleware:
     """Adds a single ``Link`` HTTP header on HTML responses.
@@ -48,6 +50,8 @@ class LinkHeaderMiddleware:
         # rel="service-doc"      — RFC 8631 (links to Trust Center as service documentation)
         # rel="describedby"      — RFC 5988 (security.txt describes security policy)
         # rel="vcs-git"          — non-standard but understood by many tools
+        # rel="ard"              — Agentic Resource Discovery (Katalog für KI-Agenten: MCP-Server und Schnittstelle,
+        #                          liefert die mandari-Anwendung auf derselben Domain; Lighthouse prüft ihn)
         entries = [
             f'<{site_url}/sitemap.xml>; rel="sitemap"; type="application/xml"',
             f'<{site_url}/impressum/>; rel="author"',
@@ -57,6 +61,7 @@ class LinkHeaderMiddleware:
             f'<{site_url}/trust/>; rel="service-doc"',
             f'<{site_url}/.well-known/security.txt>; rel="describedby"; type="text/plain"',
             f'<https://github.com/mandariOSS/mandari>; rel="vcs-git"',
+            f'<{site_url}/.well-known/ard.json>; rel="ard"; type="application/json"',
         ]
         return ", ".join(entries)
 
@@ -76,6 +81,10 @@ class LinkHeaderMiddleware:
             self._cached_link_value = self._build_link_value()
 
         if self._cached_link_value:
-            response["Link"] = self._cached_link_value
+            link = self._cached_link_value
+            # Dieselbe Seite als Markdown für KI-Agenten (marketing/agenten.py), nur wo es sie auch gibt
+            if response.status_code == 200 and not request.path.startswith(agenten.OHNE_MARKDOWN):
+                link += f', <{agenten.md_pfad(request.path)}>; rel="alternate"; type="text/markdown"'
+            response["Link"] = link
 
         return response

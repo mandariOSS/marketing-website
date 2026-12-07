@@ -9,6 +9,17 @@
 //
 // Fokus in der Kopfzeile immer mit preventScroll: Sie haftet oben und ist immer sichtbar, die Seite soll dabei
 // nicht springen (der Abstand für Anker und Fokus im Inhalt steht als scroll-margin in base.html).
+//
+// Außerdem lädt es die WebMCP-Werkzeuge (static/js/webmcp.js), aber nur in Browsern, die WebMCP kennen: Alle anderen
+// sparen die Anfrage. Die Adresse ergibt sich aus der eigenen (gleiches Verzeichnis, WhiteNoise liefert die Datei auch
+// ohne Hash im Namen), so braucht das HTML keine zusätzlichen Bytes.
+(() => {
+  const skript = document.currentScript;
+  if (!skript || !(document.modelContext || navigator.modelContext)) return;
+  const werkzeuge = document.createElement("script");
+  werkzeuge.src = new URL("webmcp.js", skript.src).href;
+  document.head.append(werkzeuge);
+})();
 
 document.addEventListener("alpine:init", () => {
   const FOKUSSIERBAR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
