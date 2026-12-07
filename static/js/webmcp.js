@@ -52,11 +52,17 @@
       annotations: { readOnlyHint: true },
       execute: (eingabe, optionen) => {
         const ziel = new URL(String((eingabe && eingabe.pfad) || "/"), window.location.origin);
-        if (ziel.origin !== window.location.origin) return "Nur Seiten von mandari.de. Die Pfade nennt mandari_ueberblick.";
+        // Ein Pfad wie „/.//andere.example/“ wird zu „//andere.example/“: als Adresse ein anderer Server
+        if (ziel.origin !== window.location.origin || ziel.pathname.startsWith("//")) {
+          return "Nur Seiten von mandari.de. Die Pfade nennt mandari_ueberblick.";
+        }
         if (FREMD.test(ziel.pathname)) {
           return "Das ist keine Seite der Website. Ratsinformationen der Kommunen stehen im Bürgerportal unter /insight/.";
         }
-        return holen(ziel.pathname, optionen && optionen.signal);
+        ziel.search = "";
+        ziel.hash = "";
+        // Die geprüfte, vollständige Adresse holen, nicht den Pfad allein
+        return holen(ziel.href, optionen && optionen.signal);
       },
     },
   ];

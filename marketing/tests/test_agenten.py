@@ -3,6 +3,7 @@
 import json
 import re
 from io import StringIO
+from unittest import mock
 
 from django.core.cache import cache
 from django.core.management import call_command
@@ -68,6 +69,21 @@ class MarkdownUmwandlungTests(SimpleTestCase):
 
     def test_zeilenumbruch(self):
         self.assertIn("mandari  \nStraße 1", self.md)
+
+    def test_liste_unter_nummer_eingerueckt_wie_ihr_text(self):
+        # CommonMark: Unter „1. “ gehört die verschachtelte Liste drei Stellen eingerückt, sonst wird sie eigenständig
+        md = html_zu_markdown(
+            "<main><ol><li>Schicht<ul><li>Teil<ol><li>Tief</li></ol></li></ul></li></ol></main>", "https://mandari.de/"
+        )
+        self.assertIn("1. Schicht\n   - Teil\n     1. Tief", md)
+
+    def test_bild_im_picture(self):
+        md = html_zu_markdown(
+            '<main><picture><source srcset="/a.avif" type="image/avif">'
+            '<img src="/a.png" alt="Bildschirm von Session"></picture></main>',
+            "https://mandari.de/",
+        )
+        self.assertIn("![Bildschirm von Session](https://mandari.de/a.png)", md)
 
 
 class PfadTests(SimpleTestCase):
@@ -139,6 +155,8 @@ class AgentenSeitenTests(TestCase):
         self.assertTrue(text.startswith("---\ntitle: "))
         self.assertIn('url: "https://mandari.de/preise/"', text)
         self.assertNotIn("<", text.split("---", 2)[2][:2000].replace("<Version>", ""))
+        # Länge der Markdown-Fassung, nicht die der HTML-Seite (CommonMiddleware trägt sie vorher ein)
+        self.assertEqual(int(antwort["Content-Length"]), len(antwort.content))
 
     def test_startseite_als_markdown(self):
         self.assertEqual(self.get("/index.md").status_code, 200)
@@ -157,10 +175,22 @@ class AgentenSeitenTests(TestCase):
     def test_unbekannte_md_adresse(self):
         self.assertEqual(self.get("/gibt-es-nicht.md").status_code, 404)
 
+    def test_markdown_verweis_nur_wo_es_markdown_gibt(self):
+        self.assertNotIn("text/markdown", self.get("/gibt-es-nicht/").get("Link", ""))
+        self.assertNotIn("text/markdown", self.get("/cms-admin/login/").get("Link", ""))
+
     def test_weiterleitung_bleibt_markdown(self):
         antwort = self.get("/produkt.md")
         self.assertEqual(antwort.status_code, 301)
         self.assertEqual(antwort["Location"], "/fraktionen.md")
+
+    def test_weiterleitung_behaelt_den_anker(self):
+        from wagtail.contrib.redirects.models import Redirect
+
+        Redirect.objects.create(old_path="/alt-mit-anker", redirect_link="/open-source/#danke", is_permanent=True)
+        antwort = self.get("/alt-mit-anker.md")
+        self.assertEqual(antwort.status_code, 301)
+        self.assertEqual(antwort["Location"], "/open-source.md#danke")
 
     def test_llms_full(self):
         antwort = self.get("/llms-full.txt")
@@ -172,6 +202,16 @@ class AgentenSeitenTests(TestCase):
         self.assertIn("Quelle: https://mandari.de/kontakt/", text)
         self.assertNotIn("<main", text)
         self.assertNotIn("\ntitle: ", text, "Vorspann je Seite entfällt in der Sammeldatei")
+
+    def test_llms_full_bei_serverfehler_nicht_zwischengespeichert(self):
+        with mock.patch.object(agenten, "_seite_markdown", side_effect=agenten.SeiteGestoert("/preise/: HTTP 500")):
+            with self.assertLogs("marketing.agenten", level="WARNING"):
+                antwort = self.get("/llms-full.txt")
+        self.assertEqual(antwort.status_code, 503)
+        self.assertIsNone(cache.get(agenten.LLMS_FULL_CACHE))
+        # Danach wieder vollständig
+        self.assertEqual(self.get("/llms-full.txt").status_code, 200)
+        self.assertIsNotNone(cache.get(agenten.LLMS_FULL_CACHE))
 
     def test_speculation_rules(self):
         antwort = self.get("/speculationrules.json")

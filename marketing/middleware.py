@@ -81,8 +81,10 @@ class LinkHeaderMiddleware:
             self._cached_link_value = self._build_link_value()
 
         if self._cached_link_value:
-            # Dieselbe Seite als Markdown für KI-Agenten (marketing/agenten.py)
-            markdown = f'<{agenten.md_pfad(request.path)}>; rel="alternate"; type="text/markdown"'
-            response["Link"] = f"{self._cached_link_value}, {markdown}"
+            link = self._cached_link_value
+            # Dieselbe Seite als Markdown für KI-Agenten (marketing/agenten.py), nur wo es sie auch gibt
+            if response.status_code == 200 and not request.path.startswith(agenten.OHNE_MARKDOWN):
+                link += f', <{agenten.md_pfad(request.path)}>; rel="alternate"; type="text/markdown"'
+            response["Link"] = link
 
         return response

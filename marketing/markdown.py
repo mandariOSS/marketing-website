@@ -22,7 +22,7 @@ LEER = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 #: Elemente, deren Inhalt nicht in das Markdown gehört
 WEGLASSEN = {
     "script", "style", "noscript", "template", "svg", "math", "canvas", "iframe", "object", "video", "audio",
-    "form", "select", "textarea", "input", "label", "nav", "dialog", "altcha-widget", "picture",
+    "form", "select", "textarea", "input", "label", "nav", "dialog", "altcha-widget",
 }
 BLOCK = {
     "p", "div", "section", "article", "aside", "header", "footer", "main", "figure", "figcaption", "address",
@@ -221,19 +221,16 @@ class _Schreiber:
                 continue
             marke = f"{nummer}." if knoten.tag == "ol" else "-"
             nummer += 1
-            einzug = "  " * tiefe
-            # Folgeblöcke eines Eintrags stehen unter seinem Text (CommonMark: Einzug um Marke und Leerzeichen)
-            weiter = einzug + " " * (len(marke) + 1)
+            # Folgeblöcke eines Eintrags, auch verschachtelte Listen, stehen unter seinem Text: CommonMark verlangt
+            # den Einzug um Marke und Leerzeichen („1. “ drei Stellen, „- “ zwei). Jede Ebene rückt um ihre Marke ein.
+            weiter = " " * (len(marke) + 1)
             innen = self.bloecke(kind, tiefe + 1)
             if not innen:
                 continue
             erste, *rest = innen
-            zeilen.append(f"{einzug}{marke} {erste}")
+            zeilen.append(f"{marke} {erste}")
             for teil in rest:
-                if teil.startswith("  " * (tiefe + 1)) and teil.lstrip()[:1] in ("-", *"0123456789"):
-                    zeilen.append(teil)  # verschachtelte Liste, schon eingerückt
-                else:
-                    zeilen.append("\n".join(f"{weiter}{z}" if z else "" for z in teil.split("\n")))
+                zeilen.append("\n".join(f"{weiter}{z}" if z else "" for z in teil.split("\n")))
         return ["\n".join(zeilen)] if zeilen else []
 
     def definitionen(self, knoten: _Knoten) -> list[str]:

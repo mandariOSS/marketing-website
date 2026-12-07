@@ -25,6 +25,7 @@ dann sofort da. Ausgenommen sind die Anwendung (Bürgerportal, Work), Verwaltung
 from __future__ import annotations
 
 import json
+import logging
 import re
 from urllib.parse import urlsplit
 
@@ -36,6 +37,8 @@ from django.views.decorators.http import require_http_methods
 
 from marketing import seo
 from marketing.markdown import html_zu_markdown
+
+logger = logging.getLogger(__name__)
 
 MARKDOWN = "text/markdown; charset=utf-8"
 #: Pfade, die nicht die Website ausliefert oder die kein Markdown bekommen
@@ -127,6 +130,8 @@ def _als_markdown(request, response, kanonisch: str | None = None):
     text = html_zu_markdown(response.content.decode(response.charset or "utf-8"), seo.absolute_url(request.path))
     response.content = text.encode("utf-8")
     response["Content-Type"] = MARKDOWN
+    # CommonMiddleware (weiter innen) hat die Länge der HTML-Seite eingetragen
+    response["Content-Length"] = str(len(response.content))
     for kopf in ("Content-Security-Policy", "Content-Security-Policy-Report-Only", "Origin-Trial", "Speculation-Rules"):
         if kopf in response:
             del response[kopf]
@@ -157,7 +162,11 @@ class AgentenMiddleware:
         if markdown_adresse:
             if 300 <= response.status_code < 400 and response.get("Location", "").startswith("/"):
                 ziel = urlsplit(response["Location"])
-                response["Location"] = md_pfad(ziel.path) + (f"?{ziel.query}" if ziel.query else "")
+                response["Location"] = (
+                    md_pfad(ziel.path)
+                    + (f"?{ziel.query}" if ziel.query else "")
+                    + (f"#{ziel.fragment}" if ziel.fragment else "")
+                )
             elif response.status_code == 200 and _html(response):
                 _als_markdown(request, response, kanonisch=seo.absolute_url(markdown_adresse))
             return response
@@ -190,15 +199,25 @@ def speculation_rules(request):
     return antwort
 
 
+class SeiteGestoert(Exception):
+    """Eine Seite für /llms-full.txt antwortete mit einem Fehler (5xx); der Zusammenschnitt wäre unvollständig."""
+
+
 def _seite_markdown(client, pfad: str) -> str:
     antwort = client.get(pfad, HTTP_ACCEPT="text/markdown")
+    if antwort.status_code >= 500:
+        raise SeiteGestoert(f"{pfad}: HTTP {antwort.status_code}")
     if antwort.status_code != 200 or not antwort.get("Content-Type", "").startswith("text/markdown"):
-        return ""
+        return ""  # Seite gibt es nicht (mehr) oder ist keine HTML-Seite: fehlt zu Recht
     return antwort.content.decode("utf-8")
 
 
 def llms_full_inhalt() -> str:
-    """Alle Seiten aus /llms.txt als Markdown, getrennt durch Linien, in der Reihenfolge von /llms.txt."""
+    """Alle Seiten aus /llms.txt als Markdown, getrennt durch Linien, in der Reihenfolge von /llms.txt.
+
+    Antwortet eine Seite mit einem Serverfehler, bricht ``SeiteGestoert`` ab: Ein Zusammenschnitt ohne sie soll nicht
+    eine Stunde lang im Zwischenspeicher stehen.
+    """
     # Die Seiten durchlaufen denselben Weg wie ein Aufruf von außen (Middlewares, Kontext, Vorlagen). Der
     # Test-Client tut genau das im selben Prozess und lässt die Datenbankverbindung offen.
     from django.test import Client
@@ -231,7 +250,18 @@ def llms_full_inhalt() -> str:
 def llms_full_txt(request):
     inhalt = cache.get(LLMS_FULL_CACHE)
     if inhalt is None:
-        inhalt = llms_full_inhalt()
+        try:
+            inhalt = llms_full_inhalt()
+        except SeiteGestoert:
+            logger.warning("llms-full.txt nicht erzeugt, eine Seite antwortete mit einem Fehler", exc_info=True)
+            antwort = HttpResponse(
+                "Vorübergehend nicht verfügbar. Die Übersicht steht unter /llms.txt.\n",
+                content_type="text/plain; charset=utf-8",
+                status=503,
+            )
+            antwort["Retry-After"] = "60"
+            antwort["Cache-Control"] = "no-store"
+            return antwort
         cache.set(LLMS_FULL_CACHE, inhalt, LLMS_FULL_SEKUNDEN)
     antwort = HttpResponse(inhalt, content_type="text/plain; charset=utf-8")
     antwort["Cache-Control"] = "public, max-age=3600"

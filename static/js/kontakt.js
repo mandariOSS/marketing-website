@@ -33,6 +33,10 @@ document.addEventListener("alpine:init", () => {
         this.wahl();
         this.$nextTick(() => this.$refs.umschalter.scrollIntoView());
       });
+      // Ein KI-Agent hat ein Formular übernommen (unten): dessen Reiter zeigen, damit die Person es prüft
+      window.addEventListener("kontakt:zeigen", (ereignis) => {
+        this.ansicht = ereignis.detail;
+      });
     },
 
     wahl() {
@@ -40,9 +44,9 @@ document.addEventListener("alpine:init", () => {
       else if (location.hash.startsWith("#termin")) this.ansicht = "termin";
     },
 
-    // Pfeiltasten im Umschalter: zum anderen Reiter, der Fokus folgt
+    // Pfeiltasten im Umschalter: vom Reiter mit dem Fokus zum anderen, der Fokus folgt
     wechseln() {
-      this.ansicht = this.ansicht === "termin" ? "nachricht" : "termin";
+      this.ansicht = document.activeElement === this.$refs.tabTermin ? "nachricht" : "termin";
       (this.ansicht === "termin" ? this.$refs.tabTermin : this.$refs.tabNachricht).focus();
     },
   }));
@@ -76,17 +80,23 @@ document.addEventListener("alpine:init", () => {
   document.addEventListener("focusin", (event) => spamschutz(event.target.closest && event.target.closest("form")));
 
   const kontext = document.modelContext || navigator.modelContext;
-  if (kontext && typeof kontext.addEventListener === "function") {
-    kontext.addEventListener("toolactivated", (ereignis) => {
-      const form = [...document.querySelectorAll("form[toolname]")].find(
-        (f) => f.getAttribute("toolname") === ereignis.toolName,
-      );
-      if (!form) return;
-      const topf = form.querySelector('input[name="website"]');
-      if (topf) topf.value = "";
-      const einwilligung = form.querySelector('input[name="datenschutz"]');
-      if (einwilligung) einwilligung.checked = false;
-      spamschutz(form);
-    });
-  }
+  if (!kontext) return;
+  const uebernommen = (ereignis) => {
+    const form = [...document.querySelectorAll("form[toolname]")].find(
+      (f) => f.getAttribute("toolname") === ereignis.toolName,
+    );
+    if (!form) return;
+    const topf = form.querySelector('input[name="website"]');
+    if (topf) topf.value = "";
+    const einwilligung = form.querySelector('input[name="datenschutz"]');
+    if (einwilligung) einwilligung.checked = false;
+    window.dispatchEvent(
+      new CustomEvent("kontakt:zeigen", { detail: form.closest("#nachricht") ? "nachricht" : "termin" }),
+    );
+    spamschutz(form);
+  };
+  // Chrome meldet toolactivated je nach Fassung am Model Context (ab 156) oder am Fenster (davor); der Ablauf oben
+  // verträgt es, zweimal zu laufen.
+  window.addEventListener("toolactivated", uebernommen);
+  if (typeof kontext.addEventListener === "function") kontext.addEventListener("toolactivated", uebernommen);
 })();
