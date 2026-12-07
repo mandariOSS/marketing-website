@@ -8,6 +8,10 @@
 // (?fuer=…&ew=…), damit sich ein Ergebnis teilen und von anderen Seiten aus vorbelegen lässt.
 //
 // Wird vor Alpine geladen (beide mit defer, base.html lädt diese Datei nur auf /preise/).
+//
+// WebMCP: Das Formular ist ein Werkzeug für KI-Agenten im Browser (toolname="preis_berechnen", toolautosubmit). Ruft
+// ein Agent es auf, übernimmt der Rechner die Felder, rechnet und antwortet mit dem Ergebnis, wie es rechts steht,
+// samt Link auf diese Auswahl (SubmitEvent.respondWith). Für Menschen hat das Formular nichts abzuschicken.
 
 document.addEventListener("alpine:init", () => {
   const ZAHL = (betrag) =>
@@ -64,6 +68,14 @@ document.addEventListener("alpine:init", () => {
       this.domain = q.get("domain") === "1";
 
       HANDY.addEventListener("change", (e) => (this.handy = e.matches));
+      const formular = this.$el.querySelector("form");
+      if (formular) {
+        formular.addEventListener("submit", (ereignis) => {
+          if (!ereignis.agentInvoked || typeof ereignis.respondWith !== "function") return;
+          ereignis.preventDefault();
+          ereignis.respondWith(this.agentAntwort(formular));
+        });
+      }
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(([e]) => (this.rechnerSichtbar = e.isIntersecting)).observe(this.$el);
         new IntersectionObserver(([e]) => (this.ergebnisSichtbar = e.isIntersecting), { threshold: 0.35 }).observe(
@@ -92,6 +104,30 @@ document.addEventListener("alpine:init", () => {
       const abfrage = q.toString();
       const adresse = window.location.pathname + (abfrage ? `?${abfrage}` : "") + window.location.hash;
       window.history.replaceState(window.history.state, "", adresse);
+    },
+
+    // WebMCP: Felder des Formulars übernehmen (der Agent setzt sie ohne Eingabe-Ereignisse), rechnen, Ergebnis als Text
+    async agentAntwort(formular) {
+      const feld = (name) => formular.querySelector(`[name="${name}"]`);
+      const gewaehlt = (name) => formular.querySelector(`input[name="${name}"]:checked`)?.value;
+      const an = (name) => Boolean(feld(name)?.checked);
+      if (WAHL.fuer.includes(gewaehlt("fuer"))) this.fuer = gewaehlt("fuer");
+      if (feld("einwohner")) this.ew = this.punkte(feld("einwohner").value);
+      this.kreis = an("kreis");
+      this.session = an("session");
+      this.voiceAn = an("voice");
+      this.flat = an("flat");
+      this.domain = an("domain");
+      if (WAHL.paket.includes(gewaehlt("paket"))) this.paket = gewaehlt("paket");
+      if (WAHL.zahlung.includes(gewaehlt("zahlung"))) this.zahlung = gewaehlt("zahlung");
+      if (this.d.work.stufen.some((s) => s.kuerzel === gewaehlt("stufe"))) this.stufe = gewaehlt("stufe");
+      const saele = parseInt(feld("saele")?.value, 10);
+      this.saele = saele >= 0 && saele <= 20 ? saele : 0;
+      await this.$nextTick();
+      await new Promise((fertig) => setTimeout(fertig, 0));
+      if (!this.fuer) return "Bitte angeben, wer mandari nutzt: verwaltung, fraktion oder buerger.";
+      const text = this.$refs.ergebnis.innerText.replace(/\n{2,}/g, "\n").trim();
+      return `${text}\n\nAlle Preise inklusive 19 % USt. Dieses Ergebnis im Preisrechner: ${window.location.href}`;
     },
 
     // Ein Tipp auf die Leiste springt zum Ergebnis mit allen Posten

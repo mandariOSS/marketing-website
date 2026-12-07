@@ -1,11 +1,21 @@
 """
-RSS-Feed für den mandari Blog.
+Feeds der Website:
+
+* ``BlogFeed`` – RSS-Feed für den mandari Blog (ruht, keine Beiträge; ``/blog/feed/`` leitet auf den Release-Feed).
+* ``ReleaseFeed`` – Atom-Feed der Releases unter ``/releases/feed.xml``: jede Version von mandari mit Datum, Titel,
+  Kurzbeschreibung und Link auf ihre Release-Seite. Feed-Leser, Suchmaschinen und KI-Suchen erfahren so von neuen
+  Versionen, ohne die Übersicht abzurufen. Die Release-Seiten verweisen im Kopf darauf (``<link rel="alternate">``).
 """
 
+from datetime import datetime, time, timezone
+
 from django.contrib.syndication.views import Feed
+from django.utils.feedgenerator import Atom1Feed
 from django.utils.html import strip_tags
 
-from .models import BlogPostPage
+from marketing import seo
+
+from .models import BlogPostPage, ReleasePage, releases_chronologisch
 
 
 class BlogFeed(Feed):
@@ -45,3 +55,41 @@ class BlogFeed(Feed):
 
     def item_categories(self, item):
         return [item.get_category_display()]
+
+
+class ReleaseFeed(Feed):
+    feed_type = Atom1Feed
+    title = "mandari – Releases"
+    subtitle = "Neue Versionen von mandari mit den wichtigsten Änderungen."
+    description = subtitle
+    language = "de"
+
+    def link(self):
+        return seo.absolute_url("/releases/")
+
+    def feed_url(self):
+        return seo.absolute_url("/releases/feed.xml")
+
+    def author_name(self):
+        return seo.BRAND
+
+    def items(self):
+        return list(reversed(releases_chronologisch(ReleasePage.objects.live().public())))[:50]
+
+    def item_title(self, item: ReleasePage):
+        return item.seo_title or item.title
+
+    def item_description(self, item: ReleasePage):
+        return item.search_description or f"mandari {item.version}"
+
+    def item_link(self, item: ReleasePage):
+        return seo.absolute_url(item.get_url() or "/releases/")
+
+    def item_pubdate(self, item: ReleasePage):
+        return datetime.combine(item.release_date, time(9, 0), tzinfo=timezone.utc)
+
+    def item_updateddate(self, item: ReleasePage):
+        return item.last_published_at or self.item_pubdate(item)
+
+    def item_categories(self, item: ReleasePage):
+        return [item.get_release_type_display()]

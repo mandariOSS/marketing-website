@@ -354,6 +354,29 @@ der Website: Kurzbeschreibung aus der Meta-Description der Startseite, feste Ver
 Dokumentation und Quellcode, dann je Abschnitt die veröffentlichten Seiten mit Titel und Meta-Description aus dem CMS.
 Neue Texte im CMS wirken ohne Codeänderung; welche Seiten in welchem Abschnitt stehen, regelt `ABSCHNITTE`.
 
+### KI-Agenten und KI-Suchen (GEO)
+
+Für Sprachmodelle, KI-Suchen und Browser mit Agenten (`marketing/agenten.py`, `marketing/markdown.py`):
+
+* **Markdown je Seite:** `/preise.md` (Startseite `/index.md`, wie bei llmstxt.org auch `/preise/index.html.md`) oder
+  dieselbe Adresse mit `Accept: text/markdown`. Nur der Inhalt aus `<main>`, ohne Kopf, Fußzeile und Formulare, mit
+  Titel, Beschreibung und kanonischer Adresse als YAML-Vorspann. Die `.md`-Adressen nennen die HTML-Seite per
+  `Link: rel="canonical"`; jede HTML-Seite verweist per `Link: rel="alternate"; type="text/markdown"` auf ihre Fassung.
+* **`/llms-full.txt`:** alle Seiten aus `/llms.txt` als Markdown in einer Datei (je Prozess eine Stunde im Cache).
+* **WebMCP** (Chrome, Origin-Trial): Die Formulare sind Werkzeuge für KI-Agenten im Browser (`toolname`):
+  `preis_berechnen` auf `/preise/` antwortet selbst mit dem Ergebnis (`static/js/preisrechner.js`),
+  `erstgespraech_anfragen` und `nachricht_senden` auf `/kontakt/` füllt der Agent nur aus; absenden muss die Person,
+  Einwilligung und Honigtopf setzt `static/js/kontakt.js` zurück. Dazu die lesenden Werkzeuge `mandari_ueberblick` und
+  `seite_lesen` (`static/js/webmcp.js`, lädt nur in Browsern mit WebMCP). Den Token schickt die Website als
+  Kopfzeile `Origin-Trial` (`WEBMCP_ORIGIN_TRIAL_TOKEN`, derselbe wie im Bürgerportal), nicht im HTML.
+* **Katalog für Agenten:** `Link: rel="ard"` und `Agentmap:` in der robots.txt verweisen auf
+  `/.well-known/ard.json` (liefert die mandari-Anwendung: MCP-Server und Schnittstelle).
+* **robots.txt:** `Content-Signal: search=yes, ai-input=yes` (Content Signals): Inhalte dürfen in Suchen und als
+  Grundlage von Antworten erscheinen; zum Training sagt die Datei nichts.
+* **Speculation Rules:** Die Kopfzeile `Speculation-Rules` verweist auf `/speculationrules.json`; Chrome lädt Seiten
+  der Website vor, wenn der Zeiger auf einem Link ruht (nicht Bürgerportal, Work, Verwaltung, Dateien, Parameter).
+* **Release-Feed:** `/releases/feed.xml` (Atom, `blog/feeds.py`), verlinkt im Kopf der Release-Seiten.
+
 ### IndexNow
 
 Veröffentlichte und zurückgezogene Seiten meldet die Website sofort an Bing, Yandex, Seznam, Naver und Yep
@@ -386,6 +409,7 @@ python manage.py indexnow_melden --alle
 | `CSP_MODUS` | `report` | Content-Security-Policy: `report` (nur melden), `scharf` (blockieren) oder `aus` |
 | `CSP_REPORT_URI` | `/csp-report/` | Ziel der CSP-Meldungen (in Produktion die mandari-Anwendung auf derselben Domain) |
 | `INDEXNOW_KEY` | leer (aus) | IndexNow-Schlüssel (8–128 Zeichen A–Z, a–z, 0–9, -), gleicher Wert wie in der mandari-Anwendung |
+| `WEBMCP_ORIGIN_TRIAL_TOKEN` | leer (aus) | Token des Origin-Trials für WebMCP (Chrome), als Kopfzeile `Origin-Trial`; derselbe Wert wie in der mandari-Anwendung |
 
 ## 🎨 Gestaltung
 

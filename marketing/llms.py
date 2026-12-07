@@ -79,6 +79,13 @@ GRUNDDATEN = (
     "Quellcode: https://github.com/mandariOSS, jede Version von mandari auch auf openCode: "
     "https://gitlab.opencode.de/mandari/mandari",
     "Wie mandari öffentliche Ratsinformationen abruft (Kennung, Takt, Kontakt): {basis}/ingestor/",
+    # marketing/agenten.py, blog/feeds.py
+    "Jede Seite dieser Website auch als Markdown: Adresse mit .md, etwa {basis}/preise.md (Startseite "
+    "{basis}/index.md), oder mit Accept: text/markdown; alle Seiten dieser Übersicht in einer Datei: "
+    "{basis}/llms-full.txt",
+    "Neue Versionen von mandari als Atom-Feed: {basis}/releases/feed.xml",
+    "Katalog für KI-Agenten (Agentic Resource Discovery) mit MCP-Server und Schnittstelle: "
+    "{basis}/.well-known/ard.json",
 )
 
 

@@ -83,6 +83,7 @@
 
     {# Preisrechner (/preise/#rechner) – registriert sich wie die Kopfzeile vor dem Start von Alpine #}
     {% if page.slug == "preise" %}<script defer src="{% static 'js/preisrechner.js' %}"></script>{% endif %}
+    {% block skripte_vor_alpine %}{% endblock %}
 
     {# Alpine.js (lokal) #}
     <script defer src="{% static 'vendor/alpine/alpine.min.js' %}"></script>
