@@ -1592,6 +1592,44 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-5/ — mandari 0.14.5, 08.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-5": {
+            "meta": {
+                "title": "mandari 0.14.5",
+                "version": "0.14.5",
+                "release_type": "patch",
+                "release_date": "2026-12-08",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.5",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.5 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.5 vom 8. Dezember 2026: In der Sitzungsvorbereitung gehört ein eigener Text "
+                    "zur Position jetzt sicher zu genau einem Tagesordnungspunkt."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Mit mandari 0.14.5 bereiten Fraktionen ihre Position zu jedem Tagesordnungspunkt "
+                    "noch genauer vor. Unter „Andere …“ wählen Sie Vertagung, Verweisung, Mit Änderungsantrag "
+                    "oder Kenntnisnahme wieder direkt aus einer Liste. Wer eine eigene Formulierung braucht, "
+                    "etwa „Kenntnisnahme mit Bitte um Bericht im Ausschuss“, wählt „Eigener Text …“ und "
+                    "schreibt sie in das Feld daneben.</p>"
+                    "<p>Dieser Text gehört jetzt sicher zu genau dem Tagesordnungspunkt, an dem Sie ihn "
+                    "geschrieben haben, auch wenn Sie gleich danach zum nächsten Punkt wechseln. Bisher konnte "
+                    "der zuletzt getippte Text auf anderen Punkten der Sitzung erscheinen. Das gilt in der "
+                    "Leiste am Bildschirm wie im Positionsblatt am Handy.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.5\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-4/ — mandari 0.14.4, 03.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-4": {
