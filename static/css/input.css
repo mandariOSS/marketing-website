@@ -144,7 +144,9 @@
    scripts/check_kritisches_css.py). Zweispaltig, ab md drei, ab lg fünf Spalten unter der Wortmarke, ab xl die
    Wortmarke daneben; die rechtlichen Seiten als umbrechende Zeile über der Lizenzangabe, auf jeder Breite. Daneben
    passen beide nicht: Zusammen brauchen sie rund 1.250 px, der Inhalt ist höchstens 1.216 px breit, und zwischen
-   1024 und 1280 px brachen Lizenzangabe und „Verträge hier kündigen“ mitten im Text um. Ein Link bricht nie in sich. */
+   1024 und 1280 px brachen Lizenzangabe und „Verträge hier kündigen“ mitten im Text um. Die Links rücken als Ganzes
+   in die nächste Zeile (flex-wrap); in sich bricht einer nur, wenn er allein breiter ist als die Zeile (Zoom 200 %
+   bei 320 px), deshalb bewusst kein white-space: nowrap. */
 .fuss-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; font-size: 0.9375rem; }
 .fuss-marke { grid-column: 1 / -1; }
 .fuss-raster h2 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #fff; }
@@ -152,7 +154,6 @@
 .fuss-raster li + li { margin-top: 0.625rem; }
 .fuss-zeile { display: flex; flex-direction: column; gap: 1.25rem 2.5rem; margin-top: 3rem; font-size: 0.875rem; line-height: 1.25rem; }
 .fuss-zeile ul { display: flex; flex-wrap: wrap; gap: 0.625rem 1.5rem; }
-.fuss-zeile li { white-space: nowrap; }
 @media (min-width: 40rem) {
   .fuss-raster { column-gap: 2rem; }
 }
