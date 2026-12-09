@@ -1592,6 +1592,45 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-6/ — mandari 0.14.6, 09.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-6": {
+            "meta": {
+                "title": "mandari 0.14.6",
+                "version": "0.14.6",
+                "release_type": "patch",
+                "release_date": "2026-12-09",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.6",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.6 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.6 vom 9. Dezember 2026: Der Beratungsverlauf einer Vorlage als eigener Reiter "
+                    "in der Sitzungsvorbereitung und Redebeiträge als Dokument im vollen Editor."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Mit mandari 0.14.6 sehen Fraktionen in der Sitzungsvorbereitung auf einen Blick, welchen "
+                    "Weg eine Vorlage nimmt. Der neue Reiter „Beratungsverlauf“ zeigt, wann sie eingebracht wurde, "
+                    "in welchen Gremien sie beraten wird oder wurde, mit welchem Ergebnis und mit welcher Position "
+                    "Ihrer Fraktion. Von jeder Station geht es direkt in die Vorbereitung der jeweiligen Sitzung.</p>"
+                    "<p>Redebeiträge schreiben Sie jetzt als Dokument im vollen Dokumenteditor. „Redebeitrag "
+                    "schreiben“ legt das Dokument an und ordnet es unter Dokumente › Redebeiträge nach Sitzung ein. "
+                    "Es bleibt privat, bis Sie es mit Ihrer Organisation teilen, und der Teleprompter steht wie "
+                    "gewohnt bereit. Für kurze Notizen bleibt der Editor direkt in der Vorbereitung.</p>"
+                    "<p>Außerdem erscheinen die Unterlagen der Sitzungsvorbereitung jetzt auch in älteren "
+                    "Safari-Versionen.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.6\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-5/ — mandari 0.14.5, 08.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-5": {
