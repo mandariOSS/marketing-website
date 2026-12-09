@@ -1592,6 +1592,43 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-14-7/ — mandari 0.14.7, 09.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-14-7": {
+            "meta": {
+                "title": "mandari 0.14.7",
+                "version": "0.14.7",
+                "release_type": "patch",
+                "release_date": "2026-12-09",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.14.7",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.14.7 – Release-Notes",
+                "search_description": (
+                    "mandari 0.14.7 vom 9. Dezember 2026: Eigene Anlagen stehen in jedem Gremium, das die "
+                    "Vorlage berät, und die Auswahl „Andere …“ ist wieder gut lesbar."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Eine Vorlage wandert durch mehrere Gremien, und Ihre Unterlagen wandern jetzt mit. Legen "
+                    "Sie in der Sitzungsvorbereitung eine Datei oder einen Link an einem TOP mit Vorlage ab, steht "
+                    "die Anlage in jedem Gremium, das dieselbe Vorlage berät: Der Änderungsantrag aus dem "
+                    "Finanzausschuss liegt so auch in der Vorbereitung des Rates bereit. Das gilt auch für alles, "
+                    "was Sie schon abgelegt haben. Ein eigener Haken ist dafür nicht mehr nötig, und andere "
+                    "Fraktionen sehen Ihre Anlagen weiterhin nicht.</p>"
+                    "<p>Außerdem ist die Auswahl „Andere …“ für die Position der Fraktion im dunklen Modus wieder "
+                    "gut lesbar und zeigt nur noch die Positionen, die Sie wählen können.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.14.7\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-14-6/ — mandari 0.14.6, 09.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-14-6": {
