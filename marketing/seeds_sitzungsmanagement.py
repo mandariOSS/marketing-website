@@ -82,7 +82,12 @@ def seite():
                     "Gremien und Personen",
                     m.zeile("Gremien und Mitgliedschaften",
                             "Rat, Ausschüsse, Beiräte und Fraktionen mit Mitgliedschaften und Wahlperioden; Telefon, "
-                            "Anschrift und Bankdaten liegen verschlüsselt.", stand=PILOT, status="da"),
+                            "Anschrift und Bankdaten liegen mit einem Schlüssel je Person verschlüsselt.",
+                            stand=PILOT, status="da"),
+                    m.zeile("Rollen und Anmeldung",
+                            "Mitgelieferte Rollen für Sitzungsdienst, Dezernat, Amtsleitung und Kämmerei, Rechte auf "
+                            "ein Gremium oder Amt beschränkbar. Anmeldung über Ihren Identitätsdienst per SAML 2.0 "
+                            "oder OpenID Connect.", stand=PILOT, status="da"),
                     m.zeile("Gemeinsame Sitzungen",
                             "Gemeinsame Sitzungen mehrerer Gremien. Mehrere Körperschaften führen Sie als Gruppe mit "
                             "einer gemeinsamen Leitstelle.", stand=PILOT, status="da"),
@@ -99,8 +104,9 @@ def seite():
                             "Alle Unterlagen als ein PDF mit Inhaltsverzeichnis und Lesezeichen oder als ZIP-Archiv.",
                             stand=PILOT, status="da"),
                     m.zeile("Vorlagen und Mitzeichnung",
-                            "Drucksachen mit eigenem Nummernkreis, Anlagen und Beratungsfolge über mehrere Gremien. "
-                            "Freigaben nach dem Vier-Augen-Prinzip mit Vertretung; jede Fassung bleibt erhalten.",
+                            "Drucksachen mit eigenem Nummernkreis, Anlagen und Beratungsfolge über mehrere Gremien, "
+                            "geschrieben auf den Seiten Ihrer Hausvorlage. Freigaben nach dem Vier-Augen-Prinzip mit "
+                            "Vertretung; jede Fassung bleibt erhalten.",
                             stand=PILOT, status="da"),
                     m.zeile("Anträge aus den Fraktionen",
                             "Eingang digital aus mandari Work, mit Statusrückmeldung an die Fraktion, Prüfung und "
@@ -131,8 +137,13 @@ def seite():
                     m.zeile("Beschlusskontrolle",
                             "Beschlussregister mit Zuständigkeit, Frist und Umsetzungsstand; nach Ihrer Freigabe "
                             "öffentlich im Bürgerportal.", stand=PILOT, status="da"),
-                    m.zeile("Sitzungsgeld",
-                            "Abrechnung nach dem Vier-Augen-Prinzip, mit SEPA-Export.", stand=PILOT, status="da"),
+                    m.zeile("Sitzungsgeld und Entschädigung",
+                            "Sitzungsgeld, Fahrtkosten und Verdienstausfall nach den Regeln Ihrer Hauptsatzung, "
+                            "Abrechnung nach dem Vier-Augen-Prinzip, mit SEPA-Export oder Buchung in SAP S/4HANA.",
+                            stand=PILOT, status="da"),
+                    m.zeile("Ablage und E-Akte",
+                            "Vorgangs-, Sitzungs- und Gremienakten mit Ihrem Aktenplan; mit dem Abschluss gehen sie per "
+                            "CMIS, xdomea oder WebDAV an Ihr DMS.", stand=PILOT, status="da"),
                     m.zeile("Fristen-Erinnerungen",
                             "Automatische E-Mails zu Ladung, Vorlagen und Wiedervorlage.",
                             stand=PILOT, status="da"),
@@ -158,9 +169,9 @@ def seite():
                           "<a href=\"/oparl-schnittstelle/\">OParl-Schnittstelle</a>.",
                           link_label="Zum Bürgerinformationssystem", link_url="/buergerinformationssystem/"),
                 m.begriff("Nachvollziehbar und verschlüsselt",
-                          "Jede Änderung und jeder Zugriff auf Nichtöffentliches steht im Audit-Log. Nichtöffentliche "
-                          "Inhalte und sensible Personendaten liegen je Kommune verschlüsselt; die Anmeldung "
-                          "unterstützt einen zweiten Faktor.",
+                          "Jede Änderung und jeder Zugriff auf Nichtöffentliches steht im Audit-Log. Inhalte und "
+                          "Dateien liegen je Kommune verschlüsselt, persönliche Angaben mit einem Schlüssel je Person; "
+                          "die Anmeldung unterstützt einen zweiten Faktor und Single Sign-on.",
                           link_label="Sicherheit im Trust Center", link_url="/trust/"),
                 m.begriff("Offen und prüfbar",
                           "Der Quellcode steht unter AGPL-3.0, Ihre IT kann ihn prüfen. Öffentliches geben Sie über "
