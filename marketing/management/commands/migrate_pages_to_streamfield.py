@@ -1616,6 +1616,50 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-2/ — mandari 0.15.2, 12.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-2": {
+            "meta": {
+                "title": "mandari 0.15.2",
+                "version": "0.15.2",
+                "release_type": "patch",
+                "release_date": "2026-12-12",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.2",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.2 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.2 vom 12. Dezember 2026: Beschlusskontrolle für jede Kommune, offene Daten mit "
+                    "der Lizenz der Kommune, Passwörter mit Argon2id und die Anmeldung für die mandari App."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Beschlusskontrolle für jede Kommune.</strong> Viele Ratsinformationssysteme nennen "
+                    "das Ergebnis einer Abstimmung nur als Text, etwa „einstimmig beschlossen“ oder „vertagt“. "
+                    "mandari liest daraus das Ergebnis ab und kennzeichnet es als abgeleitet. Ihre Fraktion sieht "
+                    "in mandari Work damit die Beschlüsse ihrer Kommune, auch wenn die Verwaltung nicht mit mandari "
+                    "arbeitet. Allein in den angebundenen Kommunen sind das über eine halbe Million "
+                    "Tagesordnungspunkte mit Ergebnis.</p>"
+                    "<p><strong>Offene Daten mit der Lizenz der Kommune.</strong> Der Datenkatalog nach "
+                    "DCAT-AP.de führt die Ratsdaten einer Kommune, sobald die Kommune selbst eine offene Lizenz "
+                    "dafür erklärt hat, mit Verweis auf ihre Erklärung. Der Katalog besteht die offizielle "
+                    "Prüfung nach DCAT-AP.de und ist bereit für Datenportale wie GovData.</p>"
+                    "<p><strong>Mehr Schutz für Ihr Konto.</strong> Neue und geänderte Passwörter speichert "
+                    "mandari mit Argon2id. Schalten Sie den zweiten Faktor ab oder setzen Sie Ihr Passwort per Link "
+                    "neu, enden alle anderen Sitzungen sofort.</p>"
+                    "<p><strong>Bereit für die mandari App.</strong> Die kommende App meldet sich mit Ihrem "
+                    "mandari-Konto an, mit dem gleichen Schutz wie im Browser.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.2\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-1/ — mandari 0.15.1, 12.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-1": {
