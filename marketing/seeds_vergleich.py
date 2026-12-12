@@ -141,7 +141,7 @@ GRUPPEN = [
 
 ANZAHL_FUNKTIONEN = sum(len(rows) for _, rows in GRUPPEN)
 
-# ── mandari (Eigenangaben, geprüft am Code-Stand vom 2. Oktober 2026) ─────────
+# ── mandari (Eigenangaben, geprüft am Code-Stand vom 2. Oktober 2026, ergänzt um mandari 0.15 am 12. Dezember 2026)
 # open = noch nicht verfügbar; der Zusatz beginnt mit der Roadmap-Stufe.
 MANDARI = {
     "quellcode": ("yes", "AGPL-3.0, vollständiger Quellcode auf GitHub"),
@@ -152,7 +152,8 @@ MANDARI = {
     "sitzung": ("yes", "Sitzungskalender, Tagesordnung mit Nachträgen, Ladung per E-Mail, im Portal oder per Brief"),
     "niederschrift": ("yes", "Genehmigung, Sperre nach Genehmigung, Auszüge je Tagesordnungspunkt"),
     "beschlusskontrolle": ("yes", "Umsetzungsstand, Zuständigkeit, Wiedervorlage"),
-    "sitzungsgeld": ("yes", "Vier-Augen-Prinzip, SEPA-Datei; Formate für Finanzverfahren geplant 2027"),
+    "sitzungsgeld": ("yes", "Entschädigung nach Regeln der Hauptsatzung, Vier-Augen-Prinzip, SEPA-Datei und "
+                            "Buchung in SAP S/4HANA"),
     "mitteilung": ("open", "In Prüfung; heute Jahresübersicht als Grundlage"),
     "umlauf": ("partial", "Rücklauf erfasst der Sitzungsdienst; Stimmabgabe online in Prüfung"),
     "mappe": ("partial", "Gesamt-PDF mit Inhaltsverzeichnis und Lesezeichen; Wasserzeichen in Prüfung"),
@@ -160,7 +161,8 @@ MANDARI = {
     "bekanntmachung": ("open", "In Prüfung"),
     "freigabe": ("yes", "Mehrstufig, mit Vier-Augen-Prinzip und Vertretung"),
     "ablaeufe": ("partial", "Feste Stufen mit Fristen-Erinnerung; parallele Stationen und Eskalation geplant 2027"),
-    "word": ("partial", "In Work Import aus Word und PDF; im Sitzungsdienst geplant 2027"),
+    "word": ("partial", "In Work Import aus Word und PDF; im Sitzungsdienst Editor auf der Hausvorlage, Word-Import "
+                        "geplant 2027"),
     "signatur": ("open", "Geplant 2027"),
     "mobilfreigabe": ("partial", "Im Browser möglich, ohne eigene mobile Ansicht; in Prüfung"),
     "gremieninfo": ("partial", "Unterlagen je Berechtigung mit der Ladung per E-Mail; eigener Bereich in Prüfung"),
@@ -184,9 +186,9 @@ MANDARI = {
     "ki_buerger": ("partial", "Zusammenfassungen und Fragen an die Ratsdaten, für ausgewählte Kommunen"),
     "oparl": ("yes", "OParl 1.1 je Kommune und über alle Kommunen, mit Änderungsfeed"),
     "dcat": ("partial", "Katalog je Kommune, in der Installation einschaltbar; Anbindung an Datenportale folgt"),
-    "dms": ("open", "Geplant 2027; heute Export als PDF, JSON und OParl"),
-    "verzeichnis": ("open", "Geplant 2027 (SAML 2.0, OpenID Connect)"),
-    "kalender": ("yes", "ICS-Feeds für Outlook und andere Kalender"),
+    "dms": ("yes", "Akten mit Aktenplan, Übergabe per CMIS 1.1, xdomea 4.0 oder WebDAV"),
+    "verzeichnis": ("yes", "Single Sign-on über SAML 2.0 oder OpenID Connect, Rollen aus Gruppen"),
+    "kalender": ("yes", "ICS-Feeds für Outlook und andere Kalender; in Work Abgleich in beide Richtungen per CalDAV"),
     "bitv": ("open", "In Prüfung: unabhängige Prüfung. Zugesagt für Q4/2026 ist die Selbstbewertung nach BITV 2.0 mit Prüfbericht für Session"),
     "zwei_faktor": ("yes", "App-Codes oder Sicherheitsschlüssel, als Pflicht einstellbar"),
     "protokoll": ("yes", "Änderungen, Anmeldungen und Lesezugriffe, mit Prüfexport"),
@@ -201,7 +203,7 @@ MANDARI_KURZ = {
     "signatur": "Geplant 2027", "app": "Geplant 2027",
     "abstimmung": "Geplant 2027", "zertifikat": "Geplant 2027", "redner": "Geplant 2027",
     "saaltechnik": "In Prüfung", "buergerapp": "Geplant 2027", "schwaerzung": "Geplant 2027",
-    "dms": "Geplant 2027", "verzeichnis": "Geplant 2027", "bitv": "In Prüfung; Selbstbewertung zugesagt Q4/2026",
+    "bitv": "In Prüfung; Selbstbewertung zugesagt Q4/2026",
     "pruefung": "Geplant 2027", "ki_protokoll": "Geplant 2027",
 }
 
@@ -469,16 +471,6 @@ LUECKEN = [
                 "Eskalation, elektronische Signatur, Veröffentlichungsfassung mit Schwärzung sowie "
                 "Räume und Ressourcen als Stammdaten.",
         "link": ("Vorhaben #496 ansehen", "https://github.com/mandariOSS/mandari/issues/496"),
-    },
-    {
-        "key": "anbindung", "art": "geplant", "stufe": "Geplant für 2027",
-        "karten": ["Vollständige Ratsarbeit", "Single Sign-on (SAML, OpenID Connect)"],
-        "titel": "Anbindung an E-Akte und Verzeichnisdienst",
-        "zeilen": ["dms", "verzeichnis"],
-        "text": "Übergabe von Vorlagen, Niederschriften und Beschlüssen an DMS und E-Akte "
-                "(CMIS, XDomea) sowie Anmeldung über den Verzeichnisdienst der Verwaltung "
-                "(SAML 2.0, OpenID Connect, <a href=\"https://github.com/mandariOSS/mandari/issues/95\">Issue #95</a>).",
-        "link": ("Issue #154 ansehen", "https://github.com/mandariOSS/mandari/issues/154"),
     },
     {
         "key": "pruefung", "art": "geplant", "stufe": "Geplant für 2027",
@@ -933,8 +925,8 @@ def uebersichtsseite():
 def roadmap_luecken():
     """Abschnitt für /roadmap/: die Funktionen aus dem Vergleich, die noch in Prüfung sind (Register).
 
-    Die zugesagten und geplanten Lücken stehen auf der Roadmap bereits unter „Was als Nächstes kommt“ (BITV, Single
-    Sign-on, KI-Entwurf, hybride Sitzungen, Vollständige Ratsarbeit, App, Livestream, Penetrationstest); hier
+    Die zugesagten und geplanten Lücken stehen auf der Roadmap bereits unter „Was als Nächstes kommt“ (BITV,
+    KI-Entwurf, hybride Sitzungen, Vollständige Ratsarbeit, App, Livestream, Penetrationstest); hier
     nur der Verweis auf die Übersicht im Vergleich, damit nichts doppelt steht.
     """
     from marketing import seeds_muster as m

@@ -217,6 +217,9 @@ def get_company_page_definitions() -> dict:
                     m.schritt("November 2026", "mandari 0.13",
                               "Seitdem erscheint alle zwei Wochen eine neue Version. Dokumentation, Statusseite, Trust "
                               "Center und Roadmap sind öffentlich, für alle und ohne Anmeldung."),
+                    m.schritt("Dezember 2026", "mandari 0.15",
+                              "Fraktionen teilen über Organisationsgrenzen hinweg, Verwaltungen melden sich mit ihrem "
+                              "eigenen Identitätsdienst an, und die Daten jeder Organisation liegen verschlüsselt."),
                     m.schritt("2027, geplant", "Version 1.0",
                               "Übernahme aus Bestandssystemen, vereinbarte Service-Level, externer Penetrationstest."),
                 ],
@@ -351,7 +354,7 @@ def get_company_page_definitions() -> dict:
                 "Das Bürgerportal mandari Insight macht <b>[vorgaenge]</b> Vorgänge und Vorlagen und "
                 "<b>[sitzungen]</b> Sitzungen aus <b>[kommunen]</b> Kommunen und Körperschaften durchsuchbar.",
                 rand="<p>Stand [kennzahlen-stand], gezählt im Datenbestand des Bürgerportals.</p>"
-                     "<p><strong>Aktuelle Version:</strong> mandari 0.14.7 vom 9. Dezember 2026, "
+                     "<p><strong>Aktuelle Version:</strong> mandari 0.15.0 vom 12. Dezember 2026, "
                      "<a href=\"/releases/\">Releases</a></p>"
                      "<p><strong>Quellcode:</strong> <a href=\"https://github.com/mandariOSS/mandari\">GitHub</a></p>",
                 anchor="fakten",
