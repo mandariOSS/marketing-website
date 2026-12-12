@@ -762,7 +762,8 @@ def get_marketing_definitions() -> dict:
                     m.begriff("Löschen, das auch in Sicherungen wirkt",
                               "Persönliche Angaben verschlüsseln wir mit einem Schlüssel je Person, der getrennt in "
                               "einem eigenen Schlüsseltresor liegt. Löschen wir eine Person, vernichten wir ihren "
-                              "Schlüssel, und ihre Daten bleiben auch in älteren Sicherungen unlesbar."),
+                              "Schlüssel. Nach spätestens sieben Tagen sind ihre Daten dann auch in allen Sicherungen "
+                              "seit dem 13. Dezember 2026 unlesbar, ältere Sicherungen löschen wir nach 30 Tagen."),
                     m.begriff("Vertrag nach Art. 28 DSGVO",
                               "Mit jeder Kommune und jeder buchenden Organisation schließen wir einen "
                               "Auftragsverarbeitungsvertrag. Den Mustertext können Sie vorher lesen.",
@@ -1522,7 +1523,7 @@ def get_marketing_definitions() -> dict:
                 "kommentieren Sie bestehende Vorschläge oder schreiben Sie uns.",
                 "Issue erstellen", "https://github.com/mandariOSS/mandari/issues/new",
                 link_label="Direkt schreiben", link_url="/kontakt/?subject=Roadmap-Idee",
-                wege=[("E-Mail", "hello@mandari.de", ""), ("Nächste Aktualisierung", "Dezember 2026", ""),
+                wege=[("E-Mail", "hello@mandari.de", ""), ("Nächste Aktualisierung", "Januar 2027", ""),
                       ("Meilensteine", "auf GitHub", "https://github.com/mandariOSS/mandari/milestones"),
                       ("Was geliefert ist", "Releases", "/releases/")],
             ),
@@ -1643,8 +1644,8 @@ def get_release_definitions() -> dict:
                     "ihrem DMS ab und buchen Entschädigungen direkt im Finanzverfahren.</p>"
                     "<p>Darunter liegt ein neues Fundament: Inhalte, Titel und Dateien jeder Organisation liegen "
                     "verschlüsselt, persönliche Angaben mit einem eigenen Schlüssel je Person. Wird eine Person "
-                    "gelöscht, ist ihr Schlüssel vernichtet, und ihre Daten bleiben auch in älteren Sicherungen "
-                    "unlesbar.</p>"
+                    "gelöscht, wird ihr Schlüssel vernichtet. Nach spätestens sieben Tagen sind ihre Daten dann auch "
+                    "in allen Sicherungen unlesbar, die nach der Umstellung entstanden sind.</p>"
                 )),
                 _release_section("Für Fraktionen: Zusammenarbeit ohne Grenzen", (
                     "<ul>"
