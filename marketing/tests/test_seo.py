@@ -125,15 +125,19 @@ class ReleaseUndSitemapTests(TestCase):
         body = self.client.get("/releases/").content.decode()
         # 0.12.1 und 0.11.2 (wie 0.12.0 und 0.11.1) erschienen am selben Tag: die höhere Version steht oben
         stellen = [body.index(f">{titel}</a>") for titel in
-                   ("mandari 0.15.0", "mandari 0.14.7", "mandari 0.14.6", "mandari 0.14.5", "mandari 0.14.4", "mandari 0.14.3", "mandari 0.14.2", "mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1",
+                   ("mandari 0.15.1", "mandari 0.15.0", "mandari 0.14.7", "mandari 0.14.6", "mandari 0.14.5", "mandari 0.14.4", "mandari 0.14.3", "mandari 0.14.2", "mandari 0.14.1", "mandari 0.14", "mandari 0.13.4", "mandari 0.13.3", "mandari 0.13.2", "mandari 0.13.1", "mandari 0.13", "mandari 0.12.1",
                     "mandari 0.11.2", "mandari 0.12", "mandari 0.11.1", "mandari 0.11", "mandari 0.9 (Beta)")]
         self.assertEqual(stellen, sorted(stellen))
 
     def test_release_seite_mit_nachbarversion(self):
+        body = self.client.get("/releases/mandari-0-15-1/").content.decode()
+        self.assertIn("v0.15.1", body)
+        self.assertIn('href="/releases/mandari-0-15-0/" class="textlink">mandari 0.15.0</a>', body)
+        self.assertNotIn("Neuere Version", body)
         body = self.client.get("/releases/mandari-0-15-0/").content.decode()
         self.assertIn("v0.15.0", body)
         self.assertIn('href="/releases/mandari-0-14-7/" class="textlink">mandari 0.14.7</a>', body)
-        self.assertNotIn("Neuere Version", body)
+        self.assertIn('href="/releases/mandari-0-15-1/" class="textlink">mandari 0.15.1</a>', body)
         body = self.client.get("/releases/mandari-0-14-7/").content.decode()
         self.assertIn("v0.14.7", body)
         self.assertIn('href="/releases/mandari-0-14-6/" class="textlink">mandari 0.14.6</a>', body)

@@ -1616,6 +1616,43 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-1/ — mandari 0.15.1, 12.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-1": {
+            "meta": {
+                "title": "mandari 0.15.1",
+                "version": "0.15.1",
+                "release_type": "patch",
+                "release_date": "2026-12-12",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.1",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.1 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.1 vom 12. Dezember 2026: Der Filter „Art“ in der Suche findet auch Anfragen "
+                    "ohne eigene Vorlage, und der Filter „Zeitraum“ zählt jeden Zeitraum richtig."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Manche Kommunen veröffentlichen Anfragen nicht als Vorlage, sondern nur als Punkt der "
+                    "Tagesordnung, mit der Anfrage als Anlage. Der Filter „Art“ in der Suche findet diese Anfragen "
+                    "jetzt mit: Wählen Sie zum Beispiel „Große Anfragen“, erscheinen sie unter ihrer Sitzung. Die "
+                    "Zahlen beim Filter „Zeitraum“ zählen außerdem jeden Zeitraum, nicht nur den gewählten.</p>"
+                    "<p>Wenn Sie mandari selbst betreiben, behebt 0.15.1 außerdem drei Fehler im Betrieb: das "
+                    "Update des Schlüsseltresors, den Neuaufbau der Suche hinter einem Verbindungspool und kurze "
+                    "Schreibpausen der Suche beim Neustart. Fehlt die Einstellung für den Entwicklungsmodus, bleibt "
+                    "er jetzt aus.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.1\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-0/ — mandari 0.15.0, 12.12.2026 (Minor-Release, Meilenstein 0.15)
         # Funktionen hinter Schaltern des Betriebs (Suche nach Bedeutung, DCAT-Katalog) und solche, die die
         # Organisation erst einrichtet (eigene Ordner als KI-Quelle, Anfragen per Weiterleitung), stehen mit
