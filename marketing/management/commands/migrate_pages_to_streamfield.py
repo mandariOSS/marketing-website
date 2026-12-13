@@ -1616,6 +1616,54 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-3/ — mandari 0.15.3, 13.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-3": {
+            "meta": {
+                "title": "mandari 0.15.3",
+                "version": "0.15.3",
+                "release_type": "patch",
+                "release_date": "2026-12-13",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.3",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.3 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.3 vom 13. Dezember 2026: Die Suche filtert nach Stand und Gremium, versteht "
+                    "Zeiträume und Namen und findet zusammengesetzte Wörter. Dazu die Fraktion an der Person in "
+                    "der OParl-Schnittstelle."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Filtern nach Stand und Gremium.</strong> Die Suche im Bürgerportal zeigt zu jeder "
+                    "Anfrage, wie viele Vorgänge beschlossen, abgelehnt oder vertagt sind und in welchen Gremien "
+                    "sie beraten wurden. Ein Klick genügt, und die Liste zeigt nur noch, was Sie suchen. Die "
+                    "Recherche in mandari Work zählt die Treffer ebenfalls nach ihrem Stand.</p>"
+                    "<p><strong>Die Suche versteht, was Sie meinen.</strong> Schreiben Sie „Radweg seit 2024“, "
+                    "„März 2025“ oder „letztes Jahr“, wird daraus ein Zeitraum. Der Name eines Ratsmitglieds holt "
+                    "seine Vorgänge nach vorn. Beides steht sichtbar über der Liste, und Sie können es mit einem "
+                    "Klick wieder abwählen.</p>"
+                    "<p><strong>Zusammengesetzte Wörter.</strong> Wer nach „Satzung“ sucht, findet auch die "
+                    "„Haushaltssatzung“, „Schule“ findet die „Grundschule“, „Lärm“ die „Lärmschutzwand“. mandari "
+                    "kennt die zusammengesetzten Wörter, die in Vorlagen und Protokollen häufig sind.</p>"
+                    "<p><strong>Die Fraktion an der Person.</strong> Viele Ratsinformationssysteme führen "
+                    "Fraktionen nicht als eigenes Gremium. Die offene Schnittstelle nach OParl nennt jetzt bei "
+                    "jedem Ratsmitglied die Fraktion samt Quelle. Wer die Ratsdaten weiterverwendet, muss sie "
+                    "nicht mehr selbst zusammensuchen.</p>"
+                    "<p><strong>Bessere Texte aus Dokumenten.</strong> mandari erkennt Texte, die beim Auslesen "
+                    "einer PDF schiefgegangen sind, etwa Zeichensalat oder fast leere Seiten, und liest diese "
+                    "Dokumente neu. Die Suche findet dadurch mehr.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.3\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-2/ — mandari 0.15.2, 12.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-2": {
