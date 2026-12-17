@@ -1616,6 +1616,45 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-4/ — mandari 0.15.4, 17.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-4": {
+            "meta": {
+                "title": "mandari 0.15.4",
+                "version": "0.15.4",
+                "release_type": "patch",
+                "release_date": "2026-12-17",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.4",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.4 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.4 vom 17. Dezember 2026: Support-Anfragen aus mandari Work landen direkt im "
+                    "Ticketsystem des Support-Teams, die Antwort kommt per E-Mail."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Ihre Support-Anfrage landet direkt beim Team.</strong> Was Sie in mandari Work "
+                    "unter „Hilfe &amp; Support“ schreiben, übernimmt das Support-Team in sein Ticketsystem, samt "
+                    "Anhängen und dem bisherigen Verlauf. Am Ticket in Work sehen Sie die Nummer, unter der es "
+                    "bearbeitet wird.</p>"
+                    "<p><strong>Antworten per E-Mail.</strong> Die Antwort kommt per E-Mail. Sie antworten einfach "
+                    "darauf, und Ihre Nachricht landet wieder im selben Ticket, auch wenn Sie gerade nicht in Work "
+                    "angemeldet sind.</p>"
+                    "<p><strong>Für eigene Installationen.</strong> Wer mandari selbst betreibt, kann Support-Tickets "
+                    "über die Provisioning-Schnittstelle an ein eigenes Ticketsystem übergeben. Ohne den neuen "
+                    "Schalter bleibt alles wie bisher.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.4\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-3/ — mandari 0.15.3, 13.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-3": {
