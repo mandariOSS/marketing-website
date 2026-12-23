@@ -68,6 +68,13 @@ class SchluesseldateiTests(TestCase):  # 404-Seite liest Navigation aus der Date
         self.assertEqual(antwort.status_code, 200)
         self.assertIn("Sitemap:", antwort.content.decode())
 
+    def test_robots_txt_nimmt_seiten_ohne_inhalt_fuer_den_index_aus(self):
+        """Abo-Hilfe und Feeds einzelner Objekte sind gesperrt, Vorgänge und Listen-Feeds nicht (mandari#1983)."""
+        zeilen = self.client.get("/robots.txt", HTTP_HOST="mandari.de").content.decode().splitlines()
+        self.assertIn("Disallow: /insight/abonnieren/", zeilen)
+        self.assertIn("Disallow: /insight/vorgaenge/*/feed.atom", zeilen)
+        self.assertNotIn("Disallow: /insight/vorgaenge/", zeilen)
+
 
 @MIT_SCHLUESSEL
 class MeldenTests(SimpleTestCase):
