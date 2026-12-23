@@ -2,6 +2,7 @@
 
 import http.client
 import json
+import re
 import urllib.error
 from io import StringIO
 from unittest import mock
@@ -40,6 +41,22 @@ def gesendet(urlopen):
     return [json.loads(aufruf.args[0].data) for aufruf in urlopen.call_args_list]
 
 
+def erlaubt(robots: str, pfad: str) -> bool:
+    """Was gilt für gewöhnliche Crawler? Gruppe „*“, längste passende Regel, bei Gleichstand Allow (RFC 9309)."""
+    regeln, agenten, in_regeln = [], [], False
+    for zeile in robots.splitlines():
+        feld, _, wert = (teil.strip() for teil in zeile.split("#")[0].partition(":"))
+        if feld.lower() == "user-agent":
+            agenten = [wert] if in_regeln else [*agenten, wert]
+            in_regeln = False
+        elif feld.lower() in ("allow", "disallow"):
+            in_regeln = True
+            muster = re.escape(wert).replace(r"\*", ".*").replace(r"\$", "$")
+            if wert and "*" in agenten and re.match(muster, pfad):
+                regeln.append((len(wert), feld.lower() == "allow"))
+    return max(regeln, default=(0, True))[1]
+
+
 @MIT_SCHLUESSEL
 class SchluesseldateiTests(TestCase):  # 404-Seite liest Navigation aus der Datenbank
     def test_liefert_den_schluessel_als_text(self):
@@ -70,10 +87,22 @@ class SchluesseldateiTests(TestCase):  # 404-Seite liest Navigation aus der Date
 
     def test_robots_txt_nimmt_seiten_ohne_inhalt_fuer_den_index_aus(self):
         """Abo-Hilfe und Feeds einzelner Objekte sind gesperrt, Vorgänge und Listen-Feeds nicht (mandari#1983)."""
-        zeilen = self.client.get("/robots.txt", HTTP_HOST="mandari.de").content.decode().splitlines()
-        self.assertIn("Disallow: /insight/abonnieren/", zeilen)
-        self.assertIn("Disallow: /insight/vorgaenge/*/feed.atom", zeilen)
-        self.assertNotIn("Disallow: /insight/vorgaenge/", zeilen)
+        robots = self.client.get("/robots.txt", HTTP_HOST="mandari.de").content.decode()
+        for pfad in (
+            "/insight/abonnieren/",
+            "/insight/vorgaenge/1a2b/feed.atom",
+            "/insight/gremien/1a2b/feed.atom",
+            "/insight/termine/1a2b/kalender.ics",
+        ):
+            self.assertFalse(erlaubt(robots, pfad), pfad)
+        for pfad in (
+            "/insight/vorgaenge/",
+            "/insight/vorgaenge/1a2b/",
+            "/insight/vorgaenge/feed.atom",
+            "/insight/gremien/1a2b/",
+            "/insight/termine/1a2b/",
+        ):
+            self.assertTrue(erlaubt(robots, pfad), pfad)
 
 
 @MIT_SCHLUESSEL
