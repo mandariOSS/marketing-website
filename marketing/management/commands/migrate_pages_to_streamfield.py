@@ -1616,6 +1616,43 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-5/ — mandari 0.15.5, 23.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-5": {
+            "meta": {
+                "title": "mandari 0.15.5",
+                "version": "0.15.5",
+                "release_type": "patch",
+                "release_date": "2026-12-23",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.5",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.5 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.5 vom 23. Dezember 2026: Sicherheitspatch mit aktualisierten Bausteinen. Neue "
+                    "Funktionen gibt es keine, und Sie müssen nichts tun."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Zwei Bausteine auf dem neuesten Stand.</strong> mandari 0.15.5 bringt die Bausteine "
+                    "für Vektorbilder und für die Datenbank auf ihre aktuellen Fassungen. In den alten waren "
+                    "Sicherheitslücken bekannt geworden. Nach unserer Prüfung war mandari davon nicht "
+                    "betroffen, weil es die fehlerhaften Teile nicht benutzt.</p>"
+                    "<p><strong>In der mandari-Cloud ist das Update schon da.</strong> Sie müssen nichts tun, "
+                    "und an der Bedienung ändert sich nichts.</p>"
+                    "<p><strong>Für eigene Installationen.</strong> Das Update bringt keine Änderungen an der "
+                    "Datenbank und keine neuen Einstellungen mit.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.5\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-4/ — mandari 0.15.4, 17.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-4": {
