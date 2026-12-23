@@ -166,6 +166,13 @@ Disallow: /work/
 # Dateivorschau: nichts für den Suchindex, und sie ruft Dokumente an der Quelle ab
 Disallow: /insight/dokumente/
 
+# Nichts für den Suchindex: Hilfe zum Abonnieren, Feeds einzelner Vorgänge und Gremien, Kalenderdateien.
+# Die Seiten selbst stehen in den Sitemaps, Feeds ganzer Listen (etwa /insight/vorgaenge/feed.atom) bleiben offen
+Disallow: /insight/abonnieren/
+Disallow: /insight/vorgaenge/*/feed.atom
+Disallow: /insight/gremien/*/feed.atom
+Disallow: /insight/termine/*/kalender.ics
+
 # Varianten derselben Seite: Die kanonische Adresse steht ohne diese Parameter in den Sitemaps
 Disallow: /*?download=
 Disallow: /*&download=
