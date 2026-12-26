@@ -195,6 +195,11 @@ Sitemap: {site_url}/sitemap-insight-index.xml
 # Für KI-Agenten: Katalog (Agentic Resource Discovery) mit MCP-Server und Schnittstelle
 Agentmap: {site_url}/.well-known/ard.json
 # Übersicht für Sprachmodelle: {site_url}/llms.txt, alle Seiten als Markdown: {site_url}/llms-full.txt
+#
+# Ganze Kommunen bitte nicht Seite für Seite abrufen. Alle Daten einer Kommune gibt es in einem Abruf,
+# danach nur noch die Änderungen, kostenlos und ohne Anmeldung (Anleitung in {site_url}/llms.txt):
+# https://oparl.mandari.de/oparl/v1/body/<name>/kommparl/snapshot
+# https://oparl.mandari.de/oparl/v1/body/<name>/kommparl/changes?after=<cursor>
 """
     return HttpResponse(body, content_type="text/plain; charset=utf-8")
 
