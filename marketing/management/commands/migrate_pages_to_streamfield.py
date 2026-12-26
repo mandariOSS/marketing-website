@@ -1616,6 +1616,45 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-7/ — mandari 0.15.7, 26.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-7": {
+            "meta": {
+                "title": "mandari 0.15.7",
+                "version": "0.15.7",
+                "release_type": "patch",
+                "release_date": "2026-12-26",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.7",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.7 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.7 vom 26. Dezember 2026: Der Weg einer Vorlage durch die Gremien ist vollständiger, "
+                    "und Daten aus den Ratsinformationssystemen kommen zuverlässiger an."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Der ganze Weg einer Vorlage.</strong> Eine vertagte Vorlage steht auf mehreren "
+                    "Tagesordnungen. mandari zeigt sie jetzt in jeder dieser Sitzungen, und die Vorlage nennt alle "
+                    "Termine. So sehen Fraktionen und Bürger:innen lückenlos, wann worüber beraten wurde.</p>"
+                    "<p><strong>Zuverlässigere Daten aus den Kommunen.</strong> Manche Ratsinformationssysteme melden "
+                    "Unterlagen für kurze Zeit als gelöscht oder antworten sehr langsam. mandari erkennt beides, "
+                    "behält die Unterlagen und liest auch lange Listen bis zum Ende.</p>"
+                    "<p><strong>Klare Uhrzeiten.</strong> Hat die Kommune kein Ende einer Sitzung angegeben, steht "
+                    "dort nur noch der Beginn statt „bis 23:59 Uhr“.</p>"
+                    "<p><strong>In der mandari-Cloud ist das Update schon da.</strong> Sie müssen nichts tun. Der "
+                    "Bestand wird in den Tagen nach dem Update Kommune für Kommune ergänzt.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.7\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-6/ — mandari 0.15.6, 24.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-6": {
