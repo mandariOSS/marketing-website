@@ -1616,6 +1616,43 @@ def get_release_definitions() -> dict:
 
     return {
         # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-15-8/ — mandari 0.15.8, 27.12.2026
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-15-8": {
+            "meta": {
+                "title": "mandari 0.15.8",
+                "version": "0.15.8",
+                "release_type": "patch",
+                "release_date": "2026-12-27",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.15.8",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.15.8 – Release-Notes",
+                "search_description": (
+                    "mandari 0.15.8 vom 27. Dezember 2026: Vorlagen nennen auch frühere Beratungen mit Sitzung und "
+                    "Datum, und gemeldet werden nur noch echte Änderungen."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p><strong>Auch frühere Beratungen mit Sitzung und Datum.</strong> In einigen Kommunen, etwa in "
+                    "Darmstadt, fehlten bei vergangenen Terminen Sitzung und Datum. Jetzt sehen Sie an jeder Vorlage, "
+                    "wann welches Gremium sie beraten hat, auch Jahre zurück.</p>"
+                    "<p><strong>Nur noch echte Änderungen.</strong> Manche Ratsinformationssysteme liefern dieselbe "
+                    "Beratung einmal ausführlich und einmal verkürzt. mandari behält die ausführliche Fassung und "
+                    "meldet nur, was sich wirklich geändert hat.</p>"
+                    "<p><strong>In der mandari-Cloud ist das Update schon da.</strong> Sie müssen nichts tun, der "
+                    "Bestand ist bereits ergänzt.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.15.8\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
+        # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-7/ — mandari 0.15.7, 26.12.2026
         # ════════════════════════════════════════════════════════════
         "mandari-0-15-7": {
