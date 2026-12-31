@@ -48,3 +48,7 @@ class RobotsTests(SimpleTestCase):
         signal = zeilen.index("Content-Signal: search=yes, ai-input=yes")
         self.assertTrue(alle < signal < ingestor, "Content-Signal gehört in die Gruppe User-agent: *")
         self.assertIn("Agentmap: https://mandari.de/.well-known/ard.json", zeilen)
+
+    def test_hinweis_auf_den_abruf_aller_daten(self):
+        """Ein Abruf je Kommune statt Tausender Seiten: Der Hinweis steht als Kommentar, er ändert keine Regel."""
+        self.assertIn("# https://oparl.mandari.de/oparl/v1/body/<name>/kommparl/snapshot", self._zeilen())
