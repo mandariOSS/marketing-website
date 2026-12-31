@@ -16,7 +16,7 @@ dependencies = [
     # WhiteNoise legt damit beim collectstatic neben .gz auch .br an und liefert Brotli aus (CSS, JS, SVG)
     "brotli>=1.1.0",
     "python-dotenv>=1.2.5",
-    "Pillow>=11.0.0",
+    "Pillow>=13.0.0",
     "pyphen>=0.15",
 ]
 
