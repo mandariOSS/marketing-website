@@ -8,7 +8,7 @@ license = {text = "AGPL-3.0-or-later"}
 dependencies = [
     # 6.1.4 schließt mehrere Sicherheitslücken; die Untergrenze erzwingt beim Bauen eine frische Installation
     "django>=6.1.4,<7.0",
-    "wagtail>=7.0,<8.0",
+    "wagtail>=8.1.1,<9.0",
     "dj-database-url>=2.3.0",
     "gunicorn>=23.0.0",
     "psycopg[binary]>=3.2.0",
