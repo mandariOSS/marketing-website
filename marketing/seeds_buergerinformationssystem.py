@@ -88,9 +88,9 @@ def seite():
                           "abonnieren.",
                           marke="mit mandari Session (Pilotphase)"),
                 m.begriff("Für alle bedienbar",
-                          "Bedienung per Tastatur, Kontrast von mindestens 4,5:1, Dunkelmodus und Darstellung bis "
-                          "320 px Breite. Laut unserer Erklärung zur Barrierefreiheit ist mandari teilweise konform "
-                          "mit der BITV 2.0; an Karten und komplexen Filtern arbeiten wir.",
+                          "Bedienung per Tastatur, kontrastreiche Texte, Dunkelmodus und Darstellung bis 320 px Breite. "
+                          "Laut unserer Erklärung zur Barrierefreiheit ist mandari teilweise konform mit der BITV 2.0; "
+                          "an Auswahlfeldern, Karte und Kalender arbeiten wir.",
                           link_label="Erklärung zur Barrierefreiheit", link_url="/barrierefreiheit/"),
             ],
             subline="Was mandari Insight Bürger:innen bietet, ohne Konto und ohne Vorwissen.",
@@ -164,9 +164,9 @@ def seite():
                            "Tagesordnungen, Vorlagen, Beschlüsse, Gremien und Personen. Nichtöffentliche "
                            "Sitzungsteile und interne Vermerke gehören nicht dazu.</p>"},
                 {"question": "Wie barrierefrei ist das Bürgerportal?",
-                 "answer": "<p>Laut unserer Erklärung zur Barrierefreiheit (Stand der Prüfung April 2026) ist mandari "
-                           "teilweise konform mit der BITV 2.0. An Karten, komplexen Filtern und der Beschriftung "
-                           "von Symbolen arbeiten wir; den Stand je Bereich nennt die "
+                 "answer": "<p>Laut unserer Erklärung zur Barrierefreiheit (Selbstbewertung vom Januar 2027) ist mandari "
+                           "teilweise konform mit der BITV 2.0. An der Beschriftung von Auswahlfeldern, an Karte und "
+                           "Kalender arbeiten wir; den Stand je Bereich nennt die "
                            "<a href=\"/barrierefreiheit/\">Erklärung zur Barrierefreiheit</a>.</p>"},
                 {"question": "Braucht man ein Konto?",
                  "answer": "<p>Nein. Das Bürgerportal ist ohne Anmeldung nutzbar, ohne Tracking und ohne Werbung. "

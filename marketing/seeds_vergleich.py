@@ -189,7 +189,7 @@ MANDARI = {
     "dms": ("yes", "Akten mit Aktenplan, Übergabe per CMIS 1.1, xdomea 4.0 oder WebDAV"),
     "verzeichnis": ("yes", "Single Sign-on über SAML 2.0 oder OpenID Connect, Rollen aus Gruppen"),
     "kalender": ("yes", "ICS-Feeds für Outlook und andere Kalender; in Work Abgleich in beide Richtungen per CalDAV"),
-    "bitv": ("open", "In Prüfung: unabhängige Prüfung. Zugesagt für Q4/2026 ist die Selbstbewertung nach BITV 2.0 mit Prüfbericht für Session"),
+    "bitv": ("open", "In Prüfung: unabhängige Prüfung. Selbstbewertung nach BITV 2.0 vom Januar 2027: teilweise konform, Prüfbericht für Session zugesagt für Q1/2027"),
     "zwei_faktor": ("yes", "App-Codes oder Sicherheitsschlüssel, als Pflicht einstellbar"),
     "protokoll": ("yes", "Änderungen, Anmeldungen und Lesezugriffe, mit Prüfexport"),
     "pruefung": ("open", "Geplant 2027: externer Penetrationstest; Quellcode öffentlich prüfbar"),
@@ -203,7 +203,7 @@ MANDARI_KURZ = {
     "signatur": "Geplant 2027", "app": "Geplant 2027",
     "abstimmung": "Geplant 2027", "zertifikat": "Geplant 2027", "redner": "Geplant 2027",
     "saaltechnik": "In Prüfung", "buergerapp": "Geplant 2027", "schwaerzung": "Geplant 2027",
-    "bitv": "In Prüfung; Selbstbewertung zugesagt Q4/2026",
+    "bitv": "In Prüfung; Selbstbewertung: teilweise konform",
     "pruefung": "Geplant 2027", "ki_protokoll": "Geplant 2027",
 }
 
@@ -410,14 +410,14 @@ def zelle(slug, key):
 # in QUELLEN und im Quellenblock der Übersicht.
 LUECKEN = [
     {
-        "key": "bitv", "art": "geplant", "stufe": "Zugesagt für Q4/2026",
+        "key": "bitv", "art": "geplant", "stufe": "Zugesagt für Q1/2027",
         "karten": ["Barrierefreiheit nach BITV 2.0"],
         "titel": "Barrierefreiheit: Selbstbewertung mit Prüfbericht",
         "zeilen": ["bitv"],
-        "text": "Für mandari Session bewerten wir die Barrierefreiheit selbst nach den Prüfschritten der "
-                "BITV 2.0, beheben die Befunde und veröffentlichen den Prüfbericht. Eine Prüfung durch eine "
+        "text": "Die Selbstbewertung nach BITV 2.0 liegt seit Januar 2027 vor: mandari ist teilweise konform. Für "
+                "mandari Session beheben wir die Befunde und veröffentlichen den Prüfbericht. Eine Prüfung durch eine "
                 "unabhängige Stelle sagen wir damit nicht zu; ob und wann sie folgt, prüfen wir. Für Bürgerportal "
-                "und Work sind Selbstbewertung und danach ein externer BITV-Test vorgesehen "
+                "und Work ist danach ein externer BITV-Test vorgesehen "
                 "(<a href=\"https://github.com/mandariOSS/mandari/issues/98\">Issue #98</a>).",
         "link": ("Issue #44 ansehen", "https://github.com/mandariOSS/mandari/issues/44"),
     },
