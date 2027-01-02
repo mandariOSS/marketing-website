@@ -259,4 +259,4 @@ class WorkStufenTests(SimpleTestCase):
         for alt in ("39,90 € im Monat", "Preis je Fraktion", "Der Preis bleibt gleich"):
             self.assertNotIn(alt, preise, alt)
         self.assertNotIn("pauschal für die ganze Fraktion", fraktionen)
-        self.assertIn("Ab dem 1. Januar 2027", fraktionen)
+        self.assertIn("mandari Work gibt es ab 49,90 € im Monat", fraktionen)
