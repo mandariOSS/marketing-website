@@ -145,7 +145,7 @@ ANZAHL_FUNKTIONEN = sum(len(rows) for _, rows in GRUPPEN)
 # open = noch nicht verfügbar; der Zusatz beginnt mit der Roadmap-Stufe.
 MANDARI = {
     "quellcode": ("yes", "AGPL-3.0, vollständiger Quellcode auf GitHub"),
-    "preise": ("partial", "Insight kostenlos, Work 39,90 € im Monat inkl. MwSt., ab 2027 nach Größe ab 49,90 €; Preisliste für Session in "
+    "preise": ("partial", "Insight kostenlos, Work nach Größe ab 49,90 € im Monat inkl. MwSt.; Preisliste für Session in "
                          "Vorbereitung"),
     "eigenbetrieb": ("yes", "Docker Compose, auf Wunsch mit Betreuungsvertrag"),
     "cloud": ("yes", "ISO-27001-zertifizierte Rechenzentren in Deutschland"),
