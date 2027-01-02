@@ -313,6 +313,8 @@
 .dark .kernsatz { color: #f3f4f6; }
 
 /* Rich Text (Prosa) und Textlinks: eine Linkgestalt überall, Aufrufe im Text bleiben Aufrufe */
+/* Auch nicht verlinkte Adressen brechen um */
+.prose, .richtext { overflow-wrap: break-word; }
 .prose a:not(.btn-primary),
 .richtext a:not(.btn-primary) {
   color: #4338ca;
