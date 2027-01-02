@@ -498,7 +498,7 @@ def get_marketing_definitions() -> dict:
                         frow("Aufbewahrungsfristen und Löschlauf", cell("no"), cell("info", "Löschung bei Vertragsende"), cell("yes", "je Mandant konfigurierbar")),
                         frow("Datenexport (OParl, CSV, JSON)", cell("yes"), cell("yes"), cell("yes")),
                         frow("Selbstbetrieb mit Docker Compose", cell("yes"), cell("yes"), cell("yes")),
-                        frow("Barrierefreiheit nach BITV 2.0", cell("planned", "Prüfung 2026/27"), cell("planned", "Prüfung 2026/27"), cell("planned", "Selbstbewertung mit Prüfbericht Q4/2026")),
+                        frow("Barrierefreiheit nach BITV 2.0", cell("partial", "teilweise konform, Selbstbewertung"), cell("partial", "teilweise konform, Selbstbewertung"), cell("partial", "teilweise konform, Prüfbericht Q1/2027")),
                         frow("Externer Penetrationstest", cell("planned", "2027"), cell("planned", "2027"), cell("planned", "2027")),
                     ),
                 ],
@@ -877,8 +877,9 @@ def get_marketing_definitions() -> dict:
                              m.zeile("Lizenzinventar nach REUSE", "Jede Datei trägt eine maschinenlesbare Lizenz- und "
                                      "Urheberangabe, automatisch geprüft.", status="da")),
                     m.gruppe("Prüfungen, die folgen",
-                             m.zeile("Barrierefreiheit nach BITV 2.0", "mandari Session, Erklärung mit Prüfbericht.",
-                                     stand="Q4/2026", status="offen"),
+                             m.zeile("Barrierefreiheit nach BITV 2.0", "Selbstbewertung vom 2. Januar 2027: teilweise "
+                                     "konform. Der Prüfbericht für mandari Session folgt.", url="/barrierefreiheit/",
+                                     stand="Q1/2027", status="offen"),
                              m.zeile("Externer Penetrationstest", "Mit veröffentlichter Zusammenfassung.",
                                      stand="2027", status="offen"),
                              m.zeile("Selbstbewertung nach BSI IT-Grundschutz", "Basis-Absicherung; ISO 27001 je nach "
@@ -993,29 +994,58 @@ def get_marketing_definitions() -> dict:
                 "Was funktioniert, und wo wir noch arbeiten",
                 [
                     m.gruppe("Konform",
-                             m.zeile("Tastatur-Navigation", stand="konform", status="da"),
-                             m.zeile("Skip-Link", "WCAG 2.4.1", stand="konform", status="da"),
-                             m.zeile("ARIA-Landmarks", stand="konform", status="da"),
-                             m.zeile("Kontrast", "mindestens 4,5:1", stand="konform", status="da"),
-                             m.zeile("Dunkelmodus", stand="konform", status="da"),
-                             m.zeile("Touch-Ziele", "mindestens 44 × 44 px", stand="konform", status="da"),
-                             m.zeile("Responsive Darstellung", "Bürgerportal und Work, bis 320 px Breite", stand="konform", status="da")),
+                             m.zeile("Sprunglink und Seitenbereiche",
+                                     "direkt zum Inhalt, klare Gliederung für Vorlesegeräte",
+                                     stand="konform", status="da"),
+                             m.zeile("Kleine Bildschirme", "ab 320 px Breite ohne seitliches Scrollen",
+                                     stand="konform", status="da"),
+                             m.zeile("Dunkelmodus und Systemeinstellungen",
+                                     "Kontrastmodus von Windows, reduzierte Bewegung",
+                                     stand="konform", status="da"),
+                             m.zeile("Anmeldung", "mit Passwortmanager oder Passkey, ohne Rätsel",
+                                     stand="konform", status="da"),
+                             m.zeile("Sitzung per Tastatur",
+                                     "Anwesenheit, Tagesordnung und Abstimmung in mandari Session",
+                                     stand="konform", status="da")),
                     m.gruppe("Teilweise konform",
-                             m.zeile("Responsive Darstellung im Sitzungsdienst", "noch nicht alle Ansichten für das Smartphone "
-                                     "angepasst; vollständig im Zuge des neuen Designs bis Version 1.0 (2027)", stand="teilweise", status="offen"),
-                             m.zeile("Karten-Layer", "Screenreader-Unterstützung im Aufbau", stand="teilweise", status="offen"),
-                             m.zeile("Komplexe Filter", "Tastatur-Verbesserungen", stand="teilweise", status="offen"),
-                             m.zeile("Symbole", "bessere ARIA-Beschriftungen nötig", stand="teilweise", status="offen"),
-                             m.zeile("PDF-Dokumente", "teilweise nicht maschinenlesbar", stand="teilweise", status="offen"),
-                             m.zeile("Leichte Sprache und Gebärdensprache", "in Prüfung", stand="teilweise", status="offen")),
+                             m.zeile("Übrige Tastaturbedienung",
+                                     "einzelne Werkzeuge im Editor von mandari Work und Listen im Bürgerportal "
+                                     "reagieren nur auf die Maus",
+                                     stand="teilweise", status="offen"),
+                             m.zeile("Sichtbarer Fokus",
+                                     "bei 200 % Zoom kann die untere Leiste in Session und Work ihn verdecken",
+                                     stand="teilweise", status="offen"),
+                             m.zeile("Kontrast",
+                                     "Text fast überall mindestens 4,5:1; Ränder von Feldern und der Fokusring "
+                                     "im dunklen Design sind zu schwach",
+                                     stand="teilweise", status="offen"),
+                             m.zeile("Beschriftungen für Vorlesegeräte",
+                                     "einzelne Menüs, Auswahlfelder und Symbole haben keinen Namen; gefilterte "
+                                     "Listen melden die neue Trefferzahl nicht",
+                                     stand="teilweise", status="offen"),
+                             m.zeile("Karten und Kalender",
+                                     "die Liste neben der Karte zeigt dieselben Angaben; im Kalender sind "
+                                     "einzelne Termine zu klein zum Antippen",
+                                     stand="teilweise", status="offen"),
+                             m.zeile("Vergrößerter Textabstand", "einzelne Zeilen werden abgeschnitten",
+                                     stand="teilweise", status="offen")),
+                    m.gruppe("Noch nicht konform",
+                             m.zeile("PDF aus mandari Session und Work",
+                                     "Tagesordnung, Niederschrift und Auszüge haben keine Struktur für "
+                                     "Vorlesegeräte",
+                                     stand="offen", status="offen"),
+                             m.zeile("Leichte Sprache und Gebärdensprache", "in Prüfung",
+                                     stand="offen", status="offen")),
                     m.gruppe("Ausnahmen, die wir nicht beeinflussen können",
                              m.zeile("OParl-Quelldokumente der Kommunen", stand="Ausnahme"),
                              m.zeile("Eingebettete Inhalte Dritter", "Kartenkacheln von OpenStreetMap", stand="Ausnahme"),
                              m.zeile("Archiv-Sitzungsprotokolle vor 2020", "gescannte PDFs", stand="Ausnahme")),
                 ],
                 spalten=["Bereich", "Anmerkung", "Stand"],
-                subline="Diese Erklärung gilt für mandari.de und alle Subdomains, Stand 8. Oktober 2026. Bei der letzten "
-                        "Prüfung im April 2026 nach WCAG 2.1 AA und EN 301 549 war mandari teilweise konform mit der BITV 2.0.",
+                subline="Diese Erklärung gilt für mandari.de und alle Subdomains, Stand 2. Januar 2027. Nach unserer "
+                        "Selbstbewertung vom selben Tag ist mandari teilweise konform mit der BITV 2.0. Geprüft haben wir "
+                        "mandari.de, das Bürgerportal, mandari Work und mandari Session nach EN 301 549 und WCAG 2.2, "
+                        "Stufe AA. Eine Prüfung mit Vorlesegeräten und durch eine unabhängige Stelle steht noch aus.",
                 anchor="stand",
             ),
             # Muster 5a: Weg mit Fristen in der Randspalte, Kontakt im Text
@@ -1299,8 +1329,8 @@ def get_marketing_definitions() -> dict:
                              m.zeile("Betriebsdokumentation, auch für den Selbstbetrieb", "Installation, Konfiguration, Updates, "
                                      "Sicherungen, Monitoring, Quellenanbindung", url="https://docs.mandari.de/betrieb/",
                                      ort="auf docs.mandari.de", status="da"),
-                             m.zeile("Erklärung zur Barrierefreiheit", "Konformitätsstand und Feedbackweg; Prüfung nach "
-                                     "BITV 2.0 für Session geplant für Q4/2026", url="/barrierefreiheit/", status="da"),
+                             m.zeile("Erklärung zur Barrierefreiheit", "Konformitätsstand und Feedbackweg, Selbstbewertung "
+                                     "nach BITV 2.0 vom 2. Januar 2027", url="/barrierefreiheit/", status="da"),
                              m.zeile("Externe Sicherheitsnachweise", "Penetrationstest mit veröffentlichter Zusammenfassung, "
                                      "IT-Grundschutz-Selbstbewertung", url="/trust/#audits", ort="Fahrplan im Trust Center",
                                      stand="Fahrplan", status="offen")),
@@ -1378,8 +1408,9 @@ def get_marketing_definitions() -> dict:
                                 url="/kontakt/?subject=Pilot-Kommune", ort="mandari Work und Insight",
                                 stand="Zugesagt, 2026"),
                         m.zeile("Barrierefreiheit nach BITV 2.0",
-                                "Bedienung mit Screenreader und Tastatur, gute Kontraste, verständliche Formulare. Wir "
-                                "bewerten selbst nach BITV 2.0 und veröffentlichen den Prüfbericht.",
+                                "Bedienung mit Screenreader und Tastatur, gute Kontraste, verständliche Formulare. Die "
+                                "Selbstbewertung nach BITV 2.0 liegt vor. Wir beheben die Befunde und veröffentlichen "
+                                "danach den Prüfbericht.",
                                 url="https://github.com/mandariOSS/mandari/issues/44", ort="mandari Session",
                                 stand="Zugesagt"),
                         m.zeile("Vergabeunterlagen",
