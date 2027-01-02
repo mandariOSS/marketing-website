@@ -141,7 +141,8 @@ GRUPPEN = [
 
 ANZAHL_FUNKTIONEN = sum(len(rows) for _, rows in GRUPPEN)
 
-# ── mandari (Eigenangaben, geprüft am Code-Stand vom 2. Oktober 2026, ergänzt um mandari 0.15 am 12. Dezember 2026)
+# ── mandari (Eigenangaben, geprüft am Code-Stand vom 2. Oktober 2026, ergänzt um mandari 0.15 am 12. Dezember 2026
+# und mandari 0.16 am 2. Januar 2027)
 # open = noch nicht verfügbar; der Zusatz beginnt mit der Roadmap-Stufe.
 MANDARI = {
     "quellcode": ("yes", "AGPL-3.0, vollständiger Quellcode auf GitHub"),
@@ -161,14 +162,15 @@ MANDARI = {
     "bekanntmachung": ("open", "In Prüfung"),
     "freigabe": ("yes", "Mehrstufig, mit Vier-Augen-Prinzip und Vertretung"),
     "ablaeufe": ("partial", "Feste Stufen mit Fristen-Erinnerung; parallele Stationen und Eskalation geplant 2027"),
-    "word": ("partial", "In Work Import aus Word und PDF; im Sitzungsdienst Editor auf der Hausvorlage, Word-Import "
-                        "geplant 2027"),
+    "word": ("yes", "Import aus Word in den Editor, in Work auch aus PDF; eigene Word-Vorlagen für Einladung, "
+                    "Niederschrift und Beschlussauszug"),
     "signatur": ("open", "Geplant 2027"),
-    "mobilfreigabe": ("partial", "Im Browser möglich, ohne eigene mobile Ansicht; in Prüfung"),
-    "gremieninfo": ("partial", "Unterlagen je Berechtigung mit der Ladung per E-Mail; eigener Bereich in Prüfung"),
+    "mobilfreigabe": ("yes", "Im Browser auf Smartphone und Tablet"),
+    "gremieninfo": ("partial", "Unterlagen je Berechtigung mit der Ladung per E-Mail; Leserechte aus dem Mandat, eigener Bereich "
+                               "geplant 2027"),
     "app": ("open", "Geplant 2027; Work heute als installierbare Web-App"),
     "notizen": ("yes", "In Work: Notizen und Kommentare an TOPs und Vorlagen, privat oder geteilt"),
-    "antraege": ("yes", "Aus Work an die Verwaltung, mit Eingangsnummer und Status"),
+    "antraege": ("yes", "Aus Work an die Verwaltung, mit Eingangsnummer, federführendem Amt und Antwort"),
     "fraktion": ("yes", "mandari Work: Fraktionssitzungen, Anträge, Aufgaben, Gastzugänge"),
     "hybrid": ("yes", "Sitzungsformat, Teilnahmeart, Live-Cockpit mit Beschlussfähigkeit"),
     "abstimmung": ("open", "Geplant 2027; heute Erfassung im Live-Cockpit"),
@@ -466,8 +468,8 @@ LUECKEN = [
         "key": "vorlagen", "art": "geplant", "stufe": "Geplant für 2027",
         "karten": ["Vollständige Ratsarbeit"],
         "titel": "Vorlagen und Abläufe im vollen Umfang",
-        "zeilen": ["ablaeufe", "word", "signatur", "schwaerzung", "raeume"],
-        "text": "Vorlagenarten mit Word-Import, parallele Mitzeichnung mit Stellvertretung und "
+        "zeilen": ["ablaeufe", "signatur", "schwaerzung", "raeume"],
+        "text": "Parallele Mitzeichnung mit Stellvertretung und "
                 "Eskalation, elektronische Signatur, Veröffentlichungsfassung mit Schwärzung sowie "
                 "Räume und Ressourcen als Stammdaten.",
         "link": ("Vorhaben #496 ansehen", "https://github.com/mandariOSS/mandari/issues/496"),
@@ -482,22 +484,15 @@ LUECKEN = [
         "link": ("Issue #97 ansehen", "https://github.com/mandariOSS/mandari/issues/97"),
     },
     {
-        "key": "mandatsbereich", "art": "pruefung", "stufe": "In Prüfung",
+        "key": "mandatsbereich", "art": "geplant", "stufe": "Geplant für 2027",
+        "karten": ["Eigener Bereich für Ratsmitglieder"],
         "titel": "Eigener Bereich für Ratsmitglieder",
         "zeilen": ["gremieninfo", "mappe"],
         "text": "Ein geschützter Webbereich mit allen Unterlagen der eigenen Gremien, auch den "
-                "nichtöffentlichen, mit Hinweis auf Nachträge, personalisierter Sitzungsmappe mit "
-                "Wasserzeichen und Einsicht in die eigene Sitzungsgeld-Abrechnung. Heute kommen die "
-                "Unterlagen mit der Ladung per E-Mail.",
-        "link": ("Issue #46 ansehen", "https://github.com/mandariOSS/mandari/issues/46"),
-    },
-    {
-        "key": "unterwegs", "art": "pruefung", "stufe": "In Prüfung",
-        "titel": "Freigabe unterwegs",
-        "zeilen": ["mobilfreigabe"],
-        "text": "Eine Ansicht für Smartphone und Tablet, in der die Verwaltungsleitung Vorlagen "
-                "freigibt und mitzeichnet, mit Hinweis auf Vertretungen.",
-        "link": ("Issue #151 ansehen", "https://github.com/mandariOSS/mandari/issues/151"),
+                "nichtöffentlichen. Konten und Leserechte aus dem Mandat sind da, ebenso die Einsicht in die "
+                "eigene Entschädigung. Heute kommen die Unterlagen mit der Ladung per E-Mail; eine "
+                "Sitzungsmappe mit persönlichem Wasserzeichen prüfen wir.",
+        "link": ("Issue #1903 ansehen", "https://github.com/mandariOSS/mandari/issues/1903"),
     },
     {
         "key": "umlauf", "art": "pruefung", "stufe": "In Prüfung",
@@ -824,7 +819,7 @@ def anbieterseite(slug):
             [
                 ("Produkt", ["Drei Produkte auf einer offenen Plattform: Session für die Verwaltung, Work für "
                              "Fraktionen, Insight als Bürgerportal, immer inklusive.", v["produkt"] + "."]),
-                ("Praxis", ["Seit 2026 im Betrieb, alle zwei Wochen eine neue Version, Quellcode und Roadmap "
+                ("Praxis", ["Seit 2026 im Betrieb, etwa alle zwei Wochen eine neue Version, Quellcode und Roadmap "
                             "öffentlich",
                             "Etabliertes Produkt mit langjähriger Praxis in Verwaltungen; " + v["kunden"]]),
                 ("Mehr erfahren", ['<a href="/produkte/">Produkte ansehen</a>',

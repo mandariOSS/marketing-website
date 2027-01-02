@@ -422,7 +422,7 @@ def get_marketing_definitions() -> dict:
             ),
             ("feature_matrix", {
                 "header": hdr(title="Welches Modul kann was?", anchor_id="funktionen",
-                              subline="Alle Funktionen von Session, Work und Insight, Stand Dezember 2026 (mandari 0.15). Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
+                              subline="Alle Funktionen von Session, Work und Insight, Stand Januar 2027 (mandari 0.16). Geplantes steht mit Zeitraum aus der Roadmap dabei, offene Punkte als „in Prüfung“."),
                 "columns": ["Insight (Bürgerportal)", "Work (Fraktionen)", "Session (Verwaltung)"],
                 "show_legend": True,
                 # eingeklappt: die Seite bleibt kurz, Vergabe- und Themenseiten verweisen weiter auf #funktionen
@@ -457,18 +457,19 @@ def get_marketing_definitions() -> dict:
                         frow("Vorlagen und Drucksachen mit Beratungsfolge", cell("yes", "Anzeige"), cell("yes", "Anzeige und Kommentare"), cell("yes")),
                         frow("Mitzeichnung mit Vier-Augen-Prinzip und Vertretung", cell("no"), cell("no"), cell("yes")),
                         frow("Parallele Stationen und Eskalation", cell("no"), cell("no"), cell("planned", "2027")),
-                        frow("Freigabe unterwegs in mobiler Ansicht", cell("no"), cell("no"), cell("review")),
+                        frow("Freigabe unterwegs in mobiler Ansicht", cell("no"), cell("no"), cell("yes", "Smartphone und Tablet")),
                         frow("Fassungen mit Vergleich", cell("no"), cell("yes", "Versionshistorie"), cell("yes")),
                         frow("Vorlagentext auf der Hausvorlage", cell("no"), cell("no"), cell("yes", "mit Briefkopf und Pflichtabschnitten")),
-                        frow("Import aus Word", cell("no"), cell("yes", "Word und PDF"), cell("planned", "2027")),
+                        frow("Import aus Word", cell("no"), cell("yes", "Word und PDF"), cell("yes", "in den Vorlageneditor")),
+                        frow("Eigene Word-Vorlagen für Einladung, Niederschrift und Beschlussauszug", cell("no"), cell("no"), cell("yes")),
                         frow("Elektronische Signatur", cell("no"), cell("no"), cell("planned", "2027")),
                         frow("Anträge schreiben mit Versionen und Vorlagen", cell("no"), cell("yes"), cell("partial", "Antragseingang")),
-                        frow("Digitale Einreichung Fraktion an Verwaltung", cell("no"), cell("yes"), cell("yes", "mit Statusrückmeldung")),
+                        frow("Digitale Einreichung Fraktion an Verwaltung", cell("no"), cell("yes"), cell("yes", "mit Federführung, Frist und Antwort")),
                         frow("Gemeinsames Schreiben in Echtzeit", cell("no"), cell("yes"), cell("planned", "nach 1.0")),
                         frow("KI-Schreibhilfe", cell("no"), cell("yes", "Antragsassistent"), cell("review")),
                     ),
                     fgroup("Für Ratsmitglieder",
-                        frow("Alle Unterlagen, auch nichtöffentliche, im eigenen Bereich", cell("no"), cell("partial", "Unterlagen der Fraktion"), cell("review", "heute mit der Ladung per E-Mail")),
+                        frow("Alle Unterlagen, auch nichtöffentliche, im eigenen Bereich", cell("no"), cell("partial", "Unterlagen der Fraktion"), cell("planned", "2027; heute mit der Ladung per E-Mail")),
                         frow("Notizen an Tagesordnungspunkten und Vorlagen", cell("no"), cell("yes", "privat oder geteilt"), cell("no")),
                         frow("Dokumente mit anderen Organisationen teilen", cell("no"), cell("yes", "Personen, Koalitionen, Partei"), cell("no")),
                         frow("Kalender-Abgleich in beide Richtungen (CalDAV)", cell("no"), cell("yes"), cell("no")),
@@ -483,12 +484,13 @@ def get_marketing_definitions() -> dict:
                         frow("Datenkatalog nach DCAT-AP.de", cell("partial", "Katalog vorhanden, in der Installation einschaltbar; Anbindung an Datenportale folgt"), cell("no"), cell("partial", "je Kommune, in der Installation einschaltbar; Anbindung an Datenportale folgt")),
                         frow("Öffentliche Fraktions-API für die eigene Webseite", cell("no"), cell("yes"), cell("no")),
                         frow("Ratsfragen an Mandatsträger:innen", cell("info", "pausiert bis zum Neuaufbau"), cell("no"), cell("no")),
-                        frow("Einwohnerfragestunde und Eingaben", cell("planned", "2027"), cell("no"), cell("planned", "2027")),
+                        frow("Einwohnerfragestunde und Eingaben", cell("partial", "nächste Fragestunden; Eingaben 2027"), cell("no"), cell("planned", "2027")),
                         frow("KI-Zusammenfassungen", cell("partial", "für ausgewählte Quellen"), cell("yes", "Recherche"), cell("planned", "Sitzungsassistent")),
                         frow("Vorlagen in einfacher Sprache", cell("yes", "KI-Kurzfassung, als KI-erstellt gekennzeichnet"), cell("no"), cell("no")),
                     ),
                     fgroup("Betrieb und Sicherheit",
-                        frow("Rollen und Rechte", cell("no", "ohne Anmeldung"), cell("yes", "über 50 Berechtigungen"), cell("yes")),
+                        frow("Rollen und Rechte", cell("no", "ohne Anmeldung"), cell("yes", "über 50 Berechtigungen"), cell("yes", "64 Einzelrechte, auch je Amt oder Gremium")),
+                        frow("Vertrauliches nur für benannte Personen und Gremien", cell("no"), cell("no"), cell("yes")),
                         frow("Mandantentrennung, Verschlüsselung je Mandant", cell("no"), cell("yes"), cell("yes")),
                         frow("Ende-zu-Ende-Verschlüsselung von Kommentaren und Diskussion", cell("no"), cell("yes", "je Organisation einschaltbar"), cell("no")),
                         frow("Zwei-Faktor-Authentifizierung", cell("no"), cell("yes"), cell("yes")),
@@ -496,7 +498,7 @@ def get_marketing_definitions() -> dict:
                         frow("Single Sign-on (SAML, OpenID Connect)", cell("no"), cell("planned", "2027"), cell("yes", "je Mandant, Rollen aus Gruppen")),
                         frow("Übergabe an DMS und E-Akte", cell("no"), cell("no"), cell("yes", "CMIS, xdomea, WebDAV")),
                         frow("Aufbewahrungsfristen und Löschlauf", cell("no"), cell("info", "Löschung bei Vertragsende"), cell("yes", "je Mandant konfigurierbar")),
-                        frow("Datenexport (OParl, CSV, JSON)", cell("yes"), cell("yes"), cell("yes")),
+                        frow("Datenexport (OParl, CSV, JSON)", cell("yes"), cell("yes", "Gesamtexport der Organisation"), cell("yes", "Gesamtexport des Mandanten")),
                         frow("Selbstbetrieb mit Docker Compose", cell("yes"), cell("yes"), cell("yes")),
                         frow("Barrierefreiheit nach BITV 2.0", cell("planned", "Prüfung 2026/27"), cell("planned", "Prüfung 2026/27"), cell("planned", "Selbstbewertung mit Prüfbericht Q4/2026")),
                         frow("Externer Penetrationstest", cell("planned", "2027"), cell("planned", "2027"), cell("planned", "2027")),
@@ -1001,8 +1003,8 @@ def get_marketing_definitions() -> dict:
                              m.zeile("Touch-Ziele", "mindestens 44 × 44 px", stand="konform", status="da"),
                              m.zeile("Responsive Darstellung", "Bürgerportal und Work, bis 320 px Breite", stand="konform", status="da")),
                     m.gruppe("Teilweise konform",
-                             m.zeile("Responsive Darstellung im Sitzungsdienst", "noch nicht alle Ansichten für das Smartphone "
-                                     "angepasst; vollständig im Zuge des neuen Designs bis Version 1.0 (2027)", stand="teilweise", status="offen"),
+                             m.zeile("Responsive Darstellung im Sitzungsdienst", "am Smartphone und Tablet vollständig nutzbar ab "
+                                     "360 px Breite; die Prüfung bei 320 px steht noch aus", stand="teilweise", status="offen"),
                              m.zeile("Karten-Layer", "Screenreader-Unterstützung im Aufbau", stand="teilweise", status="offen"),
                              m.zeile("Komplexe Filter", "Tastatur-Verbesserungen", stand="teilweise", status="offen"),
                              m.zeile("Symbole", "bessere ARIA-Beschriftungen nötig", stand="teilweise", status="offen"),
@@ -1361,7 +1363,7 @@ def get_marketing_definitions() -> dict:
                 "badge_text": "", "badge_icon": "", "badge_color": "primary",
                 "title": "mandari", "title_highlight": "Roadmap",
                 "subline": "Woran wir arbeiten und wann es kommt. Was schon fertig ist, steht in den Releases. Stand "
-                           "12. Dezember 2026, die nächste Aktualisierung folgt im Januar.",
+                           "6. Januar 2027, die nächste Aktualisierung folgt mit mandari 0.17.",
                 "subline_secondary": "„Zugesagt“ heißt: Darauf können Sie sich verlassen, auch in einem Angebot. "
                                      "„Geplant“ heißt: Wir arbeiten im genannten Zeitraum daran, Änderungen sind möglich.",
                 "ctas": [cta("Meilensteine auf GitHub", "https://github.com/mandariOSS/mandari/milestones", "github", "primary"),
@@ -1386,11 +1388,6 @@ def get_marketing_definitions() -> dict:
                                 "Leistungsbeschreibung je Produkt, Preisblatt, Eigenerklärungen und Referenzblatt. Eine "
                                 "erste Fassung ist online.",
                                 url="/vergabe/", ort="alle Produkte", stand="Zugesagt"),
-                        m.zeile("Sicherheit und Wartbarkeit des Codes",
-                                "Strengere Sicherheitsregeln im Browser, mehr automatische Tests und eine "
-                                "nachvollziehbare Lieferkette. Die ersten Schritte sind umgesetzt.",
-                                url="https://github.com/mandariOSS/mandari/issues/177", ort="alle Produkte",
-                                stand="Zugesagt, bis März 2027"),
                         m.zeile("Ratsinformationssysteme ohne OParl anbinden",
                                 "Bietet eine Kommune keine OParl-Schnittstelle, lesen wir ihre öffentlichen Daten "
                                 "direkt. SessionNet und ALLRIS laufen, weitere Systeme folgen.",
@@ -1411,6 +1408,11 @@ def get_marketing_definitions() -> dict:
                                 "Aus der Aufnahme entsteht über mandari Voice ein Entwurf je Tagesordnungspunkt. Der "
                                 "Sitzungsdienst prüft und übernimmt ihn.",
                                 url="https://github.com/mandariOSS/mandari/issues/180", ort="mandari Session",
+                                stand="Geplant"),
+                        m.zeile("Eigener Bereich für Ratsmitglieder",
+                                "„Meine Gremien“ zeigt alle Unterlagen der eigenen Gremien, auch die nichtöffentlichen. "
+                                "Konten und Leserechte aus dem Mandat sind mit mandari 0.16 da.",
+                                url="https://github.com/mandariOSS/mandari/issues/1903", ort="mandari Work und Session",
                                 stand="Geplant"),
                         m.zeile("Hybride und digitale Gremiensitzungen",
                                 "Sitzungsformat und Live-Cockpit gibt es schon. Es folgen Abstimmung am eigenen Gerät, "
@@ -1473,6 +1475,14 @@ def get_marketing_definitions() -> dict:
             m.begriffe(
                 "Was sich zuletzt geändert hat",
                 [
+                    m.begriff("Sicherheit und Lieferkette",
+                              "Bis März 2027 zugesagt, mit mandari 0.16 geliefert: strenge Regeln für Skripte im Browser, "
+                              "signierte Nachweise an jeder Version und Programmpakete, die sich aus dem Quellcode "
+                              "nachbauen lassen.",
+                              link_label="Release mandari 0.16.0", link_url="/releases/mandari-0-16-0/"),
+                    m.begriff("Sitzungsdienst am Smartphone und Tablet",
+                              "Stand früher unter „In Prüfung“ und ist mit mandari 0.16 da: Tagesordnung, Cockpit und "
+                              "Freigabe lassen sich unterwegs bedienen."),
                     m.begriff("Single Sign-on für Session",
                               "Mit mandari 0.15 geliefert: Anmeldung über den Identitätsdienst der Verwaltung per SAML 2.0 "
                               "oder OpenID Connect, die Rollen kommen aus den Gruppen dort.",
@@ -1496,9 +1506,10 @@ def get_marketing_definitions() -> dict:
                               "Bürgerportal zu jedem Vorgang eine KI-Kurzfassung und auf Wunsch eine Fassung in "
                               "Einfacher Sprache."),
                     m.begriff("Release-Takt",
-                              "Seit mandari 0.13 erscheint alle zwei Wochen eine neue Version."),
+                              "Eine neue Version erscheint, sobald ihr Umfang fertig ist und sie in unserem Betrieb läuft, "
+                              "etwa alle zwei Wochen."),
                 ],
-                subline="Stand Dezember 2026.",
+                subline="Stand Januar 2027.",
                 anchor="aenderungen",
             ),
             *seeds_vergleich.roadmap_luecken(),
@@ -1521,7 +1532,7 @@ def get_marketing_definitions() -> dict:
                 "kommentieren Sie bestehende Vorschläge oder schreiben Sie uns.",
                 "Issue erstellen", "https://github.com/mandariOSS/mandari/issues/new",
                 link_label="Direkt schreiben", link_url="/kontakt/?subject=Roadmap-Idee",
-                wege=[("E-Mail", "hello@mandari.de", ""), ("Nächste Aktualisierung", "Januar 2027", ""),
+                wege=[("E-Mail", "hello@mandari.de", ""), ("Nächste Aktualisierung", "mit mandari 0.17", ""),
                       ("Meilensteine", "auf GitHub", "https://github.com/mandariOSS/mandari/milestones"),
                       ("Was geliefert ist", "Releases", "/releases/")],
             ),
@@ -1613,6 +1624,102 @@ def get_release_definitions() -> dict:
     """
 
     return {
+        # ════════════════════════════════════════════════════════════
+        # /releases/mandari-0-16-0/ — mandari 0.16.0, 06.01.2027 (Minor-Release, Meilenstein 0.16)
+        # Ab Werk aus und deshalb hier nicht beworben: Push-Mitteilungen, E-Mails zu einem Vorgang, Anmeldelink.
+        # Stadtteile nur, wo Flächen geladen sind; eigenes Portal je Kommune nur nach Buchung.
+        # „Meine Gremien“ (mandari#1903) folgt später: Mandatskonten öffnen in mandari noch keine Unterlagen.
+        # ════════════════════════════════════════════════════════════
+        "mandari-0-16-0": {
+            "meta": {
+                "title": "mandari 0.16.0",
+                "version": "0.16.0",
+                "release_type": "minor",
+                "release_date": "2027-01-06",
+                "github_url": "https://github.com/mandariOSS/mandari/releases/tag/v0.16.0",
+                "breaking_changes": False,
+                "seo_title": "mandari 0.16.0 – Release-Notes",
+                "search_description": (
+                    "mandari 0.16.0 vom 6. Januar 2027: Vorlagen kommen von selbst in die Fraktionssitzung, das "
+                    "Bürgerportal hat Seiten je Thema und Stadtteil, Anmeldung mit Passkey."
+                ),
+            },
+            "blocks": [
+                _release_section("Das Wichtigste in Kürze", (
+                    "<p>Mit mandari 0.16 begleitet Work eine Vorlage durch alle Gremien: Sie landet von selbst in der "
+                    "passenden Fraktionssitzung, und Position und Rede gehen mit, bis im Rat entschieden ist. Im "
+                    "Bürgerportal sehen Sie auf einer Seite, was sich bei einem Thema oder in Ihrem Stadtteil tut. "
+                    "Verwaltungen vergeben Rechte so fein, wie ihre Aufgaben verteilt sind, und bearbeiten Anträge und "
+                    "Anfragen der Fraktionen bis zur Antwort in mandari.</p>"
+                    "<p>Dazu melden Sie sich auf Wunsch mit einem Passkey an, ganz ohne Passwort. Vor heiklen Schritten "
+                    "fragt mandari noch einmal nach, und bei einer Anmeldung mit einem neuen Gerät bekommen Sie eine "
+                    "E-Mail.</p>"
+                )),
+                _release_section("Für Fraktionen: eine Vorlage, ein Weg", (
+                    "<ul>"
+                    "<li>Setzt ein Ausschuss eine Vorlage auf die Tagesordnung, schlägt Work sie für die nächste "
+                    "Fraktionssitzung davor vor. Sie nehmen sie auf oder lehnen ab, einzeln oder gesammelt.</li>"
+                    "<li>Wer im Ausschuss sitzt, bekommt die Aufgabe, eine Position vorzuschlagen. Kommt die Vorlage "
+                    "später in den Rat, liegt die bisherige Position mit Begründung schon bereit.</li>"
+                    "<li>Recherche, Sitzungsvorbereitung und Fraktionssitzung zeigen denselben Verlauf: wer eingebracht "
+                    "hat, wo beraten wurde, was vertagt ist und ob es eine neue Fassung gibt.</li>"
+                    "<li>Arbeitet Ihre Verwaltung mit mandari Session, sehen Sie am eigenen Antrag, bei welchem Amt er "
+                    "liegt und wann die Antwort kommt.</li>"
+                    "<li>E-Mails kommen gebündelt statt einzeln. Sie legen fest, worüber Sie Bescheid bekommen und wann "
+                    "Ruhe ist.</li>"
+                    "</ul>"
+                )),
+                _release_section("Für Bürger:innen: näher an der eigenen Frage", (
+                    "<ul>"
+                    "<li>16 Themen von „Kita und Schule“ bis „Haushalt und Steuern“ haben in jeder Kommune eine eigene "
+                    "Seite, mit den nächsten Beratungen und dem, was in den letzten zwei Jahren beschlossen wurde.</li>"
+                    "<li>Wo die Stadtteilgrenzen vorliegen, gibt es dieselbe Seite für Ihren Stadtteil, mit Karte und "
+                    "den nächsten Sitzungen der Bezirksvertretung.</li>"
+                    "<li>„Mitreden“ zeigt die nächsten Sitzungen mit Einwohnerfragestunde. In Nordrhein-Westfalen und "
+                    "Niedersachsen steht dort auch, wie Sie eine Anregung an den Rat richten.</li>"
+                    "<li>Die Suche versteht ganze Fragen: „Wann wird der Radweg an der Hammer Straße gebaut?“ führt zum "
+                    "richtigen Vorgang.</li>"
+                    "<li>Wird ein Antrag verwiesen, sagt die Seite, dass noch nichts entschieden ist und was als "
+                    "Nächstes kommt. In Münster steht dabei, was die Verwaltung aus dem Antrag gemacht hat.</li>"
+                    "</ul>"
+                )),
+                _release_section("Für Verwaltungen: genau die Rechte, die jemand braucht", (
+                    "<ul>"
+                    "<li>Rollen bestehen aus 64 einzelnen Rechten und gelten auf Wunsch nur für ein Amt, ein Gremium "
+                    "oder eine Mitgliedsgemeinde. So prüft eine Person das Sitzungsgeld, und eine andere ordnet es an. "
+                    "Bestehende Rollen behalten ihre Rechte.</li>"
+                    "<li>Anträge und Anfragen laufen mit Federführung, Stellungnahmen anderer Ämter, Fristen und "
+                    "Antwort an einer Stelle.</li>"
+                    "<li>Besonders Sensibles stellen Sie „vertraulich“. Dann sieht es nur, wer dafür benannt ist, auch "
+                    "die Administration nicht.</li>"
+                    "<li>Einladung, Niederschrift und Beschlussauszug erscheinen in Ihrem Layout: Word-Dokument mit "
+                    "Platzhaltern hochladen, fertig.</li>"
+                    "<li>Word-, Excel- und PowerPoint-Anlagen öffnen sich im Browser und stehen mit ihren Seiten in der "
+                    "Sitzungsmappe.</li>"
+                    "<li>Mandatstragende reichen Kilometer, Verdienstausfall und Belege selbst ein.</li>"
+                    "<li>Der Sitzungsdienst lässt sich am Smartphone und Tablet vollständig bedienen.</li>"
+                    "</ul>"
+                )),
+                _release_section("Ihre Daten gehören Ihnen", (
+                    "<p>Mit dem Gesamtexport nehmen Sie alle Daten Ihrer Organisation in einem Paket mit, kostenlos und "
+                    "so oft Sie wollen: jeden Datensatz, alle Dateien im Original, Niederschriften und Beschlüsse als "
+                    "PDF/A. Das Format ist offen beschrieben, und Prüfsummen belegen, dass nichts fehlt.</p>"
+                )),
+                _release_section("Nachprüfbar sicher", (
+                    "<p>Jede Version trägt ab jetzt eine signierte Freigabe, und unsere Programmpakete lassen sich aus "
+                    "dem offenen Quellcode Bit für Bit nachbauen. Damit kann jede IT-Abteilung selbst prüfen, dass "
+                    "bei ihr genau das läuft, was wir veröffentlicht haben.</p>"
+                    "<p><strong>In der mandari-Cloud ist das Update schon da.</strong> Sie müssen nichts tun.</p>"
+                )),
+                _release_section("Alle Änderungen im Detail", (
+                    "<p>Die vollständige Liste steht im "
+                    "<a href=\"https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md\">Changelog</a>. "
+                    "Wenn Sie mandari selbst betreiben, finden Sie die Hinweise für das Update in den "
+                    "<a href=\"https://github.com/mandariOSS/mandari/releases/tag/v0.16.0\">Release-Notes "
+                    "auf GitHub</a>.</p>"
+                )),
+            ],
+        },
         # ════════════════════════════════════════════════════════════
         # /releases/mandari-0-15-8/ — mandari 0.15.8, 27.12.2026
         # ════════════════════════════════════════════════════════════

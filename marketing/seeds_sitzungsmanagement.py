@@ -109,8 +109,8 @@ def seite():
                             "Vertretung; jede Fassung bleibt erhalten.",
                             stand=PILOT, status="da"),
                     m.zeile("Anträge aus den Fraktionen",
-                            "Eingang digital aus mandari Work, mit Statusrückmeldung an die Fraktion, Prüfung und "
-                            "Übernahme als Vorlage.", stand=PILOT, status="da"),
+                            "Eingang digital aus mandari Work, Federführung, Stellungnahmen und Fristen je Amt, Antwort "
+                            "an die Fraktion oder Übernahme als Vorlage.", stand=PILOT, status="da"),
                     m.zeile("Raum- und Ressourcenplanung", "Räume und Ressourcen für Sitzungen planen.",
                             stand="Geplant 2027", status="offen"),
                 ),
@@ -215,8 +215,8 @@ def seite():
                  "answer": "<p>Ja. Ladung und Unterlagen kommen digital, die Sitzungsmappe als ein PDF mit "
                            "Inhaltsverzeichnis, und Sitzungen laufen auf Wunsch hybrid. Papier erhält nur, wer es "
                            "möchte.</p>"
-                           "<p>Eine App mit den Unterlagen offline ist für 2027 geplant, ein eigener Bereich für alle "
-                           "Ratsmitglieder ist in Prüfung.</p>"},
+                           "<p>Ein eigener Bereich für alle Ratsmitglieder und eine App mit den Unterlagen offline sind "
+                           "für 2027 geplant.</p>"},
                 {"question": "Wie kommen Beschlüsse in die Öffentlichkeit?",
                  "answer": "<p>Per Freigabe in den Einstellungen. Danach erscheinen öffentliche Sitzungen, Vorlagen "
                            "und Beschlüsse im <a href=\"/buergerinformationssystem/\">Bürgerinformationssystem</a> "
