@@ -215,7 +215,7 @@ def get_company_page_definitions() -> dict:
                               "Session führt Niederschriften mit Freigabe und Berichtigung, Fraktionen sehen in Work, "
                               "was aus ihren Anträgen wird."),
                     m.schritt("November 2026", "mandari 0.13",
-                              "Seitdem erscheint alle zwei Wochen eine neue Version. Dokumentation, Statusseite, Trust "
+                              "Seitdem erscheint etwa alle zwei Wochen eine neue Version. Dokumentation, Statusseite, Trust "
                               "Center und Roadmap sind öffentlich, für alle und ohne Anmeldung."),
                     m.schritt("Dezember 2026", "mandari 0.15",
                               "Fraktionen teilen über Organisationsgrenzen hinweg, Verwaltungen melden sich mit ihrem "
@@ -354,7 +354,7 @@ def get_company_page_definitions() -> dict:
                 "Das Bürgerportal mandari Insight macht <b>[vorgaenge]</b> Vorgänge und Vorlagen und "
                 "<b>[sitzungen]</b> Sitzungen aus <b>[kommunen]</b> Kommunen und Körperschaften durchsuchbar.",
                 rand="<p>Stand [kennzahlen-stand], gezählt im Datenbestand des Bürgerportals.</p>"
-                     "<p><strong>Aktuelle Version:</strong> mandari 0.15.8 vom 27. Dezember 2026, "
+                     "<p><strong>Aktuelle Version:</strong> mandari 0.16.0 vom 6. Januar 2027, "
                      "<a href=\"/releases/\">Releases</a></p>"
                      "<p><strong>Quellcode:</strong> <a href=\"https://github.com/mandariOSS/mandari\">GitHub</a></p>",
                 anchor="fakten",

@@ -425,7 +425,7 @@ RELEASE_INDEX_META = {
         "<p>Was sich in mandari ändert: jede Version mit den wichtigsten Neuerungen für Verwaltung, "
         "Fraktionen und Bürgerportal. Den vollständigen Änderungsverlauf finden Sie im "
         '<a href="https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md">Changelog auf GitHub</a>.</p>'
-        "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Unterstützt "
+        "<p>Etwa alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Unterstützt "
         "wird immer die jüngste Version, und jede Aktualisierung lässt sich ohne Handarbeit einspielen. Die "
         "Regeln stehen in der "
         '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>'
@@ -457,6 +457,14 @@ RELEASE_INDEX_LEGACY = {
         "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Die erste "
         "Version jedes Quartals ist eine Pflegeversion und erhält sechs Monate lang Sicherheitskorrekturen; "
         "so können Verwaltungen seltener aktualisieren. Die Regeln stehen in der "
+        '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>',
+        # bis 06.01.2027: fester Takt von zwei Wochen (mandari#1341)
+        "<p>Was sich in mandari ändert: jede Version mit den wichtigsten Neuerungen für Verwaltung, "
+        "Fraktionen und Bürgerportal. Den vollständigen Änderungsverlauf finden Sie im "
+        '<a href="https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md">Changelog auf GitHub</a>.</p>'
+        "<p>Alle zwei Wochen erscheint eine neue Version, die Nummern folgen Semantic Versioning. Unterstützt "
+        "wird immer die jüngste Version, und jede Aktualisierung lässt sich ohne Handarbeit einspielen. Die "
+        "Regeln stehen in der "
         '<a href="https://docs.mandari.de/entwicklung/release-politik/">Release- und Support-Politik</a>.</p>',
     },
 }
