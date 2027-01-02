@@ -645,10 +645,8 @@ def get_marketing_definitions() -> dict:
             ),
             m.einladung(
                 "Starten Sie mit Ihrer Fraktion.",
-                f"Ab dem 1. Januar 2027 {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
-                + (f", bis dahin {seeds_voice.euro(preisrechner.WORK_BISHER[0])} für jede Fraktion"
-                   if preisrechner.work_bisher() else "")
-                + ". Alle Mitglieder, Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
+                f"mandari Work gibt es {preisrechner.work_ab()} inklusive Mehrwertsteuer, nach Größe der Fraktion"
+                ". Alle Mitglieder, Mitarbeitende und sachkundige Bürger:innen sind eingeschlossen, dazu 25 Gäste.",
                 WORK_AUFRUF, WORK_AUFRUF_URL,
                 link_label="Preise und Zusatzleistungen ansehen", link_url="/preise/",
                 wege=[("E-Mail", "hello@mandari.de", ""), ("Gespräch", "per Video, am Telefon oder in Münster", ""),
