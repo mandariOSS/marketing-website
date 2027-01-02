@@ -316,6 +316,7 @@
 .prose a:not(.btn-primary),
 .richtext a:not(.btn-primary) {
   color: #4338ca;
+  overflow-wrap: anywhere; /* lange Adressen brechen um, die Seite läuft bei 320 px nicht über (WCAG 1.4.10) */
   font-weight: 560;
   text-decoration-line: underline;
   text-decoration-color: #a5b4fc;
@@ -443,9 +444,9 @@
     margin-top: 1em;
   }
 
-  /* Formularfelder: eine Höhe (48 px), ein Rahmen, ein Fokus */
+  /* Formularfelder: eine Höhe (48 px), ein Rahmen mit mindestens 3 : 1 (WCAG 1.4.11), ein Fokus */
   .feld {
-    @apply mt-2 block w-full h-12 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3.5 text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20;
+    @apply mt-2 block w-full h-12 rounded-lg border border-gray-500 bg-white dark:bg-gray-900 px-3.5 text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20;
   }
   /* Fokusrahmen wie outline-none aus Tailwind 3: vorhanden, aber durchsichtig (base.html färbt ihn im Dunkeln ein);
      outline-hidden aus Tailwind 4 schaltet ihn ganz ab */
